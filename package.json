@@ -36,11 +36,11 @@
     "visual:diff": "node scripts/visual-diff.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.8",
+    "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
-    "@astrojs/sitemap": "^3.7.5",
-    "astro": "^7.3.2",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
     "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "swiper": "^12.2.0"
@@ -56,7 +56,7 @@
     "prettier-plugin-astro": "^0.14.1",
     "sharp": "^0.35.4",
     "typescript": "^6.0.3",
-    "wrangler": "^4.151.1",
+    "wrangler": "^4.166.0",
     "yaml": "^2.9.1"
   },
   "overrides": {
