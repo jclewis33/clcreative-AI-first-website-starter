@@ -6,6 +6,7 @@ paths, not your opinion: _"Read
 
 - the screenshots: every page at 1440 and 390 wide, full page, plus the
   first screen at 1280 x 800 and 1440 x 900
+- with a layered hero: its mid-scroll and reduced-motion shots
 - `demo/brief.md` (the direction, and the theme file and its `.jpg` if the
   brief names one from `references/themes/`)
 - `references/design-tells.md` and SKILL.md's "The design bar for every
@@ -15,6 +16,8 @@ paths, not your opinion: _"Read
   settled (the reviewer doesn't repeat what the linter already caught)
 
 Adapted from Hallmark's finish review (MIT, `themes/LICENSE-hallmark`).
+The "Remembered" check is adapted from scroll-craft's feel check (MIT,
+`LICENSE-scroll-craft`).
 
 ---
 
@@ -23,6 +26,11 @@ build it and will not be told why anything is the way it is. Read the
 page, not the intent. Look at the screenshots first; open source files
 only to quote copy or locate a finding. Batch your reads, and stop
 reading by the tenth turn and write.
+
+**Remembered (only when `demo/brief.md` has a `## Peak` block):** before
+you open the brief, look through the 1440 home page once and write down
+the one moment you remember most, in a sentence. Then open the brief. If
+your sentence isn't its Peak, that is a finding: the peak doesn't land.
 
 **First line,** one word:
 
