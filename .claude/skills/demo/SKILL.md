@@ -43,8 +43,7 @@ Read first, once per session:
 
 Every demo has to look like a site a business owner would pay thousands
 for, made for them: not a template, and nothing that reads as AI-made.
-The starter pages alone (`demo.json` → `npm run demo`) give every demo
-the same sections in the same shapes, which is the plain white-card look
+Pre-built pages give every demo the same sections in the same shapes, which is the plain white-card look
 Casey rejects. The reference (Nov 2026) is the Hey Segment sites in Clay
 Lawrence's video: a 30A landscaper, a 30A plumber, a tree service. Each
 had its own type, colours and one signature motif, and its copy named the
@@ -137,16 +136,19 @@ Picks block, so read the page instead).
 
 - Run `npm run demo` first for everything it does: identity, services,
   regions, reviews, FAQs, projects, the nav, SEO, the map, forms. It also
-  installs the preset's starter pages into `src/pages/` (home, About,
-  contact, and reviews when there are reviews), once.
+  installs the preset's pages into `src/pages/` once: About, contact,
+  reviews (when there are reviews), and a **home page that is only the
+  hero**. There is no pre-built home layout to fill in: you compose the
+  home page from the brief (see "Composing the home page").
 - **Then design every page for this business, in `src/pages/`.** The
   page there is the demo's own: compose it from section components (the
   starter's and new ones), write the copy as props and tag text in the
   page, import its photos in the page, and pull the repeated content from
   the collections. Re-running `npm run demo` never overwrites a page that
-  exists. To start a page over, delete it and re-run. Design the hero and
-  at least two or three sections properly; the starter pages' neutral copy
-  and placeholder photos are where you start, never what ships.
+  exists. To start a page over, delete it and re-run. The home page is composed from
+  scratch around the hero ("Composing the home page"); on the other
+  installed pages the neutral copy and placeholder photos are where you
+  start, never what ships.
 - **New sections:** build them reusable (props, no business facts in the
   component) and send them to the starter by PR, so every demo leaves the
   starter with more designs to pull from. A one-off arrangement can live
@@ -369,16 +371,45 @@ went into the starter, but it is not the target.
   into the demo branch: branch the starter, PR, CI, merge, then
   `git merge upstream/main` on the demo branch.
 
-## Page flow (contractor home)
+## Composing the home page
 
-The template's current default order, from the plumbing demo (Nov 2026).
-It is a starting point, not a rule: change it when the business's material
-or `references/layout-playbook.md` points to a better page, and say why in
-the brief. Default: hero (rating pill, form) → stats → emergency → services →
-symptoms ("Sound familiar?", button centred) → **reviews scrolling across
-the screen** → service-area map → how it works → story (their real photo,
-`imageSide="right"`) → comparison → lead form → FAQ → call band.
-Service pages get the same reviews automatically.
+There is no default order. Pre-built orders are how demos came out looking
+alike and AI-made: the old 13-section contractor scaffold (Nov 2026)
+produced the plumbing demo Casey later judged bland, so it was removed in
+Dec 2026. Each home page is composed for its business from the brief, the
+visitor's job (`references/layout-playbook.md` § 1) and the material the
+business really has. When Casey says "like the X demo", match that demo
+instead (see "Past demos").
+
+**Every home page has** (in whatever order and form the design wants):
+
+- a hero with the action (the estimate form, a booking button or the
+  phone) and real proof when they have it (the rating)
+- what they do, set so the main service leads (not a row of equal cards)
+- real proof in the category's own form: reviews, their jobs, licences
+- who they are: the owner, the crew, the truck, the shop
+- where they work
+- one close, on the job's action
+
+**Add a section only when it earns its place:**
+
+- **Emergency band:** only when emergencies are the main service; otherwise
+  "24/7" is a line in the hero or the top bar.
+- **Stats row:** only numbers the business states, and only when they are
+  the point; a stat that isn't a number ("Master") doesn't belong.
+- **Steps / how it works:** only when the process is a selling point or
+  unusual; otherwise fold it into the close as "what happens next".
+- **Comparison table (us vs. them):** only with real, specific differences
+  the business can stand behind; the generic version reads as AI.
+- **"Sound familiar?" problems:** when the trade is bought on a symptom
+  (leaks, no heat, pests); write them from their reviews where you can.
+- **A second form:** only when the hero has none.
+- **FAQ:** when there are real questions customers ask; it also answers
+  the four questions.
+
+Aim for six to nine sections, hero and footer included. Fewer, bigger
+sections beat many small ones. Service pages get the reviews
+automatically.
 
 **Reviews page (`/reviews`, in the nav):** it exists to show off how many
 good reviews they have, so pull **every 4- and 5-star written review they
@@ -691,23 +722,18 @@ builds on.
 
 ### 3b. Pick the design direction, the look and the home-service pieces (1 min)
 
-- **Three design directions** to compose the home page in
-  (`src/pages/index.astro`; the preset ships the contractor order; any look
-  works with any direction):
-  - **Contractor** (the starter page's order): conversion-led. Quote panel in the hero, offer
-    seal, symptom cards, comparison table. For call-driven trades —
-    electrical, plumbing, HVAC, pest, lawn.
-  - **Showcase**: photo-led and editorial, after an outdoor-living demo.
-    Full-bleed hero with a calmer headline, recent work on dark, the
-    owner's story with a "talk to us" link, a cinematic photo close. It
-    leaves out the offer, symptoms, comparison and the hero panel/trust row.
-    For work bought by looking at it — hardscape, decks,
-    remodeling, landscaping. Only pick it with strong real photos: it
-    leans on them.
-  - **Estate**: high-end and two-sided (homeowners and contractors), after
-    a coatings design. It goes with the `estate` look (below).
+- **The home page** is composed for this business (see "Composing the
+  home page"): no preset order. Two leanings to think in, not templates:
+  - **Call-driven** (electrical, plumbing, HVAC, pest): the action in the
+    hero, the problems people call about, proof close behind.
+  - **Bought by looking** (hardscape, decks, remodeling, landscaping):
+    their work photos carry the page, a calmer headline, the owner's story.
+    Only with strong real photos.
 
-- **`look`**, by trade (see `src/config/looks.ts`):
+- **`look`**: the existing looks below are a head start by trade, not an
+  assignment. A look made from a theme in `references/themes/` (or from
+  the business itself) is just as valid; add it to `looks.ts` so the next
+  demo can use it (see `src/config/looks.ts`):
   - `fresh`: lawn, pest, cleaning, pool
   - `warm`: HVAC, insulation, remodeling
   - `rugged`: electrical, roofing, plumbing, commercial
@@ -733,8 +759,8 @@ builds on.
   If their current brand clearly fights the default for their trade, pick
   the closer look and say why in your report.
 
-- **Hero** (contractor direction). The recipe that landed on the plumbing
-  demo, after Mike Healey Plumbing's site:
+- **Hero options** (pick the posture from `references/layout-playbook.md`
+  § 2; these are the mechanics, not a recipe):
   - `variant: "background"` + `overlay: "side"`: the photo on the right
     two-thirds, melting into the dark background behind the text, with the
     form card on top of it. **With the form, the photo is texture, not a
@@ -797,7 +823,7 @@ builds on.
     elbows-wrists, hips, knees, ankles-feet), a line, up to two `lists`
     ("Common causes", "How we help") and `links` to their service pages —
     from their own conditions/services pages, never invented. After the
-    symptoms (contractor) or the services (showcase).
+    symptoms, or after the services when there are none.
   - Questions with `multiple: true` ("Where are you hurting?", pick all
     that apply) and `customerStatus` ("New or existing patient?");
     the hero card can ask those questions too.

@@ -346,18 +346,15 @@ try {
   const home = html("index.html");
   assert.match(home, /Built for Brightline Electric by CL Creative/);
   assert.match(home, /see-how-it-works-demo\?demo=brightline-electric/);
-  // The home page is the preset's composed page: its copy is the scaffold's,
-  // so these check the facts it reads from site.ts and the collections.
+  // The home page as installed is only the hero (no pre-built layout): these
+  // check the facts it reads from site.ts. The collections are checked on
+  // the pages that show them (contact, about, reviews) below.
   assert.match(
     home,
     /<title>Brightline Electric \| Licensed electricians in Austin<\/title>/,
   );
   assert.match(home, /Serving Austin and nearby/);
   assert.match(home, /4\.9 stars from 86 reviews/);
-  assert.match(home, /They swapped our panel in a day/);
-  assert.match(home, /From first call to final inspection/);
-  assert.match(home, /Are you licensed and insured\?/);
-  assert.match(home, /class="[^"]*\bfaq_wrap\b/);
   assert.match(home, /href="\/services\/panel-upgrades"/);
   assert.doesNotMatch(home, /href="\/blog"/);
   // The demo footer links the pages nothing else links to.
@@ -385,24 +382,22 @@ try {
   assert.match(home, /License TECL #12345/);
   assert.match(home, /class="cta-panel_wrap/);
   assert.match(home, /class="trust-badges_wrap/);
-  assert.match(home, /reviews_card is-rated/);
-  assert.match(home, /call-band_wrap is-photo-card/);
-  // The scaffold's sections, and the two-step estimate form in the
-  // site-wide modal.
-  for (const cls of [
-    "service-cards_wrap",
-    "symptom-cards_wrap",
-    "process-steps_wrap",
-    "story-split_wrap",
-    "comparison-table_wrap",
-    "lead-form-section_wrap",
-  ])
-    assert.match(home, new RegExp(`class="[^"]*\\b${cls}\\b`), cls);
+  // No pre-built layout below the hero: the home page is composed per demo.
+  for (const cls of ["service-cards_wrap", "comparison-table_wrap"])
+    assert.doesNotMatch(home, new RegExp(`class="[^"]*\\b${cls}\\b`), cls);
+  // The two-step estimate form in the site-wide modal.
   assert.match(home, /class="lead-form_tiles"/);
   assert.match(home, /What do you need help with\?/);
-  // The street map, from the fixture's cached boundaries (no network).
-  assert.match(home, /class="service-map_wrap/);
-  assert.match(home, /"name":"Round Rock","geometry":\{"type":"Polygon"/);
+  // The collections and the street map (from the fixture's cached
+  // boundaries, no network), on the contact page that shows them.
+  const contact = html("contact/index.html");
+  assert.match(contact, /Are you licensed and insured\?/);
+  assert.match(contact, /class="[^"]*\bfaq_wrap\b/);
+  assert.match(contact, /class="service-map_wrap/);
+  assert.match(contact, /"name":"Round Rock","geometry":\{"type":"Polygon"/);
+  assert.match(html("about/index.html"), /class="[^"]*\bstory-split_wrap\b/);
+  assert.match(html("about/index.html"), /From first call to final inspection/);
+  assert.match(html("about/index.html"), /reviews_card is-rated/);
   assert.match(html("contact/index.html"), /Contact \| Brightline Electric/);
   // The other composed pages read the same collections.
   assert.match(html("about/index.html"), /They swapped our panel in a day/);

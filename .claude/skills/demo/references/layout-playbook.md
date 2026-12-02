@@ -6,11 +6,11 @@ references (MIT, `themes/LICENSE-hallmark`) and mapped onto this
 starter's section components (`component-api` skill,
 `references/local-service.md`).
 
-**Where this sits:** SKILL.md decides the page _order_ for the contractor
-direction ("Page flow (contractor home)", a default to improve on) and
-the Showcase and Estate directions. This file decides how each of those
-sections is _treated_, and gives the full shape for businesses those
-directions don't cover (a clinic, a restaurant, a shop, a gym). When Casey
+**Where this sits:** there is no default page order. SKILL.md's
+"Composing the home page" lists what every home page needs and when an
+optional section earns its place; this file is how to shape and treat
+those sections, for any business (a contractor, a clinic, a restaurant,
+a shop, a gym). When Casey
 names a demo or site to match, match it; nothing here overrides that.
 
 ## 1. The job decides the page
