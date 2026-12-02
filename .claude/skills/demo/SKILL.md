@@ -61,10 +61,25 @@ point, not a limit.
 
 ### 1. Art direction (after research, before building)
 
+Read first, once per demo:
+
+- [`references/layout-playbook.md`](references/layout-playbook.md): the
+  page built from the visitor's job, hero postures, the compositions and
+  which starter components make them, ways to open a section, rhythm.
+- [`references/themes/README.md`](references/themes/README.md): 20
+  finished art directions (each a short file and a picture of a page built
+  in it) to draw the look from. Shortlist two or three for the trade and
+  feel, open their pictures, pick one or none, and translate it into a
+  look; never copy its CSS or its layout.
+
 Write `demo/brief.md` (kept on the demo branch):
 
 - **Who buys and the feel**, in three words ("coastal, unhurried,
   premium"; "fast, honest, no-nonsense").
+- **Direction source:** the theme it draws on and what you take from it
+  ("Terrazzo: the paper, the ruled white cards, the rust signal; their
+  own blue in place of the rust"), or "from the business" and what (their
+  truck, their logo, their town).
 - **Display font**, picked for this business. The five looks' fonts are
   only a start. Add a new one to `astro.config.mjs` (local woff2 in
   `src/assets/fonts/`, like the others), and do it in the starter so the
@@ -81,8 +96,40 @@ Write `demo/brief.md` (kept on the demo branch):
   publish_, a before-and-after slider from their photos, the qualifying
   quote flow, the service-area map. Never an invented price.
 
+- **Picks**, one line each, so later demos can find and compare them:
+
+  ```markdown
+  ## Picks
+
+  - Look: natural (from Garden), display Vollkorn, paper oat, brand #2F6B3A
+  - Hero: Poster, their crew on a finished patio, quote button + phone
+  - Signature: before-and-after of their own patio jobs
+  - Sections: Hero → Services (Grid) → Before-after (Switcher) → Story (Split) → Reviews (Rail) → Area (map) → Call (Band)
+  - Matching: none (or "the Smith Plumbing demo, at Casey's ask")
+  ```
+
 Show Casey two or three hero directions (screenshots or an Artifact)
 before building the rest, unless he has said to just go.
+
+### Past demos: a reference, not a quota
+
+Earlier demos' briefs are on their branches
+(`git for-each-ref --sort=-committerdate --count=6 --format='%(refname:short)' refs/remotes/origin/demo/`,
+then `git show origin/demo/<slug>:demo/brief.md`; older briefs have no
+Picks block, so read the page instead).
+
+- **When Casey says "like the X demo" (or names any site), match it:**
+  read its brief and page, take its look, hero and section mix, and put
+  the business's own photos, copy and brand colour in. That is the job,
+  not a shortcut.
+- **Otherwise, reuse freely.** Starter components, variants and section
+  designs are there to be used on every demo; sharing them is the point,
+  not a problem. Don't change something only to make it different.
+- **The one check:** without an ask from Casey, the page shouldn't come
+  out as a near-copy of a recent demo, the same look _and_ the same hero
+  _and_ the same section order. Sharing one or two of those is fine. If
+  all three match, change the one that suits this business least and say
+  which in the brief.
 
 ### 2. Build it as theirs
 
@@ -120,9 +167,14 @@ After the build, and after every round of fixes:
 
 1. Screenshot every page at 1440 and 390 wide (scroll first so the
    animations fire), and look section by section.
-2. Grade against the rubric below. Also give the screenshots, the brief
-   and the rubric to a **fresh reviewer subagent**, with the rubric but
-   not your own opinion, so its read isn't anchored on yours.
+2. Grade against the rubric below and walk
+   [`references/design-tells.md`](references/design-tells.md) (what makes
+   a page read as machine-made, and where Casey's bar overrides it). Then
+   start a **fresh reviewer subagent** with
+   [`references/review-prompt.md`](references/review-prompt.md) and the
+   inputs it lists, but not your own opinion, so its read isn't anchored
+   on yours. Act on its first word (`recapture`, `rebuild`, `fix`,
+   `ship`).
 3. Fix every material finding, then go back to 1.
 
 Stop only when a round comes back clean at both widths. Running for an
@@ -260,11 +312,11 @@ went into the starter, but it is not the target.
 - **Full demo (only when Casey asks):** add the About page, the
   service-area regions (`areas`), and the optional home sections whose
   material is real.
-- **Never start from a previous demo's design.** Each demo's design is
-  made for that business: its type, colours, layout, section mix and
-  order. A finished demo's page is not a template for the next one;
-  copying the last demo is how the early demos came out looking alike
-  (Casey, Nov 2026). The starter is a toolkit, not a template: tokens and
+- **Don't start from a previous demo's design unless Casey asks for it**
+  ("make it like the X demo": then match it; see "Past demos" above).
+  Otherwise each demo's design is made for that business: its type,
+  colours, layout, section mix and order. Copying the last demo by
+  default is how the early demos came out looking alike (Casey, Nov 2026). The starter is a toolkit, not a template: tokens and
   type, section components and their variants, forms, SEO, the map,
   reviews and tap-to-call. Pull pieces where they fit the design, and
   build new ones when it calls for something the toolkit lacks.
