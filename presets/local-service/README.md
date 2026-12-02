@@ -29,9 +29,9 @@ The copy is neutral example copy and the photos are the starter's
 placeholders. They are where a demo starts, not what it ships: redesign
 each page for the business, rewrite every line from what they really say
 and do, swap in their photos, and add, drop or reorder sections to fit
-the design. The home page follows the contractor home's order (hero,
-services, symptoms, reviews, map, how it works, story, comparison, lead
-form, FAQ, call band).
+the design. The home page is only the hero on purpose: there is no
+pre-built home layout. The rest of it is composed for each business from
+the demo's brief (demo skill, "Composing the home page").
 
 Two things to know about the scaffold. Headings built with `${…}`
 interpolation and lists rendered with `.map()` can't be edited on the

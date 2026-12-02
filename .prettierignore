@@ -39,3 +39,6 @@ src/layouts/BaseLayout.astro
 src/data/service-area-geo.json
 src/data/service-area-geo.cache.json
 src/data/service-radius.json
+
+# Hallmark design linter: vendored verbatim (scripts/vendor/hallmark/README.md)
+scripts/vendor/

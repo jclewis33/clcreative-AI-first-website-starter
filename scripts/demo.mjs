@@ -927,7 +927,9 @@ export const PRESET_PROJECTS_PAGE: ProjectsPageCopy | null = ${JSON.stringify(de
           readFileSync(path.join(presetDir, page.from), "utf8")
       )
         console.warn(
-          `! ${page.to}: still the scaffold copy — rewrite from the business's facts.`,
+          page.from === "index.astro"
+            ? `! ${page.to}: still the scaffold copy (only the hero) — compose the home page from demo/brief.md.`
+            : `! ${page.to}: still the scaffold copy — rewrite from the business's facts.`,
         );
   };
 

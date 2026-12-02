@@ -33,7 +33,8 @@
     "check:demo": "node scripts/check-demo.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:budget": "node scripts/check-budget.mjs",
-    "visual:diff": "node scripts/visual-diff.mjs"
+    "visual:diff": "node scripts/visual-diff.mjs",
+    "design:lint": "node scripts/design-lint.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.8",
@@ -54,6 +55,7 @@
     "pngjs": "^7.0.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^0.14.1",
+    "puppeteer-core": "^24.43.1",
     "sharp": "^0.35.4",
     "typescript": "^6.0.3",
     "wrangler": "^4.151.1",

@@ -43,8 +43,7 @@ Read first, once per session:
 
 Every demo has to look like a site a business owner would pay thousands
 for, made for them: not a template, and nothing that reads as AI-made.
-The starter pages alone (`demo.json` → `npm run demo`) give every demo
-the same sections in the same shapes, which is the plain white-card look
+Pre-built pages give every demo the same sections in the same shapes, which is the plain white-card look
 Casey rejects. The reference (Nov 2026) is the Hey Segment sites in Clay
 Lawrence's video: a 30A landscaper, a 30A plumber, a tree service. Each
 had its own type, colours and one signature motif, and its copy named the
@@ -61,10 +60,27 @@ point, not a limit.
 
 ### 1. Art direction (after research, before building)
 
+Read first, once per demo:
+
+- [`references/layout-playbook.md`](references/layout-playbook.md): the
+  page built from the visitor's job, hero postures, the compositions and
+  which starter components make them, ways to open a section, rhythm.
+- [`references/themes/README.md`](references/themes/README.md): 50
+  finished art directions (each a short file and a picture of a page built
+  in it) to draw the look from. All 50 are usable for any client; a
+  non-contractor business shouldn't come out looking like a contractor
+  site. Shortlist two or three for the trade and
+  feel, open their pictures, pick one or none, and translate it into a
+  look; never copy its CSS or its layout.
+
 Write `demo/brief.md` (kept on the demo branch):
 
 - **Who buys and the feel**, in three words ("coastal, unhurried,
   premium"; "fast, honest, no-nonsense").
+- **Direction source:** the theme it draws on and what you take from it
+  ("Terrazzo: the paper, the ruled white cards, the rust signal; their
+  own blue in place of the rust"), or "from the business" and what (their
+  truck, their logo, their town).
 - **Display font**, picked for this business. The five looks' fonts are
   only a start. Add a new one to `astro.config.mjs` (local woff2 in
   `src/assets/fonts/`, like the others), and do it in the starter so the
@@ -81,23 +97,58 @@ Write `demo/brief.md` (kept on the demo branch):
   publish_, a before-and-after slider from their photos, the qualifying
   quote flow, the service-area map. Never an invented price.
 
+- **Picks**, one line each, so later demos can find and compare them:
+
+  ```markdown
+  ## Picks
+
+  - Look: natural (from Garden), display Vollkorn, paper oat, brand #2F6B3A
+  - Hero: Poster, their crew on a finished patio, quote button + phone
+  - Signature: before-and-after of their own patio jobs
+  - Sections: Hero → Services (Grid) → Before-after (Switcher) → Story (Split) → Reviews (Rail) → Area (map) → Call (Band)
+  - Matching: none (or "the Smith Plumbing demo, at Casey's ask")
+  ```
+
 Show Casey two or three hero directions (screenshots or an Artifact)
 before building the rest, unless he has said to just go.
+
+### Past demos: a reference, not a quota
+
+Earlier demos' briefs are on their branches
+(`git for-each-ref --sort=-committerdate --count=6 --format='%(refname:short)' refs/remotes/origin/demo/`,
+then `git show origin/demo/<slug>:demo/brief.md`; older briefs have no
+Picks block, so read the page instead).
+
+- **When Casey says "like the X demo" (or names any site), match it:**
+  read its brief and page, take its look, hero and section mix, and put
+  the business's own photos, copy and brand colour in. That is the job,
+  not a shortcut.
+- **Otherwise, reuse freely.** Starter components, variants and section
+  designs are there to be used on every demo; sharing them is the point,
+  not a problem. Don't change something only to make it different.
+- **The one check:** without an ask from Casey, the page shouldn't come
+  out as a near-copy of a recent demo, the same look _and_ the same hero
+  _and_ the same section order. Sharing one or two of those is fine. If
+  all three match, change the one that suits this business least and say
+  which in the brief.
 
 ### 2. Build it as theirs
 
 - Run `npm run demo` first for everything it does: identity, services,
   regions, reviews, FAQs, projects, the nav, SEO, the map, forms. It also
-  installs the preset's starter pages into `src/pages/` (home, About,
-  contact, and reviews when there are reviews), once.
+  installs the preset's pages into `src/pages/` once: About, contact,
+  reviews (when there are reviews), and a **home page that is only the
+  hero**. There is no pre-built home layout to fill in: you compose the
+  home page from the brief (see "Composing the home page").
 - **Then design every page for this business, in `src/pages/`.** The
   page there is the demo's own: compose it from section components (the
   starter's and new ones), write the copy as props and tag text in the
   page, import its photos in the page, and pull the repeated content from
   the collections. Re-running `npm run demo` never overwrites a page that
-  exists. To start a page over, delete it and re-run. Design the hero and
-  at least two or three sections properly; the starter pages' neutral copy
-  and placeholder photos are where you start, never what ships.
+  exists. To start a page over, delete it and re-run. The home page is composed from
+  scratch around the hero ("Composing the home page"); on the other
+  installed pages the neutral copy and placeholder photos are where you
+  start, never what ships.
 - **New sections:** build them reusable (props, no business facts in the
   component) and send them to the starter by PR, so every demo leaves the
   starter with more designs to pull from. A one-off arrangement can live
@@ -118,12 +169,35 @@ before building the rest, unless he has said to just go.
 
 After the build, and after every round of fixes:
 
-1. Screenshot every page at 1440 and 390 wide (scroll first so the
-   animations fire), and look section by section.
-2. Grade against the rubric below. Also give the screenshots, the brief
-   and the rubric to a **fresh reviewer subagent**, with the rubric but
-   not your own opinion, so its read isn't anchored on yours.
-3. Fix every material finding, then go back to 1.
+1. **Run the design linter** on the dev server (or the preview): the
+   home page, contact, reviews and one service page.
+
+   ```sh
+   npm run design:lint -- http://localhost:4321/ http://localhost:4321/contact http://localhost:4321/reviews http://localhost:4321/services/<slug>
+   ```
+
+   It opens each page in headless Chrome from 320 to 1920 wide and
+   reports contrast, focus rings, wrapping buttons, a hero that misses
+   its screen, walls of text, thin sections, empty picture boxes, photo
+   walls and cramped heads. Fix every `FAIL`. Fix each `REFLEX` or
+   dismiss it in your report with a reason (a `[71]` cramped head right
+   under an eyebrow is the eyebrow pattern: dismiss it). Read each
+   `WARN`. Rules Casey's bar overrides are already filtered out
+   (`scripts/design-lint.mjs`). Exit code 2 means it couldn't run: fix
+   that (Chrome, or `npx playwright install chromium`), never skip it.
+
+2. Screenshot every page at 1440 and 390 wide (scroll first so the
+   animations fire), and look section by section. The linter's own
+   screenshots are in `.design-lint/.hallmark/shots/`.
+3. Grade against the rubric below and walk
+   [`references/design-tells.md`](references/design-tells.md) (what makes
+   a page read as machine-made, and where Casey's bar overrides it). Then
+   start a **fresh reviewer subagent** with
+   [`references/review-prompt.md`](references/review-prompt.md) and the
+   inputs it lists, but not your own opinion, so its read isn't anchored
+   on yours. Act on its first word (`recapture`, `rebuild`, `fix`,
+   `ship`).
+4. Fix every material finding, then go back to 1.
 
 Stop only when a round comes back clean at both widths. Running for an
 hour or two is expected. Report what the last round checked.
@@ -260,11 +334,11 @@ went into the starter, but it is not the target.
 - **Full demo (only when Casey asks):** add the About page, the
   service-area regions (`areas`), and the optional home sections whose
   material is real.
-- **Never start from a previous demo's design.** Each demo's design is
-  made for that business: its type, colours, layout, section mix and
-  order. A finished demo's page is not a template for the next one;
-  copying the last demo is how the early demos came out looking alike
-  (Casey, Nov 2026). The starter is a toolkit, not a template: tokens and
+- **Don't start from a previous demo's design unless Casey asks for it**
+  ("make it like the X demo": then match it; see "Past demos" above).
+  Otherwise each demo's design is made for that business: its type,
+  colours, layout, section mix and order. Copying the last demo by
+  default is how the early demos came out looking alike (Casey, Nov 2026). The starter is a toolkit, not a template: tokens and
   type, section components and their variants, forms, SEO, the map,
   reviews and tap-to-call. Pull pieces where they fit the design, and
   build new ones when it calls for something the toolkit lacks.
@@ -297,14 +371,45 @@ went into the starter, but it is not the target.
   into the demo branch: branch the starter, PR, CI, merge, then
   `git merge upstream/main` on the demo branch.
 
-## Page flow (contractor home)
+## Composing the home page
 
-The template's order, settled on the plumbing demo (Nov 2026) — fill it, don't
-re-argue it: hero (rating pill, form) → stats → emergency → services →
-symptoms ("Sound familiar?", button centred) → **reviews scrolling across
-the screen** → service-area map → how it works → story (their real photo,
-`imageSide="right"`) → comparison → lead form → FAQ → call band.
-Service pages get the same reviews automatically.
+There is no default order. Pre-built orders are how demos came out looking
+alike and AI-made: the old 13-section contractor scaffold (Nov 2026)
+produced the plumbing demo Casey later judged bland, so it was removed in
+Dec 2026. Each home page is composed for its business from the brief, the
+visitor's job (`references/layout-playbook.md` § 1) and the material the
+business really has. When Casey says "like the X demo", match that demo
+instead (see "Past demos").
+
+**Every home page has** (in whatever order and form the design wants):
+
+- a hero with the action (the estimate form, a booking button or the
+  phone) and real proof when they have it (the rating)
+- what they do, set so the main service leads (not a row of equal cards)
+- real proof in the category's own form: reviews, their jobs, licences
+- who they are: the owner, the crew, the truck, the shop
+- where they work
+- one close, on the job's action
+
+**Add a section only when it earns its place:**
+
+- **Emergency band:** only when emergencies are the main service; otherwise
+  "24/7" is a line in the hero or the top bar.
+- **Stats row:** only numbers the business states, and only when they are
+  the point; a stat that isn't a number ("Master") doesn't belong.
+- **Steps / how it works:** only when the process is a selling point or
+  unusual; otherwise fold it into the close as "what happens next".
+- **Comparison table (us vs. them):** only with real, specific differences
+  the business can stand behind; the generic version reads as AI.
+- **"Sound familiar?" problems:** when the trade is bought on a symptom
+  (leaks, no heat, pests); write them from their reviews where you can.
+- **A second form:** only when the hero has none.
+- **FAQ:** when there are real questions customers ask; it also answers
+  the four questions.
+
+Aim for six to nine sections, hero and footer included. Fewer, bigger
+sections beat many small ones. Service pages get the reviews
+automatically.
 
 **Reviews page (`/reviews`, in the nav):** it exists to show off how many
 good reviews they have, so pull **every 4- and 5-star written review they
@@ -617,23 +722,18 @@ builds on.
 
 ### 3b. Pick the design direction, the look and the home-service pieces (1 min)
 
-- **Three design directions** to compose the home page in
-  (`src/pages/index.astro`; the preset ships the contractor order; any look
-  works with any direction):
-  - **Contractor** (the starter page's order): conversion-led. Quote panel in the hero, offer
-    seal, symptom cards, comparison table. For call-driven trades —
-    electrical, plumbing, HVAC, pest, lawn.
-  - **Showcase**: photo-led and editorial, after an outdoor-living demo.
-    Full-bleed hero with a calmer headline, recent work on dark, the
-    owner's story with a "talk to us" link, a cinematic photo close. It
-    leaves out the offer, symptoms, comparison and the hero panel/trust row.
-    For work bought by looking at it — hardscape, decks,
-    remodeling, landscaping. Only pick it with strong real photos: it
-    leans on them.
-  - **Estate**: high-end and two-sided (homeowners and contractors), after
-    a coatings design. It goes with the `estate` look (below).
+- **The home page** is composed for this business (see "Composing the
+  home page"): no preset order. Two leanings to think in, not templates:
+  - **Call-driven** (electrical, plumbing, HVAC, pest): the action in the
+    hero, the problems people call about, proof close behind.
+  - **Bought by looking** (hardscape, decks, remodeling, landscaping):
+    their work photos carry the page, a calmer headline, the owner's story.
+    Only with strong real photos.
 
-- **`look`**, by trade (see `src/config/looks.ts`):
+- **`look`**: the existing looks below are a head start by trade, not an
+  assignment. A look made from a theme in `references/themes/` (or from
+  the business itself) is just as valid; add it to `looks.ts` so the next
+  demo can use it (see `src/config/looks.ts`):
   - `fresh`: lawn, pest, cleaning, pool
   - `warm`: HVAC, insulation, remodeling
   - `rugged`: electrical, roofing, plumbing, commercial
@@ -659,8 +759,8 @@ builds on.
   If their current brand clearly fights the default for their trade, pick
   the closer look and say why in your report.
 
-- **Hero** (contractor direction). The recipe that landed on the plumbing
-  demo, after Mike Healey Plumbing's site:
+- **Hero options** (pick the posture from `references/layout-playbook.md`
+  § 2; these are the mechanics, not a recipe):
   - `variant: "background"` + `overlay: "side"`: the photo on the right
     two-thirds, melting into the dark background behind the text, with the
     form card on top of it. **With the form, the photo is texture, not a
@@ -723,7 +823,7 @@ builds on.
     elbows-wrists, hips, knees, ankles-feet), a line, up to two `lists`
     ("Common causes", "How we help") and `links` to their service pages —
     from their own conditions/services pages, never invented. After the
-    symptoms (contractor) or the services (showcase).
+    symptoms, or after the services when there are none.
   - Questions with `multiple: true` ("Where are you hurting?", pick all
     that apply) and `customerStatus` ("New or existing patient?");
     the hero card can ask those questions too.
