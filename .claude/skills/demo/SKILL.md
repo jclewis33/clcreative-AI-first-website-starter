@@ -113,6 +113,10 @@ Write `demo/brief.md` (kept on the demo branch):
 - **The signature interactive:** a price estimator from rates _they
   publish_, a before-and-after slider from their photos, the qualifying
   quote flow, the service-area map. Never an invented price.
+- **Peak and layered hero, only when Casey said yes to them at the
+  start:** the `## Peak` block and the layer plan from
+  [`references/peak-and-layered-hero.md`](references/peak-and-layered-hero.md),
+  or one line on why their material doesn't support it.
 
 - **Picks**, one line each, so later demos can find and compare them:
 
@@ -237,7 +241,10 @@ After the build, and after every round of fixes:
 
 2. Screenshot every page at 1440 and 390 wide (scroll first so the
    animations fire), and look section by section. The linter's own
-   screenshots are in `.design-lint/.hallmark/shots/`.
+   screenshots are in `.design-lint/.hallmark/shots/`. With a layered
+   hero, also take its mid-scroll and reduced-motion shots
+   ([`references/peak-and-layered-hero.md`](references/peak-and-layered-hero.md),
+   "Check it").
 3. Grade against the rubric below and walk
    [`references/design-tells.md`](references/design-tells.md) (what makes
    a page read as machine-made, and where Casey's bar overrides it). Then
@@ -276,7 +283,14 @@ hour or two is expected. Report what the last round checked.
 Casey's goal (Nov 2026, after a remediation demo needed a day of
 line-by-line fixes): he names a business, and the demo comes back
 finished, written and designed to the bar below, with one review point.
-Work in this order and don't show him anything half-done:
+Work in this order and don't show him anything half-done.
+
+**One question first:** whether he wants the two optional extras, a wow
+moment and a layered hero (the wording is in
+[`references/peak-and-layered-hero.md`](references/peak-and-layered-hero.md),
+"Asking"). Ask it in one message unless he already said, then carry on
+without stopping. A yes means try it if their material supports it; a no
+means skip that file.
 
 1. **Research** (step 2 of the workflow). It includes the Google Business
    Profile: categories, services, review topic chips.

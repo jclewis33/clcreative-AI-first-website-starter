@@ -58,14 +58,15 @@ price) are never invented: leave the slot out and list it in
 Text beside a photo is the most common generated hero. Take it when the
 photo is the strongest thing the business has, and pick it on purpose.
 
-| Posture      | What it is                                                                                                   | Good for                                                                            |
-| ------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| **Split**    | text on about five columns, a big photo on seven, 60–75% of the screen tall                                  | one great photo of the work or the person (Hero `split`)                            |
-| **Poster**   | a full-bleed photo, the text low-left or on its calmest side over a scrim                                    | strong real photos, outdoor and project work (Hero `background`, `overlay: "side"`) |
-| **Ledge**    | a tall photo field, the headline resting at its base                                                         | landscapes, pools, big finished jobs                                                |
-| **Counter**  | the action is the visual: the quote form, the booking times or the offer set large beside a shorter headline | call-driven trades, clinics (the contractor hero with its form is this)             |
-| **Corridor** | one centred column, the headline larger than usual, no photo or a quiet one                                  | thin photo material; trust-led businesses                                           |
-| **Banner**   | 50–60% of the screen, the first section showing above the fold                                               | service pages, inner pages                                                          |
+| Posture      | What it is                                                                                                         | Good for                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| **Split**    | text on about five columns, a big photo on seven, 60–75% of the screen tall                                        | one great photo of the work or the person (Hero `split`)                              |
+| **Poster**   | a full-bleed photo, the text low-left or on its calmest side over a scrim                                          | strong real photos, outdoor and project work (Hero `background`, `overlay: "side"`)   |
+| **Ledge**    | a tall photo field, the headline resting at its base                                                               | landscapes, pools, big finished jobs                                                  |
+| **Counter**  | the action is the visual: the quote form, the booking times or the offer set large beside a shorter headline       | call-driven trades, clinics (the contractor hero with its form is this)               |
+| **Layered**  | the photo cut into background, subject and sometimes foreground, moving at slightly different speeds as you scroll | only when Casey opted in and a photo has a clean subject (`peak-and-layered-hero.md`) |
+| **Corridor** | one centred column, the headline larger than usual, no photo or a quiet one                                        | thin photo material; trust-led businesses                                             |
+| **Banner**   | 50–60% of the screen, the first section showing above the fold                                                     | service pages, inner pages                                                            |
 
 On every posture: the headline (about seven words), one sentence and one
 or two actions; all visible at 1280 x 800. The hero fills its screen and
