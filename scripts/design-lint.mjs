@@ -46,6 +46,17 @@ const FALSE_ALARMS = [
     /hero_scrim/,
     "the hero scrim is a gradient over the photo, not an empty picture",
   ],
+  [
+    "73",
+    /service-showcase_trigger|faq_/,
+    "collapsed accordion panels, hidden until opened",
+  ],
+  ["72", /faq_panel/, "a collapsed FAQ panel"],
+  [
+    "39b",
+    /service-showcase_trigger/,
+    "accordion rows (tall on purpose), not a row of buttons",
+  ],
 ];
 
 /** Hallmark house rules softened to advice here: gate → why. */
