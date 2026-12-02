@@ -71,6 +71,8 @@ const REVIEW_PLATFORMS = [
   "nextdoor",
   "thumbtack",
   "bbb",
+  /* Left on the business's own website (a testimonials form). */
+  "website",
 ] as const;
 
 /** A reference target: entries are `<dir>/<id>.json` (or `.mdx`). */

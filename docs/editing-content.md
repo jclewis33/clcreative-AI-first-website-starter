@@ -320,7 +320,7 @@ check stops if it is missing or misspelled):
 
 Copy a file in `src/content/reviews/` and edit `name`, `rating` (4 or 5
 only), `text` (the line the cards show; an excerpt is fine) and `platform`
-(`google`, `facebook`, `yelp`, `angi`, `nextdoor`, `thumbtack` or `bbb`).
+(`google`, `facebook`, `yelp`, `angi`, `nextdoor`, `thumbtack`, `bbb`, or `website` for a review left on your own site).
 Optional: `full` (the whole review, word for word), `date`, `meta` (the
 line under the name; default "Google review" and so on), `role` (who they
 are), `avatar` + `avatarAlt` (a reviewer photo, kept in

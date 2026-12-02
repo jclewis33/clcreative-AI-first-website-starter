@@ -82,7 +82,12 @@ export function localBusinessJsonLd(siteUrl: string = SITE.url) {
     email: SITE.email || undefined,
     telephone: SITE.phone.e164,
     priceRange: SITE.priceRange || undefined,
-    founder: { "@type": "Person", name: SITE.founder },
+    /* A person only: a founder that is just the business's own name (a
+       demo with no named owner) is no Person, so it's left out. */
+    founder:
+      SITE.founder && SITE.founder !== SITE.name
+        ? { "@type": "Person", name: SITE.founder }
+        : undefined,
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.address.street || undefined,

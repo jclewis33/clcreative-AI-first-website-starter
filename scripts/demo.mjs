@@ -276,6 +276,7 @@ const REVIEW_PLATFORMS = /** @type {const} */ ([
   ["nextdoor", /nextdoor/i],
   ["thumbtack", /thumbtack/i],
   ["bbb", /\bbbb\b|better business/i],
+  ["website", /website|our site/i],
 ]);
 
 async function main() {

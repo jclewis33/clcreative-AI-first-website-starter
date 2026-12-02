@@ -256,7 +256,8 @@ that have an `image` (every Files study does: it is required).
   `stars` (1–5), `featured` (featured sections), `order` (lowest first;
   default 100).
 - **Review**: `name`, `rating` (4 or 5 only), `text`, `platform` (`google`,
-  `facebook`, `yelp`, `angi`, `nextdoor`, `thumbtack`, `bbb`). Optional:
+  `facebook`, `yelp`, `angi`, `nextdoor`, `thumbtack`, `bbb`, `website` — left
+  on the business's own site). Optional:
   `full` (the whole review, word for word), `date` (as the platform words
   it), `meta` (the line under the name, "Panel upgrade · Round Rock";
   default "<Platform> review"), `role` (who they are, when it matters:
