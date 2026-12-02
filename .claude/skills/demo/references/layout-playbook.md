@@ -7,7 +7,7 @@ starter's section components (`component-api` skill,
 `references/local-service.md`).
 
 **Where this sits:** SKILL.md decides the page _order_ for the contractor
-direction ("Page flow (contractor home)": fill it, don't re-argue it) and
+direction ("Page flow (contractor home)", a default to improve on) and
 the Showcase and Estate directions. This file decides how each of those
 sections is _treated_, and gives the full shape for businesses those
 directions don't cover (a clinic, a restaurant, a shop, a gym). When Casey

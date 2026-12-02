@@ -66,9 +66,11 @@ Read first, once per demo:
 - [`references/layout-playbook.md`](references/layout-playbook.md): the
   page built from the visitor's job, hero postures, the compositions and
   which starter components make them, ways to open a section, rhythm.
-- [`references/themes/README.md`](references/themes/README.md): 20
+- [`references/themes/README.md`](references/themes/README.md): 50
   finished art directions (each a short file and a picture of a page built
-  in it) to draw the look from. Shortlist two or three for the trade and
+  in it) to draw the look from. All 50 are usable for any client; a
+  non-contractor business shouldn't come out looking like a contractor
+  site. Shortlist two or three for the trade and
   feel, open their pictures, pick one or none, and translate it into a
   look; never copy its CSS or its layout.
 
@@ -165,9 +167,27 @@ Picks block, so read the page instead).
 
 After the build, and after every round of fixes:
 
-1. Screenshot every page at 1440 and 390 wide (scroll first so the
-   animations fire), and look section by section.
-2. Grade against the rubric below and walk
+1. **Run the design linter** on the dev server (or the preview): the
+   home page, contact, reviews and one service page.
+
+   ```sh
+   npm run design:lint -- http://localhost:4321/ http://localhost:4321/contact http://localhost:4321/reviews http://localhost:4321/services/<slug>
+   ```
+
+   It opens each page in headless Chrome from 320 to 1920 wide and
+   reports contrast, focus rings, wrapping buttons, a hero that misses
+   its screen, walls of text, thin sections, empty picture boxes, photo
+   walls and cramped heads. Fix every `FAIL`. Fix each `REFLEX` or
+   dismiss it in your report with a reason (a `[71]` cramped head right
+   under an eyebrow is the eyebrow pattern: dismiss it). Read each
+   `WARN`. Rules Casey's bar overrides are already filtered out
+   (`scripts/design-lint.mjs`). Exit code 2 means it couldn't run: fix
+   that (Chrome, or `npx playwright install chromium`), never skip it.
+
+2. Screenshot every page at 1440 and 390 wide (scroll first so the
+   animations fire), and look section by section. The linter's own
+   screenshots are in `.design-lint/.hallmark/shots/`.
+3. Grade against the rubric below and walk
    [`references/design-tells.md`](references/design-tells.md) (what makes
    a page read as machine-made, and where Casey's bar overrides it). Then
    start a **fresh reviewer subagent** with
@@ -175,7 +195,7 @@ After the build, and after every round of fixes:
    inputs it lists, but not your own opinion, so its read isn't anchored
    on yours. Act on its first word (`recapture`, `rebuild`, `fix`,
    `ship`).
-3. Fix every material finding, then go back to 1.
+4. Fix every material finding, then go back to 1.
 
 Stop only when a round comes back clean at both widths. Running for an
 hour or two is expected. Report what the last round checked.
@@ -351,8 +371,10 @@ went into the starter, but it is not the target.
 
 ## Page flow (contractor home)
 
-The template's order, settled on the plumbing demo (Nov 2026) — fill it, don't
-re-argue it: hero (rating pill, form) → stats → emergency → services →
+The template's current default order, from the plumbing demo (Nov 2026).
+It is a starting point, not a rule: change it when the business's material
+or `references/layout-playbook.md` points to a better page, and say why in
+the brief. Default: hero (rating pill, form) → stats → emergency → services →
 symptoms ("Sound familiar?", button centred) → **reviews scrolling across
 the screen** → service-area map → how it works → story (their real photo,
 `imageSide="right"`) → comparison → lead form → FAQ → call band.

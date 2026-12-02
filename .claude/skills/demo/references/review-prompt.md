@@ -11,6 +11,8 @@ paths, not your opinion: _"Read
 - `references/design-tells.md` and SKILL.md's "The design bar for every
   section" and "Design rules from the remediation demo"
 - when Casey asked to match a demo or site: its name and screenshots
+- the last `npm run design:lint` output, with how each finding was
+  settled (the reviewer doesn't repeat what the linter already caught)
 
 Adapted from Hallmark's finish review (MIT, `themes/LICENSE-hallmark`).
 

@@ -1,11 +1,19 @@
-# Direction references: 20 themes from Hallmark
+# Direction references: Hallmark's 50 themes
 
-Twenty finished art directions, each a short file and a picture of a page
-built in it. They come from [Hallmark](https://github.com/nutlope/hallmark)
-(MIT, `LICENSE-hallmark`, copied at commit `04977e1`), picked from its 50
-for the businesses CL Creative demos: trades, outdoor work, interiors,
-health, food and local shops. The full catalog is at
+Fifty finished art directions, each a short file and a picture of a page
+built in it, from [Hallmark](https://github.com/nutlope/hallmark) (MIT,
+`LICENSE-hallmark`, copied at commit `04977e1`). They are also online at
 [usehallmark.com](https://www.usehallmark.com).
+
+**All 50 are fair game for any client.** The index is split only to make
+shortlisting faster: the first group was made for trades, outdoor work,
+interiors, health and food; the second was made for other fields
+(publishing, music, events, software) but many fit a local business with
+that feel. A bar, record shop or venue might take Overprint or Pasteup;
+a bookstore or law office Newsprint or Specimen; a salon or boutique
+Studio or Bloom; a gym Sport or Brutal; a tutoring centre Hum or
+Werkstatt. Not every local business should look like a contractor: pick
+by the business's feel, not by which group a theme sits in.
 
 **Use them at art direction (SKILL.md, "1. Art direction"), as a source
 for the look, never as a layout.** A theme is a material: paper, ink,
@@ -61,6 +69,8 @@ set that way. The design bar in SKILL.md wins over any theme file.
 
 ## Index
 
+### Made for trades, outdoor, interiors, health and food
+
 | Theme                     | Suits                                                     | Material                                                                                                                                              |
 | ------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [formwork](formwork.md)   | concrete, construction, fabrication, civil                | warm grey concrete paper, near-black ink, Oswald capitals over Archivo, square cast edges and hard shadows, black-and-white photos, one safety orange |
@@ -83,6 +93,41 @@ set that way. The design bar in SKILL.md wins over any theme file.
 | [werkstatt](werkstatt.md) | trade schools, classes, workshops, academies              | warm putty ground, near-black ink, Jost capitals over Karla, boxed ink rules, flat ultramarine, vermilion and yellow                                  |
 | [loom](loom.md)           | upholstery, tailoring, textiles, handmade goods           | ecru paper, warm near-black ink, Libre Caslon Display over Hanken Grotesk, thin rules, cloth photographed close, one indigo                           |
 | [darkroom](darkroom.md)   | photographers, videographers, print studios               | warm print-black ground with grain, fibre-white ink, condensed hairline capitals over Barlow, deep black-and-white prints, one amber                  |
+
+### Made for other fields (use them just as freely)
+
+| Theme                         | Made for                                                 | Material                                                                                                                                                                                                                                                                         |
+| ----------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [almanac](almanac.md)         | almanac, yearbook, field guide, reference                | cool slate stock with a pale printed sheet, blue-black ink, Hanken Grotesk heads over Newsreader prose with mono figures, two rule weights and square corners, one chart magenta                                                                                                 |
+| [arcade](arcade.md)           | game, indie, game studio, launch party                   | aubergine CRT ground, lilac-white ink, Bungee capitals split in RGB over Chivo, Silkscreen figures, hard offset shadows, ember and acid signals                                                                                                                                  |
+| [bloom](bloom.md)             | generative, ai creative, music, song                     | warm off-white paper with grain and a generated working grid, two quiet terracotta blooms, warm umber ink, Ranade with one roman Gambarino figure, rubber and cased parts lit from above, part tones on rounded clips                                                            |
+| [brutal](brutal.md)           | brutalist, raw, bold, high-contrast                      | near-white poster stock, near-black ink as 3px rules, boxed cells and solid fills, uppercase Libre Franklin 900 over its 400, zero radius, one acid-yellow fill                                                                                                                  |
+| [carnival](carnival.md)       | record label, podcast, comedy, indie                     | tinted paper, deep warm ink, Big Shoulders Display 800 capitals set poster-large over Golos Text, 2px rules, a hard 4px ink shadow, two accents that compete as whole fields                                                                                                     |
+| [cobalt](cobalt.md)           | api, sdk, cli, dev tool                                  | cool near-white paper, blue-grey ink and hairlines, Familjen Grotesk over IBM Plex Sans, a generated ASCII field on an 8 by 16 cell, keycaps and cut-corner panels, JetBrains Mono on graphite, one electric cobalt signal                                                       |
+| [console](console.md)         | lab, laboratory, protocol, experiment                    | graphite ground in three lightness steps, pale ink, hairline panels cut from one surface, Host Grotesk 500 for reading, Atkinson Hyperlegible Mono for what was measured, amber for a person and cool blue for an instrument                                                     |
+| [coral](coral.md)             | saas, platform, billing, payments                        | warm grey paper and a felt desk, cotton stationery lit from the left, General Sans throughout with Geist Mono figures, letterpress card controls, coral pressed into the stock for the one settled state                                                                         |
+| [dusk](dusk.md)               | treasury, banking, fintech, payments                     | a real landscape at the turn of the light behind the hero, slate below it, the product in smoked glass with a lit top edge, Wix Madefor Display at a quiet weight over Wix Madefor Text, bone wells for light surfaces, one periwinkle signal and one apricot                    |
+| [editorial](editorial.md)     | magazine, editorial, feature, culture                    | warm white uncoated stock, printed black ink with a cool tilt, Bricolage Grotesque condensed at 800 over Source Serif 4, square corners, a heavy ink rule over 1px hairlines, one printer's green                                                                                |
+| [furrow](furrow.md)           | farm, agriculture, land, field                           | warm manila paper, near-black ink in rules, a generated survey map in sienna contours and slate water, Red Hat Display 600 over Red Hat Text with Red Hat Mono figures, moulded 6px keys, a waterproof notebook card, one tangerine signal and a grass green for what is in date |
+| [grid](grid.md)               | identity, brand system, wayfinding, signage              | white poster stock, blue-black ink, Radio Canada Big 700 in sentence case over Radio Canada, flat fields of ultramarine and one Swiss red mark, no strokes                                                                                                                       |
+| [hum](hum.md)                 | daily, habit, streak, practice                           | grained cream paper pulled toward pear-yellow, torn paper edges with a pale fibre core, card-stock controls that press down, blue-black ink, Chillax throughout, three accents that never blend and a mint for growth                                                            |
+| [kiln](kiln.md)               | kiln, ceramics, pottery, firing                          | near-black ground, cream ink, Boska over Geist, smoked wells, photographs lit by the work, a heat ramp that marks temperature, one ember signal                                                                                                                                  |
+| [lumen](lumen.md)             | inference, model, llm, ai tool                           | violet-black ground, near-white ink, lowercase Instrument Serif heads a step large over Geist and Geist Mono, hairline wells, a faint blueprint grid, one molten brass signal and one rose verb                                                                                  |
+| [manifesto](manifesto.md)     | manifesto, statement, declaration, principles            | warm near-black ground, warm off-white ink, Anton capitals at poster size leaded tight over a quiet Public Sans body, hairlines, a heavy ink bar and square edges, one fighting red                                                                                              |
+| [midnight](midnight.md)       | render, 3d, animation, vfx                               | midnight-blue ground to every edge, cool white ink, Mona Sans expanded at 300 over its normal width, square-cut surfaces in lightness steps, photographs as moonlight, one azure signal                                                                                          |
+| [newsprint](newsprint.md)     | newspaper, broadsheet, journalism, publication           | pale newsprint stock, warm black ink, Zilla Slab heads over a Spectral body with Libre Franklin agate for listed figures, justified columns under hairline column rules, a double rule, one dried-brick signal                                                                   |
+| [overprint](overprint.md)     | venue, gigs, live music, festival                        | grey newsprint stock, near-black ink, wide heavy Anybody capitals over Archivo, flat square fills, a teal pass and an orange pass that print moss where they cross, photographs pulled through one pass                                                                          |
+| [pasteup](pasteup.md)         | zine, fair, market, festival                             | kraft board, a fibre wash, near-black toner, League Gothic capitals over a Newsreader galley, white copy paper on paper lifts, hard ink offsets, one sheet of fluorescent yellow                                                                                                 |
+| [ribbon](ribbon.md)           | sleep, sound, soundscape, audio                          | warm off-white or blue-black night, Instrument Sans at a quiet weight over Figtree, machined parts lit from above, the hour drawn as light on a generated canvas, one signal                                                                                                     |
+| [rim](rim.md)                 | space, satellite, earth observation, orbit               | warm black paper, warm off-white ink, Switzer 500 with Geist Mono for every measurement, square hairline surfaces, the earth photographed straight down, an orange signal and a sky-blue second                                                                                  |
+| [riso](riso.md)               | risograph, riso, print studio, print fair                | bright uncoated stock and no black, a medium blue drum for every word, a fluorescent pink drum for the fills, purple where they cross, Cabinet Grotesk 800 over Literata, grain, one word a hair out of register                                                                 |
+| [specimen](specimen.md)       | typography, type specimen, foundry, letterform           | warm oat paper, warm near-black ink, razor-hairline Bodoni Moda over Geist, square 1px rules, one ink-blue signal that also draws the metric guides                                                                                                                              |
+| [sticker](sticker.md)         | stickers, print, merch, shop                             | warm off-white paper, warm black ink, Bowlby One SC over Sofia Sans, white die-cut borders on hard offset shadows, hot pink, lime and ink fills set with type                                                                                                                    |
+| [studio](studio.md)           | design studio, creative studio, branding, brand identity | cool studio-white proof paper with an ink dot grid and grain, blue-black ink, Hedvig Letters Serif heads over Geist, crop marks on every printed piece, orange construction guides, the work photographed in true colour, one cadmium-orange signal                              |
+| [terminal](terminal.md)       | cli, terminal, shell, command-line                       | a near-black ground with a green cast in three lightness steps, pale phosphor ink and one bright phosphor signal with a dim wash of itself, every glyph Martian Mono with heads wide and text narrow, and pictures printed in the page's own glyphs                              |
+| [ultraviolet](ultraviolet.md) | music, audio, stems, remix                               | lavender paper or a violet-black night, Outfit set lowercase over Onest, hairline pills, one saturated violet in two strengths, photographs pulled into the violet                                                                                                               |
+| [vantage](vantage.md)         | lidar, scan, survey, mapping                             | blue-black ground, a live point cloud of the real thing as the hero's light, a sweep that lights it, pale steel ink, Geologica with sharpened corners at a light weight, hairline frames with corner ticks, one lime signal for what was found                                   |
+| [wayfind](wayfind.md)         | transit, metro, rail, station                            | cool grey paper, blue-black ink, Chivo Mono throughout, square 2px ink borders, ink plates, cobalt for what is live, amber for figures on ink                                                                                                                                    |
 
 No theme here fits? Write the direction from the business itself (their
 truck, their logo, their town, their materials) with the same parts a theme
