@@ -34,7 +34,8 @@
     "check:links": "node scripts/check-links.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "visual:diff": "node scripts/visual-diff.mjs",
-    "design:lint": "node scripts/design-lint.mjs"
+    "design:lint": "node scripts/design-lint.mjs",
+    "board:compare": "node scripts/board-compare.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.8",

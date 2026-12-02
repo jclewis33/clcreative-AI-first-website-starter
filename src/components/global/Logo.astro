@@ -6,7 +6,7 @@ import {
   LOGO_IMAGE,
 } from "@/config/logo-paths";
 import { SITE } from "@/config/site";
-import { lookChrome } from "@/config/looks";
+import { LOOKS, lookChrome } from "@/config/looks";
 
 interface Props {
   /** Choose which logo to render. Both variants share the same artwork —
@@ -44,6 +44,12 @@ const isBadge =
   LOGO_IMAGE && !lookChrome(SITE.look).wordmark
     ? LOGO_IMAGE.width / LOGO_IMAGE.height < 1.4
     : false;
+/* Single-colour dark art (LOGO_IMAGE.invert) turns white on a dark
+   ground: the footer, or the navbar in a look with a dark nav. */
+const invert =
+  Boolean(LOGO_IMAGE?.invert) &&
+  (variant === "footer" || LOOKS[SITE.look].nav === "dark");
+const large = LOGO_IMAGE?.size === "large";
 ---
 
 <a href={href} aria-label={ariaLabel} class={className}>
@@ -61,7 +67,9 @@ const isBadge =
           {
             "is-plate": LOGO_IMAGE.plate,
             "is-badge": isBadge,
-            "is-footer": isBadge && variant === "footer",
+            "is-footer": (isBadge || large) && variant === "footer",
+            "is-large": large,
+            "is-invert": invert,
           },
         ]}
         data-theme={LOGO_IMAGE.plate ? "light" : undefined}
@@ -135,6 +143,19 @@ const isBadge =
 
     .logo_img_wrap.is-badge.is-footer {
       height: 7rem;
+    }
+
+    /* A logo with small lettering: taller in the navbar and the footer. */
+    .logo_img_wrap.is-large {
+      height: 3.5rem;
+    }
+
+    .logo_img_wrap.is-large.is-footer {
+      height: 5rem;
+    }
+
+    .logo_img_wrap.is-invert .logo_img {
+      filter: invert(1);
     }
 
     /* The name beside the mark: in the heading face, one size, never

@@ -21,6 +21,9 @@
  *            accent words in brand-colour italic, pill buttons — remediation,
  *            inspection, restoration: work bought on trust (a
  *            remediation demo, after the Hey Segment sites)
+ *   forge    steel-grey paper, near-black ink, Bitter slab headings with
+ *            italic accents, hard ink shadows, a weld-bead eyebrow mark —
+ *            welding, fabrication, metalwork (Formwork, without the caps)
  *   estate   warm paper, light Fraunces headings, squared buttons, a dark
  *            nav with the name beside the logo — high-end finishes for
  *            homes and commercial work (decorative concrete, custom builds)
@@ -38,7 +41,8 @@ type LookFont =
   | "--font-barlow-condensed"
   | "--font-montserrat"
   | "--font-archivo"
-  | "--font-fraunces";
+  | "--font-fraunces"
+  | "--font-bitter";
 
 type Look = {
   label: string;
@@ -61,6 +65,12 @@ type Look = {
    * category pills, ProjectsEstate). @default 'standard'
    */
   pages?: "standard" | "estate";
+  /**
+   * The review cards on the standard service pages: `classic` (the
+   * Reviews section) or `google` (ReviewCards' Google-style cards, to match
+   * a home page that uses them). @default 'classic'
+   */
+  reviews?: "classic" | "google";
 };
 
 export const LOOKS = {
@@ -94,6 +104,12 @@ export const LOOKS = {
     fonts: ["--font-fraunces", "--font-inter"],
     nav: "light",
   },
+  forge: {
+    label: "Forge & steel",
+    fonts: ["--font-bitter", "--font-inter"],
+    nav: "light",
+    reviews: "google",
+  },
   estate: {
     label: "Estate & refined",
     fonts: ["--font-fraunces", "--font-inter"],
@@ -116,6 +132,7 @@ export function lookChrome(name: SiteLook): {
   navPhone: boolean;
   footer: "full" | "brief";
   pages: "standard" | "estate";
+  reviews: "classic" | "google";
 } {
   const look: Look = LOOKS[name];
   return {
@@ -123,5 +140,6 @@ export function lookChrome(name: SiteLook): {
     navPhone: look.navPhone ?? true,
     footer: look.footer ?? "full",
     pages: look.pages ?? "standard",
+    reviews: look.reviews ?? "classic",
   };
 }

@@ -37,7 +37,8 @@
 :root[data-look="rugged"],
 :root[data-look="natural"],
 :root[data-look="trusted"],
-:root[data-look="estate"] {
+:root[data-look="estate"],
+:root[data-look="forge"] {
   --section-space-large: clamp(4rem, 4.286vw + 3.143rem, 7rem);
   --section-space-main: clamp(3rem, 2.857vw + 2.429rem, 5rem);
 }
@@ -65,6 +66,7 @@
 :root[data-look="natural"],
 :root[data-look="trusted"],
 :root[data-look="estate"],
+:root[data-look="forge"],
 :root[data-look] [data-theme] {
   --footer-background: color-mix(in oklab, var(--color-dark-900), black 35%);
 }
@@ -93,7 +95,8 @@
 :root[data-look="rugged"] .nav_wrap,
 :root[data-look="natural"] .nav_wrap,
 :root[data-look="trusted"] .nav_wrap,
-:root[data-look="estate"] .nav_wrap {
+:root[data-look="estate"] .nav_wrap,
+:root[data-look="forge"] .nav_wrap {
   --nav-banner-background: color-mix(in srgb, var(--color-dark-900) 7%, var(--color-light-200));
   --nav-banner-color: var(--color-dark-900);
   /* Desktop links sit right, beside the phone and the button: a lone
@@ -422,4 +425,99 @@
 :root[data-look="trusted"] :is([data-theme="light"], [data-theme="base"]),
 :root[data-look="trusted"] :is([data-theme="dark"], [data-theme="brand"]) [data-theme-invert] {
   --heading-accent: color-mix(in oklab, var(--color-brand-500), black 32%);
+}
+
+/* =====================================================
+   FORGE — welding, fabrication, metalwork, machine shops (a welder demo,
+   Dec 2026, from Hallmark's Formwork theme without its condensed caps)
+   Galvanized-steel grey paper, a fixed near-black ink, Bitter slab
+   headings in sentence case with the accent words in italic in the
+   heading's own colour, Inter body, near-square corners, and hard offset
+   shadows in ink (nothing blurred). The brand is the hot accent: buttons,
+   stars, one figure. A "stack of dimes" weld bead marks each eyebrow.
+   ===================================================== */
+
+:root[data-look="forge"] {
+  --color-light-100: #f7f6f3;
+  --color-light-200: #ecebe7;
+  --color-dark-900: #141311;
+  --color-dark-800: #24221e;
+
+  --font-primary: var(--font-bitter), Georgia, "Times New Roman", serif;
+  --font-secondary: var(--font-inter), "Helvetica Neue", Helvetica, sans-serif;
+  --font-tertiary: var(--font-inter), "Helvetica Neue", Helvetica, sans-serif;
+  --font-body: var(--font-secondary);
+
+  --display-lg-min: 2.5;
+  --display-lg-max: 4;
+  --display-lg-weight: 600;
+  --display-lg-line-height: 1.06;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --heading-letter-spacing: -0.01em;
+  --heading-accent-style: italic;
+  --heading-accent-weight: 600;
+
+  /* The hero's star line: ink on paper (gold on the grey pill fails
+     contrast), Google gold on dark. */
+  --hero-star: var(--color-dark-900);
+
+  /* The street map in full colour, the towns and the radius in the brand
+     (the heading accent is the ink here). */
+  --map-accent: var(--color-brand-500);
+  --map-tile-filter: none;
+
+  /* The closing StepsPanel's plate casts the brand, hard. */
+  --steps-panel-shadow: 0.625rem 0.625rem 0 var(--color-brand-500);
+
+  /* Cast, never soft: every shadow is a hard offset in ink. */
+  --box-shadow-xsmall: 0.125rem 0.125rem 0 var(--color-dark-900);
+  --box-shadow-small: 0.25rem 0.25rem 0 var(--color-dark-900);
+  --box-shadow-medium: 0.375rem 0.375rem 0 var(--color-dark-900);
+  --box-shadow-large: 0.5rem 0.5rem 0 var(--color-dark-900);
+  --box-shadow-xlarge: 0.625rem 0.625rem 0 var(--color-dark-900);
+  --box-shadow-xxlarge: 0.75rem 0.75rem 0 var(--color-dark-900);
+
+  --radius-main: 0.125rem;
+  --button-radius: 0.125rem;
+  --button-font-family: var(--font-secondary);
+  --button-font-size: 1rem;
+  --button-font-weight: 600;
+  --button-text-transform: none;
+  --button-letter-spacing: normal;
+
+  --eyebrow-font-family: var(--font-secondary);
+  --eyebrow-size: 0.8125rem;
+  --eyebrow-weight: 600;
+  --eyebrow-tracking: 0.12em;
+  /* The weld bead before each eyebrow (utilities/typography.css). */
+  --eyebrow-mark: "";
+  --eyebrow-mark-color: var(--color-brand-500);
+  --eyebrow-rule-width: 2.9em;
+  --eyebrow-rule-height: 0.75em;
+  /* Six rings, each drawn over the last (black fill hides, white stroke
+     shows: a luminance mask), as on the design board. */
+  --eyebrow-mark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 12'%3E%3Cg fill='black' stroke='white' stroke-width='1.5'%3E%3Ccircle cx='6' cy='6' r='5'/%3E%3Ccircle cx='13' cy='6' r='5'/%3E%3Ccircle cx='20' cy='6' r='5'/%3E%3Ccircle cx='27' cy='6' r='5'/%3E%3Ccircle cx='34' cy='6' r='5'/%3E%3Ccircle cx='40' cy='6' r='5'/%3E%3C/g%3E%3C/svg%3E");
+
+  --chrome-font-family: var(--font-secondary);
+  --chrome-text-transform: none;
+  --chrome-letter-spacing: normal;
+}
+
+:root[data-look="forge"] :is([data-theme="dark"], .u-theme-dark) {
+  --hero-star: var(--color-star);
+}
+
+/* The accent words keep the heading's own colour: the italic is the
+   accent. Every theme block re-declares --heading-accent, so they're
+   listed. */
+:root[data-look="forge"],
+:root[data-look="forge"] [data-theme],
+:root[data-look="forge"] [data-theme-invert],
+:root[data-look="forge"] :is(.u-theme-light, .u-theme-dark, .u-theme-brand) {
+  --heading-accent: var(--text);
 }

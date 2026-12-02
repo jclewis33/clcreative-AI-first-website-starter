@@ -343,9 +343,12 @@ const hasFooter = variant === "connected" && (Boolean(cta?.label) || showPhone);
     .process-steps_eyebrow::after {
       content: "";
       flex-shrink: 0;
-      width: 1.75rem;
-      height: var(--border-width-main);
-      background-color: currentColor;
+      width: var(--eyebrow-rule-width, 1.75rem);
+      height: var(--eyebrow-rule-height, var(--border-width-main));
+      background-color: var(--eyebrow-mark-color, currentColor);
+      /* A look's mark (the forge weld bead) in place of the plain rule. */
+      mask: var(--eyebrow-mark-image, none) left center / contain no-repeat;
+      mask-mode: luminance;
     }
 
     /* One raised panel on the paper. --_ring is the panel colour, resolved

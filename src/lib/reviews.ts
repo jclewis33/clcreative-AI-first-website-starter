@@ -22,6 +22,7 @@ const PLATFORM_LABELS: Record<Review["platform"], string> = {
   nextdoor: "Nextdoor",
   thumbtack: "Thumbtack",
   bbb: "BBB",
+  website: "Website",
 };
 
 /**

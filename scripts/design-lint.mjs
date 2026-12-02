@@ -53,6 +53,11 @@ const FALSE_ALARMS = [
   ],
   ["72", /faq_panel/, "a collapsed FAQ panel"],
   [
+    "49a",
+    /nav_banner_link/,
+    "the demo banner's text is clamped to one line (u-line-clamp-1); the extra lines are hidden",
+  ],
+  [
     "39b",
     /service-showcase_trigger/,
     "accordion rows (tall on purpose), not a row of buttons",

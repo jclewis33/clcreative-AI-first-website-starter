@@ -9,6 +9,7 @@ import Visual from "@/components/ui/Visual.astro";
 import Heading from "@/components/ui/Heading.astro";
 import Text from "@/components/ui/Text.astro";
 import ChipList from "@/components/ui/ChipList.astro";
+import CheckList from "@/components/ui/CheckList.astro";
 import CtaButton from "@/components/ui/CtaButton.astro";
 import Button from "@/components/ui/Button.astro";
 import type { SectionCta } from "@/lib/cta";
@@ -47,6 +48,11 @@ type ConcernTabsItem = {
 };
 type ConcernTabsTheme = ComponentProps<typeof Section>["theme"];
 type PaddingSize = import("@/components/ui/Section.astro").PaddingSize;
+type ConcernTabsChecksStyle =
+  /** A wrapping row of pills */
+  | "chips"
+  /** A ruled checklist in two columns */
+  | "list";
 
 interface Props extends HTMLAttributes<"section"> {
   /**
@@ -60,6 +66,7 @@ interface Props extends HTMLAttributes<"section"> {
    * - `items` — `{ label, title, text, image, imageAlt, eyebrow?, takeaway?, caption?, checks?, cta?, link? }[]`; empty renders nothing
    * - `eyebrow`, `heading` (default "What is your home telling you?"), `intro`
    * - `checksLabel` — label over the chips (default "What we look at")
+   * - `checksStyle` — `chips` (default) or `list` (a ruled two-column checklist)
    * - `cta` — the button for every tab without its own `cta`
    * - Phones: the photo stacks above the text; the pills scroll sideways.
    *
@@ -86,6 +93,13 @@ interface Props extends HTMLAttributes<"section"> {
   /** Label above each tab's chip row. @default 'What we look at' */
   checksLabel?: string;
 
+  /**
+   * How each tab's `checks` show: `'chips'` (a row of pills) or `'list'`
+   * (a ruled two-column checklist; reads as a spec, not as tags).
+   * @default 'chips'
+   */
+  checksStyle?: ConcernTabsChecksStyle;
+
   /** Button for every tab that has no `cta` of its own. */
   cta?: SectionCta;
 
@@ -110,6 +124,7 @@ const {
   intro,
   items = [],
   checksLabel = "What we look at",
+  checksStyle = "chips",
   cta,
   theme,
   padding,
@@ -187,10 +202,15 @@ if (import.meta.env.DEV && render && !Astro.props.items?.length) {
                       >
                         {checksLabel}
                       </Heading>
-                      <ChipList
-                        items={item.checks.map((label) => ({ label }))}
-                        class="concern-tabs_chips"
-                      />
+                      {checksStyle === "list" && (
+                        <CheckList items={item.checks} columns={2} />
+                      )}
+                      {checksStyle !== "list" && (
+                        <ChipList
+                          items={item.checks.map((label) => ({ label }))}
+                          class="concern-tabs_chips"
+                        />
+                      )}
                     </div>
                   )}
                   {(itemCta || item.link) && (

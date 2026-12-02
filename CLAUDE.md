@@ -2,17 +2,35 @@
 
 This project uses a structured class-naming and component system. This file
 holds the rules that must always be in context; the deep reference material
-lives in **skills** — load them, don't guess:
+lives in **skills** — load them, don't guess.
 
-| Load this skill       | Before                                                                                                                                                                                                                                        |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `component-api`       | Building or editing any page/section, or using any component (Section, Layout, Card, Slider, Carousel, Tab, Accordion, forms, …) — every prop table and page pattern is there                                                                 |
-| `content-files`       | Adding or editing any content under `src/content/` (blog posts, case studies, projects, gallery, testimonials, authors, CTAs), a content build error, or wiring a content type into the Files source                                          |
-| `styling-reference`   | Styling beyond applying existing utilities: tokens/variables, theming and `data-theme-invert`, the responsive flag system, the full utility list, text rhythm/margin-trim mechanisms, image/SVG rules                                         |
-| `sanity-and-preview`  | Only with the Sanity add-on installed (`npm run addon:sanity`; the skill ships with it — in the starter repo read `addons/sanity/files/.claude/skills/sanity-and-preview/SKILL.md`): queries, TypeGen, Studio, draft preview, rebuild webhook |
-| `seo-discoverability` | JSON-LD / structured data, per-page SEO, llms.txt — and ALWAYS when adding a new static page (manual `PAGES` registry step)                                                                                                                   |
-| `setup`               | Setting up a fork as a new project                                                                                                                                                                                                            |
-| `demo`                | Building, updating or cleaning up a prospect demo (`npm run demo`, presets/, the private demos repo) — one-time setup in [docs/demo-mode.md](docs/demo-mode.md)                                                                               |
+> **What the components are for: ease, never the design.** They exist so
+> the details are done once:
+>
+> - margins, gaps, heading and paragraph sizes change in one place and
+>   match everywhere
+> - interactive pieces (tabs, sliders, pop-ups, accordions, forms) are
+>   built once with accessibility done right, so they never need rechecking
+>
+> They are not a catalog of designs to assemble a page from. A page's
+> design comes from its design (a board, a mockup, the brief), and the
+> components are restyled to match it: change a section's layout,
+> surfaces, spacing and order freely, keep the building blocks (Heading,
+> Text, Button, Visual, Section, Layout, Grid, tokens) underneath. When a
+> component's default look and the design differ, the design wins and the
+> component is restyled or the section is built from the building blocks.
+> Using sections as they come is how sites end up looking the same, and
+> plain.
+
+| Load this skill       | Before                                                                                                                                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `component-api`       | Using any component's props (Section, Layout, Heading, Button, Card, Tab, Accordion, forms, …). A lookup for the building blocks and the existing sections, NOT where a page's design starts: a demo's sections come from its design board (demo skill, "Port the board") |
+| `content-files`       | Adding or editing any content under `src/content/` (blog posts, case studies, projects, gallery, testimonials, authors, CTAs), a content build error, or wiring a content type into the Files source                                                                      |
+| `styling-reference`   | Styling beyond applying existing utilities: tokens/variables, theming and `data-theme-invert`, the responsive flag system, the full utility list, text rhythm/margin-trim mechanisms, image/SVG rules                                                                     |
+| `sanity-and-preview`  | Only with the Sanity add-on installed (`npm run addon:sanity`; the skill ships with it — in the starter repo read `addons/sanity/files/.claude/skills/sanity-and-preview/SKILL.md`): queries, TypeGen, Studio, draft preview, rebuild webhook                             |
+| `seo-discoverability` | JSON-LD / structured data, per-page SEO, llms.txt — and ALWAYS when adding a new static page (manual `PAGES` registry step)                                                                                                                                               |
+| `setup`               | Setting up a fork as a new project                                                                                                                                                                                                                                        |
+| `demo`                | Building, updating or cleaning up a prospect demo (`npm run demo`, presets/, the private demos repo) — one-time setup in [docs/demo-mode.md](docs/demo-mode.md)                                                                                                           |
 
 Other docs: [docs/new-project-checklist.md](docs/new-project-checklist.md)
 (per-fork dashboard setup), [docs/handing-off.md](docs/handing-off.md)

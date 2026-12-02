@@ -260,6 +260,7 @@ export const LOOK_NAMES = [
   "natural",
   "trusted",
   "estate",
+  "forge",
   "studio",
 ];
 
@@ -268,7 +269,8 @@ const demoObject = z.object({
   /**
    * fresh (lawn, pest, cleaning) · warm (HVAC, insulation, remodeling) ·
    * rugged (electrical, roofing, plumbing) · natural (hardscape, landscaping) ·
-   * trusted (remediation, inspection, restoration) · estate (high-end finishes)
+   * trusted (remediation, inspection, restoration) · estate (high-end finishes) ·
+   * forge (welding, fabrication, metalwork)
    */
   look: z.enum(LOOK_NAMES).default("fresh"),
   /** Contractor license, shown in the footer, e.g. "TECL #25414". */
@@ -372,6 +374,18 @@ const demoObject = z.object({
       file: image,
       /** A light backing for a dark-on-white logo on the dark nav. */
       plate: z.boolean().default(false),
+      /**
+       * Single-colour dark art on a transparent background (a black logo):
+       * drawn white on dark grounds (the footer, a dark nav) instead of a
+       * plate.
+       */
+      invert: z.boolean().optional(),
+      /**
+       * "large" for a logo whose small lettering (a tagline, "LLC") is
+       * unreadable at the regular height: a taller box in the nav and the
+       * footer.
+       */
+      size: z.enum(["regular", "large"]).optional(),
     }),
     /**
      * The text on brand-coloured buttons: "dark" or "light". Left out, it's

@@ -1,5 +1,13 @@
 # Local-service building blocks (`src/components/ui/`)
 
+> **Parts, not designs.** Everything here saves work: behaviour,
+> accessibility, data wiring, consistent spacing. None of it is a page
+> design. Restyle a section to match the design it goes into (layout,
+> surfaces, order, spacing), or build that section from the building
+> blocks. "Use when" means what a part is good for, never that a page needs
+> it. A site built from these sections as they come looks like every other
+> site built from them.
+
 Pieces taken from a real contractor build and made
 client-neutral. They suit any local-service or trades site. Every one has a
 live demo on `/components`, a `docs` prop (hover it), and a `render` prop.
