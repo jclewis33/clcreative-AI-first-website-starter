@@ -29,6 +29,17 @@ then carry on hands-off. Skip the question when he already said.
   ("Layered hero: skipped, no photo with a clean subject"). That is a
   fine outcome, not a failure.
 
+**On the board.** Both extras are drawn on the home page board (Hands-off
+step 4), so Casey approves them with everything else in the one review:
+the peak section at its full size, and the layered hero at rest (zero
+scroll), with a one-line note on the board saying how it moves. They are
+then ported like every other section ("Port the board, don't re-create
+it"), and `board:compare` checks the hero at rest against the board.
+
+**Adding one to a demo already under way** (Casey asks for it mid-build):
+draw it onto the existing board first, get his OK on that section, then
+port it. Never add it straight into the build.
+
 ## The peak (wow moment)
 
 People remember the best moment of something and how it ended; the
@@ -154,10 +165,11 @@ transparent images at some sizes.
 
 ### Where it lives in code
 
-Check first whether `Hero` can do it (it already has a `cutout` photo
-fit). Build the first one in the demo itself (the demo's page, or a Hero
-variant on the demo's starter PR branch). Send it to the starter as a
-reusable option only after it has shipped on a demo Casey liked.
+Like every board section, it is the demo's own: a section file in the
+demo (`src/components/sections/<Name>.astro`) built from the building
+blocks (Section, Heading, Text, Button, Visual, tokens), not the starter's
+`Hero` bent to fit. Send a reusable version to the starter only after
+one has shipped on a demo Casey liked.
 
 ### Check it
 
