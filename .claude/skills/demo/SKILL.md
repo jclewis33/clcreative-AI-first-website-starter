@@ -546,6 +546,13 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
     service only when every review shown is about it.
   - Starter placeholders presented as theirs: `priceRange` `$$$` in the
     JSON-LD (set `prospect.priceRange` only from their listing).
+  - The previous demo's URL in the JSON-LD: a `SITE_URL` left in your
+    local `.env` overrides `src/config/site.shared.mjs` (welder demo, Dec
+    2026: every `@id` pointed at the last demo). Keep it unset locally.
+  - A `founder` Person with no named owner, or website testimonials shown
+    as Google reviews: give `prospect.owner` only from their material, and
+    a `meta` of "Review on our website" (platform `website`) for reviews
+    from their own site.
   - A detail with no source (a "smell" symptom when the reviews say
     spots in the grout).
     General safety facts (lead is most dangerous to children) are fine;
