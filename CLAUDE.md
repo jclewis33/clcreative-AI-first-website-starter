@@ -2,7 +2,25 @@
 
 This project uses a structured class-naming and component system. This file
 holds the rules that must always be in context; the deep reference material
-lives in **skills** — load them, don't guess:
+lives in **skills** — load them, don't guess.
+
+> **What the components are for: ease, never the design.** They exist so
+> the details are done once:
+>
+> - margins, gaps, heading and paragraph sizes change in one place and
+>   match everywhere
+> - interactive pieces (tabs, sliders, pop-ups, accordions, forms) are
+>   built once with accessibility done right, so they never need rechecking
+>
+> They are not a catalog of designs to assemble a page from. A page's
+> design comes from its design (a board, a mockup, the brief), and the
+> components are restyled to match it: change a section's layout,
+> surfaces, spacing and order freely, keep the building blocks (Heading,
+> Text, Button, Visual, Section, Layout, Grid, tokens) underneath. When a
+> component's default look and the design differ, the design wins and the
+> component is restyled or the section is built from the building blocks.
+> Using sections as they come is how sites end up looking the same, and
+> plain.
 
 | Load this skill       | Before                                                                                                                                                                                                                                                                    |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

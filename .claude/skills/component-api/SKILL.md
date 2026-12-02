@@ -5,6 +5,16 @@ description: The full component reference for this starter. Load BEFORE building
 
 # Component API Reference
 
+**Read this first:** these components are for ease, never the design.
+They keep spacing and type consistent and easy to change, and they give
+interactive pieces (tabs, sliders, pop-ups, accordions, forms) their
+behaviour and accessibility once. A page's look comes from its design;
+restyle a section to match it, or build the section from the building
+blocks (Heading, Text, Button, Visual, Section, Layout, Grid, tokens).
+Never use a section as it comes just because it exists, and never bend a
+design to fit one. The "Use when" notes below say what a section is good
+for, not that a page should have it.
+
 Typed Astro components wrapping the CSS system. Every prop carries JSDoc —
 editors show autocomplete and inline descriptions, and each component has a
 `docs` prop holding its manual (hover it). `npm run check:hover` guards all of
