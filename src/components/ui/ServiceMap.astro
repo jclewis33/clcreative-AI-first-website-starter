@@ -153,7 +153,10 @@ const mapLabel =
        Per tile, not on the tile pane: a filter on the pane composites the
        tiles as one layer and opens hairline seams between them. */
     .service-map_canvas .leaflet-tile {
-      filter: var(--map-tile-filter, grayscale(1) contrast(0.92) brightness(1.04));
+      filter: var(
+        --map-tile-filter,
+        grayscale(1) contrast(0.92) brightness(1.04)
+      );
     }
 
     /* Town names: small labels, not Leaflet's default tooltip bubble. */
