@@ -473,7 +473,8 @@ try {
     assert.match(r.stderr, /demo\.json › reviews\.0\.rating/);
   }
   {
-    const r = edited((d) => d.services[0].highlights.pop());
+    // Three or four highlights; two is too few.
+    const r = edited((d) => d.services[0].highlights.splice(2));
     assert.equal(r.status, 1, out(r));
     assert.match(out(r), /panel-upgrades[\s\S]*highlights/);
   }

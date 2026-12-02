@@ -51,7 +51,9 @@ type HeroImageFit =
   /** A photo filling its rounded box (cropped to fit) */
   | "cover"
   /** A transparent cut-out (a mascot, a person): no box, whole and anchored to the bottom, its bottom edge fading out */
-  | "cutout";
+  | "cutout"
+  /** The photo fills the right half of the hero to the screen edge, top to bottom, no box (side by side only; a square photo once stacked) */
+  | "bleed";
 type HeroOverlay =
   /** Darkens toward the bottom, evenly across (any photo) */
   | "bottom"
@@ -168,9 +170,11 @@ interface Props extends HTMLAttributes<"section"> {
   imagePosition?: HeroFocus;
 
   /**
-   * Split only: `'cover'` (a photo filling its box) or `'cutout'` (a
+   * Split only: `'cover'` (a photo filling its box), `'cutout'` (a
    * transparent PNG shown whole with no box, sitting on the hero's
-   * background, its bottom edge fading out). @default 'cover'
+   * background, its bottom edge fading out) or `'bleed'` (the photo fills
+   * the hero's right half out to the screen edge, top to bottom, while the
+   * text keeps the container's left edge). @default 'cover'
    */
   imageFit?: HeroImageFit;
 
@@ -377,6 +381,8 @@ if (import.meta.env.DEV && render && ctaStyle === "form" && !form)
 /* The form card takes the second column; the text column keeps only the
    phone button (the form is the main call to action). */
 const formCard = ctaStyle === "form" && form ? form : undefined;
+const bleed =
+  hasPhoto && variant === "split" && !formCard && imageFit === "bleed";
 const proofPill = proofPosition === "above";
 /* The cut-out's texture is decoration, so it's a CSS background (no img,
    no alt), resized once here. */
@@ -406,6 +412,7 @@ const backdropUrl =
         {
           "is-side": hasPhoto && variant === "background" && overlay === "side",
         },
+        { "is-bleed": bleed },
         className,
       ]}
       {...rest}
@@ -622,7 +629,9 @@ const backdropUrl =
             </div>
           )}
 
-          {!formCard && variant === "split" && hasPhoto && (
+          {bleed && <div class="hero_bleed_spacer" aria-hidden="true" />}
+
+          {!formCard && variant === "split" && hasPhoto && !bleed && (
             <div
               class:list={[
                 "hero_media",
@@ -651,6 +660,22 @@ const backdropUrl =
           )}
         </Fragment>
       </Layout>
+
+      {/* bleed: the photo sits outside the layout (whose entrance animation
+          would trap it), placed against the hero itself on wide screens
+          and under the text once stacked. */}
+      {bleed && (
+        <div class="hero_media is-bleed">
+          <Visual
+            src={image!}
+            alt={photoAlt}
+            ratio="var(--_hero-photo-ratio)"
+            position={imagePosition}
+            radius="none"
+            priority
+          />
+        </div>
+      )}
     </Section>
   )
 }
@@ -809,6 +834,24 @@ const backdropUrl =
       --_hero-photo-ratio: 1 / 1;
     }
 
+    /* bleed: the photo's box is the hero itself (right half), not the
+       column, so it reaches the screen edge and the section's top and
+       bottom. */
+    .hero_wrap.is-bleed {
+      position: relative;
+    }
+
+    /* The container (positioned for the background slot) steps aside so
+       the bleed photo is placed against the hero itself. */
+    .hero_wrap.is-bleed > .u-container {
+      position: static;
+    }
+
+    /* Stacked, the spacer's column goes and the photo follows the text. */
+    .hero_wrap.is-bleed .u-layout-column-2:has(> .hero_bleed_spacer) {
+      display: none;
+    }
+
     @container (width >= 58em) {
       .hero_wrap.is-split .hero_layout .u-layout-column-2 {
         align-self: stretch;
@@ -822,6 +865,24 @@ const backdropUrl =
       }
 
       .hero_wrap.is-split .hero_media .u-image-wrapper {
+        height: 100%;
+      }
+
+      /* The empty half of the row the photo covers. */
+      .hero_wrap.is-bleed .u-layout-column-2:has(> .hero_bleed_spacer) {
+        display: block;
+      }
+
+      .hero_bleed_spacer {
+        min-height: 32rem;
+      }
+
+      .hero_wrap.is-bleed .hero_media.is-bleed {
+        position: absolute;
+        inset: 0 0 0 50%;
+      }
+
+      .hero_wrap.is-bleed .hero_media.is-bleed .u-image-wrapper {
         height: 100%;
       }
     }

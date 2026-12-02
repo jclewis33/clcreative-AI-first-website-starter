@@ -137,7 +137,7 @@ if (import.meta.env.DEV && render && (!heading || !images.length)) {
               {eyebrow}
             </Heading>
           )}
-          <Heading tag="h2" variant="h2" marginBottom={5}>
+          <Heading tag="h2" variant="h2" marginBottom={5} accent>
             <Fragment set:html={heading} />
           </Heading>
           {text && <Text marginBottom={6}>{text}</Text>}

@@ -23,14 +23,20 @@
  * `src` is a path under public/ (e.g. "/images/logo.png"); width and height
  * are the file's intrinsic size, so the browser reserves the right box.
  * `plate` puts a light rounded backing behind it, for a dark-on-white logo
- * that would vanish on the dark navbar. `null` draws the paths (the default).
- * An image logo is fixed artwork — it does not follow the theme colour.
+ * that would vanish on the dark navbar. `invert` is for single-colour dark
+ * art on a transparent background: it's drawn white on dark grounds (the
+ * footer, a dark navbar) instead of sitting on a plate. `size: "large"`
+ * gives a logo with small lettering a taller box. `null` draws the paths
+ * (the default). An image logo is otherwise fixed artwork — it does not
+ * follow the theme colour.
  */
 export const LOGO_IMAGE: {
   src: string;
   width: number;
   height: number;
   plate?: boolean;
+  invert?: boolean;
+  size?: "regular" | "large";
 } | null = null;
 
 /** SVG viewBox shared by every logo placement. */

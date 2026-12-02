@@ -218,7 +218,7 @@ if (import.meta.env.DEV && render) {
         rowGap={4}
       >
         {eyebrow && <Heading variant="eyebrow">{eyebrow}</Heading>}
-        <Heading tag="h2">
+        <Heading tag="h2" accent>
           <Fragment set:html={heading} />
         </Heading>
         {text && <Text muted>{text}</Text>}
@@ -454,9 +454,11 @@ if (import.meta.env.DEV && render) {
     .service-area_card_eyebrow::before {
       content: "";
       flex-shrink: 0;
-      width: 1.75rem;
-      height: 0.0625rem;
-      background-color: currentColor;
+      width: var(--eyebrow-rule-width, 1.75rem);
+      height: var(--eyebrow-rule-height, 0.0625rem);
+      background-color: var(--eyebrow-mark-color, currentColor);
+      /* A look's mark (the forge weld bead) in place of the plain rule. */
+      mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
     }
 
     /* The places: two columns, a small brand dot before each. */

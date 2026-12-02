@@ -233,7 +233,7 @@ export const SITE = {
 
   /**
    * The site's visual look (src/config/looks.ts): "studio" (the starter's
-   * own), or a home-service look — "fresh", "warm", "rugged", "natural", "trusted", "estate".
+   * own), or a home-service look — "fresh", "warm", "rugged", "natural", "trusted", "estate", "forge".
    */
   look: "studio" as SiteLook,
 

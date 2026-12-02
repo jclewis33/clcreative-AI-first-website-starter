@@ -317,6 +317,25 @@ export default defineConfig({
     },
     {
       provider: fontProviders.local(),
+      name: "Bitter",
+      cssVariable: "--font-bitter",
+      options: {
+        variants: [
+          {
+            weight: "100 900",
+            style: "normal",
+            src: ["./src/assets/fonts/bitter-latin-wght-normal.woff2"],
+          },
+          {
+            weight: "100 900",
+            style: "italic",
+            src: ["./src/assets/fonts/bitter-latin-wght-italic.woff2"],
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
       name: "IBM Plex Mono",
       cssVariable: "--font-ibm-plex-mono",
       options: {

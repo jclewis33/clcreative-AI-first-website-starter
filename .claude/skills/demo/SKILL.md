@@ -164,6 +164,15 @@ Picks block, so read the page instead).
 
 - **Copy names the place and the work.** If a sentence could sit on any
   competitor's site, rewrite it.
+- **Say it in as few words as possible** (Casey, Dec 2026, a welder demo).
+  A hard word limit felt limiting; without one the copy ran long. Lines got
+  reused across sections, sections were repeated, and things were added
+  where nothing needed to go. After drafting, cut each section to its
+  fewest words. Drop the second paragraph when the first carries it, and
+  never repeat a fact or a line elsewhere on the page. (On the welder
+  demo, the phone and "free estimate" sat in every service page's scope
+  paragraph as well as its steps and closing band; the scope paragraphs
+  lost them.)
 
 ### 3. The check-and-fix loop (no time limit)
 
@@ -261,6 +270,16 @@ Work in this order and don't show him anything half-done:
 4. **Design the whole home page** on an Artifact design canvas, every
    section to the quality bar, not just the hero (below). Then put the
    design and the deck in front of Casey together: one approval.
+   - **Draw the board to the starter.** Use its container
+     (`min(90rem, 100% − 2 × site margin)`), the look's fonts, the
+     h1/h2/display sizes, section padding and gaps, and `--radius-main`.
+     Compose each section from a starter section (Hero split,
+     ConcernTabs, StorySplit collage, ReviewCards google, FAQ split,
+     QuoteBand…) or from a variant you will really add, and name it under
+     the section.
+   - A board drawn free-hand promises a layout the build can't make. On
+     the welder demo, a 1240px container and a hand-padded hero left the
+     hero text out of line with the nav and every section below.
 5. **Build to the design**, then run the check-and-fix loop.
 
 ### The voice, in short
@@ -397,6 +416,12 @@ instead (see "Past demos").
   "24/7" is a line in the hero or the top bar.
 - **Stats row:** only numbers the business states, and only when they are
   the point; a stat that isn't a number ("Master") doesn't belong.
+  - Years in business or experience, the star rating and "24/7" (when
+    they're open round the clock) are proof.
+  - A service radius ("50–60 mi"), payment methods or "Mobile / We come to
+    you" are not: they clutter the row (Casey, welder demo).
+  - Three strong figures beat four with a filler. StatsStrip and a
+    service's `highlights` take three or four.
 - **Steps / how it works:** only when the process is a selling point or
   unusual; otherwise fold it into the close as "what happens next".
 - **Comparison table (us vs. them):** only with real, specific differences
@@ -710,7 +735,7 @@ git switch -c demo/<slug>
   site, not a different business.
 - **Lengths:**
   - `seo.description` and each `seoDescription`: at most 160 characters.
-  - `highlights`: exactly 4.
+  - `highlights`: 3 or 4, real proof only (years, the rating, hours they keep); never a filler fourth.
   - `included.images`: exactly 2.
   - Service `faqs`: at least 2.
 
@@ -746,6 +771,18 @@ builds on.
     gets white button text by default, which is hard to read: set
     `brand.text: "dark"`. Leave the hero's "Since {founded}" badge out when
     the design doesn't have one.
+  - `forge`: welding, fabrication, metalwork (a welder demo, from the
+    Formwork theme without its condensed capitals).
+    - Steel-grey paper and a fixed near-black ink, with calm Bitter slab
+      headings. The `<strong>` accent is italic in the heading's own
+      colour.
+    - Square corners and hard offset ink shadows (no blur).
+    - A "stack of dimes" weld bead before every eyebrow, in the brand
+      colour.
+    - Service pages show the Google-style review cards.
+    - Give it one hot accent (an arc orange) with `brand.text: "dark"`.
+      A black-and-white logo can take `brand.logo.invert` and
+      `size: "large"`.
   - `estate`: high-end decorative work sold to homeowners and contractors
     (a coatings demo). Its home page leads with a full-photo
     hero, path panels, a before-and-after switcher, the commercial side in

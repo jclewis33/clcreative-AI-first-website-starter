@@ -95,6 +95,7 @@ if (import.meta.env.DEV && render) {
       <div class="stats-strip_contain">
         <ul
           class:list={["stats-strip_list", valueSize === "word" && "is-words"]}
+          style={`--_stats-count: ${Math.min(items.length, 4)}`}
         >
           {items.map((item) => (
             <li class="stats-strip_item">
@@ -116,7 +117,8 @@ if (import.meta.env.DEV && render) {
 
     .stats-strip_list {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      /* One column per figure (three or four), set inline. */
+      grid-template-columns: repeat(var(--_stats-count, 4), minmax(0, 1fr));
       gap: var(--space-5);
       margin: 0;
       padding: 0;

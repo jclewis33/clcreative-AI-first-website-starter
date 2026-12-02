@@ -97,6 +97,20 @@
   color: var(--heading-accent);
 }
 
+/* A look's mark before the eyebrow (the forge look's weld bead). Off
+   unless the look sets --eyebrow-mark (to "") and --eyebrow-mark-image, a
+   tile repeated sideways and painted in the brand colour. */
+.u-text-style-eyebrow::before {
+  content: var(--eyebrow-mark, none);
+  display: inline-block;
+  inline-size: 2.5em;
+  block-size: 1em;
+  margin-inline-end: 0.75em;
+  vertical-align: -0.15em;
+  background-color: var(--eyebrow-mark-color, var(--color-brand-500));
+  mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
+}
+
 /* ======= Display heading styles — extra large, impactful headings =========
    Same bottom-margin-only pattern as heading utilities above.
    ========================================================================= */

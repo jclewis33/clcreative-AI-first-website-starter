@@ -281,10 +281,14 @@ const services = defineCollection({
           steps: z.array(z.string().min(1)).min(2),
         })
         .optional(),
-      /** Exactly four proof points for the StatsStrip. */
+      /**
+       * Three or four proof points for the StatsStrip — only real proof
+       * (years, the rating, hours they really keep); never a filler fourth.
+       */
       highlights: z
         .array(z.object({ value: z.string().min(1), label: z.string().min(1) }))
-        .length(4),
+        .min(3)
+        .max(4),
       scope: z.object({
         /** Small label over the heading (the estate page: "What it is"). */
         eyebrow: z.string().optional(),
@@ -303,7 +307,7 @@ const services = defineCollection({
               icon: z.enum(iconNames).optional(),
             }),
           )
-          .min(1),
+          .optional(),
       }),
       included: z.object({
         heading: z.string().min(1),

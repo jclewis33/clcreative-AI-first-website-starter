@@ -17,6 +17,7 @@ import IncludedList from "@/components/sections/IncludedList.astro";
 import ServiceArea from "@/components/sections/ServiceArea.astro";
 import ProcessSteps from "@/components/sections/ProcessSteps.astro";
 import Reviews from "@/components/sections/Reviews.astro";
+import ReviewCards from "@/components/sections/ReviewCards.astro";
 import FAQ from "@/components/sections/FAQ.astro";
 import CallBand from "@/components/sections/CallBand.astro";
 import LeadFormModal from "@/components/form/LeadFormModal.astro";
@@ -24,7 +25,8 @@ import { SITE } from "@/config/site";
 import { getProcess } from "@/lib/faqs";
 import { serviceFaqJsonLd } from "@/lib/jsonld";
 import { ESTIMATE_MODAL_ID } from "@/lib/cta";
-import { getServiceReviews } from "@/lib/reviews";
+import { getServiceReviews, getRating } from "@/lib/reviews";
+import { lookChrome } from "@/config/looks";
 import { geoFor } from "@/lib/service-area-geo";
 import { TOWN_LINKS } from "@/lib/area-nav";
 import {
@@ -56,6 +58,10 @@ const basePath = servicePath(service.id);
 const path = basePath;
 const pageUrl = `${SITE.url}${path}`;
 const related = relatedServices(all, service.id);
+/* The look picks the review cards: the Reviews section, or the
+   Google-style ReviewCards a look's home page uses (forge). */
+const googleReviews = lookChrome(SITE.look).reviews === "google";
+const rating = getRating();
 const process = s.process ?? (await getProcess());
 const title = `${s.seoTitle} | ${SITE.name}`;
 const description = s.seoDescription;
@@ -148,11 +154,22 @@ const ownModal = !SITE.quote;
 
   {/* Four or more reviews scroll across the screen; fewer sit as cards. */}
   <Reviews
-    render={reviews.length > 0}
+    render={reviews.length > 0 && !googleReviews}
     reviews={reviews}
     rating={s.reviewSummary?.rating}
     count={s.reviewSummary?.count}
     layout={reviews.length >= 4 ? "marquee" : "cards"}
+  />
+
+  <ReviewCards
+    render={reviews.length > 0 && googleReviews}
+    variant="google"
+    heading="What customers say"
+    reviews={reviews}
+    limit={3}
+    rating={s.reviewSummary?.rating ?? rating?.value}
+    count={s.reviewSummary?.count ?? rating?.count}
+    link={{ label: "Read all the reviews", href: "/reviews" }}
   />
 
   <FAQ eyebrow="Questions" items={faqs} />

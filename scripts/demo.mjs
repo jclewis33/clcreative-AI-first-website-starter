@@ -483,6 +483,8 @@ async function main() {
       width: logoMeta.width ?? 320,
       height: logoMeta.height ?? 96,
       plate: demo.brand.logo.plate,
+      ...(demo.brand.logo.invert ? { invert: true } : {}),
+      ...(demo.brand.logo.size === "large" ? { size: "large" } : {}),
     },
     // Local-service chrome: the look, the site-wide estimate CTA (nav,
     // mobile bar, modal), the license line and the audience page's button.

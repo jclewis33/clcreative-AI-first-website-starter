@@ -314,11 +314,13 @@ if (import.meta.env.DEV && render) {
     .symptom-cards_eyebrow::before {
       content: "";
       display: inline-block;
-      width: 1.75rem;
-      height: var(--border-width-main);
+      width: var(--eyebrow-rule-width, 1.75rem);
+      height: var(--eyebrow-rule-height, var(--border-width-main));
       margin-inline-end: 0.625rem;
       vertical-align: middle;
-      background-color: currentColor;
+      background-color: var(--eyebrow-mark-color, currentColor);
+      /* A look's mark (the forge weld bead) in place of the plain rule. */
+      mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
     }
 
     .symptom-cards_header_aside {

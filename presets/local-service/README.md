@@ -79,9 +79,12 @@ Every image field is a source: a path relative to demo.json
 - `serviceAreas`, `serviceRadius?` (`{ "center": "Palmer", "miles": 60 }`,
   a circle on the street map), `founded?`, `reviewsUrl?`, `social?`
   (`{ "Facebook": url }`), `utilityBar?`
-- `look` — `fresh` | `warm` | `rugged` | `natural` | `trusted` | `estate`
+- `look` — `fresh` | `warm` | `rugged` | `natural` | `trusted` | `estate` | `forge`
   (by trade; see `src/config/looks.ts`), and `license?` for the footer
-- `brand` — `color` (`#rrggbb`), `logo: { file, plate? }`, `text?`, `favicon?`
+- `brand` — `color` (`#rrggbb`), `logo: { file, plate?, invert?, size? }`
+  (`invert`: single-colour dark art drawn white on dark grounds instead
+  of a plate; `size: "large"` for a logo with small lettering), `text?`,
+  `favicon?`
 - `seo` — `tagline`, `description` (at most 160 characters), `image` (the
   share image, usually the home hero photo)
 - `quote` — the site-wide estimate button and form (`SITE.quote`): `label`,

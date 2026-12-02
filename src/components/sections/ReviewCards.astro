@@ -674,9 +674,11 @@ if (import.meta.env.DEV && render) {
     .review-cards_google_eyebrow::before {
       content: "";
       flex-shrink: 0;
-      width: 1.75rem;
-      height: 0.0625rem;
-      background-color: currentColor;
+      width: var(--eyebrow-rule-width, 1.75rem);
+      height: var(--eyebrow-rule-height, 0.0625rem);
+      background-color: var(--eyebrow-mark-color, currentColor);
+      /* A look's mark (the forge weld bead) in place of the plain rule. */
+      mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
     }
 
     /* The Google rating card: white, Google's G, the number in the serif. */
