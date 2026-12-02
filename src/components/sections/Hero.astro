@@ -212,7 +212,7 @@ interface Props extends HTMLAttributes<"section"> {
    */
   ctaStyle?: HeroCtaStyle;
 
-  /** Small line under the main button in the panel, e.g. "And claim $100 off". */
+  /** Small line under the buttons (or the panel's main button), e.g. "Open 24 hours, 7 days a week". */
   ctaNote?: string;
 
   /**
@@ -553,6 +553,11 @@ const backdropUrl =
               />
             )}
           </ButtonWrapper>
+        )}
+        {!panel && ctaNote && (
+          <Text variant="small" muted class="hero_note">
+            {ctaNote}
+          </Text>
         )}
         {!proofPill && proof?.text && (
           <p class="hero_proof">

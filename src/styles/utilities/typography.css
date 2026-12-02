@@ -108,7 +108,8 @@
   margin-inline-end: 0.75em;
   vertical-align: -0.15em;
   background-color: var(--eyebrow-mark-color, var(--color-brand-500));
-  mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
+  mask: var(--eyebrow-mark-image, none) left center / contain no-repeat;
+  mask-mode: luminance;
 }
 
 /* ======= Display heading styles — extra large, impactful headings =========

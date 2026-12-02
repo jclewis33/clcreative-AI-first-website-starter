@@ -52,11 +52,28 @@ was fine: the hero and two or three signature sections carried the site.
 Claude ran on each one for one to four hours, building, screenshotting
 and fixing.
 
-**What "use our design system" means:** the tokens (spacing, type scale,
-radii, theme aliases), Section and Layout, Heading/Text/Button, the forms
-(GHL), SEO and JSON-LD, the service-area map, reviews and tap-to-call
-phones. Always use those. The starter pages' section designs are a starting
-point, not a limit.
+**What "use our design system" means: the building blocks, not the
+prebuilt sections** (Casey, Dec 2026).
+
+- **Always use the building blocks:**
+  - Heading, Text, Button and ButtonWrapper, Visual, Icon
+  - Section, Layout and Grid
+  - the tokens (spacing, type scale, radii, theme aliases)
+  - the forms (GHL), SEO and JSON-LD, the service-area map and tap-to-call
+- They keep every heading, paragraph, button and gap consistent and easy
+  to change. A heading in a new size is the Heading component with a
+  different variant, never a new heading style. A button is the Button
+  component, never a hand-styled link.
+- **The prebuilt sections are not the default:** Hero, ReviewCards,
+  ConcernTabs, StorySplit, QuoteBand and the rest are starting points at
+  most.
+  - Each demo's sections are designed for that business, on the board,
+    and built from the building blocks in that demo's repo, where they can
+    change freely.
+  - Use a prebuilt section only when it renders the board's section as
+    drawn.
+  - Never bend a design to fit one. Never fit a demo into the previous
+    demo's structure: every demo gets its own look and its own sections.
 
 ### 1. Art direction (after research, before building)
 
@@ -141,18 +158,41 @@ Picks block, so read the page instead).
   hero**. There is no pre-built home layout to fill in: you compose the
   home page from the brief (see "Composing the home page").
 - **Then design every page for this business, in `src/pages/`.** The
-  page there is the demo's own: compose it from section components (the
-  starter's and new ones), write the copy as props and tag text in the
-  page, import its photos in the page, and pull the repeated content from
-  the collections. Re-running `npm run demo` never overwrites a page that
+  page there is the demo's own: build its sections to the board from the
+  building blocks (a prebuilt section only where it renders the board's
+  section as drawn), write the copy as props and tag text in the page,
+  import its photos in the page, and pull the repeated content from the
+  collections. Re-running `npm run demo` never overwrites a page that
   exists. To start a page over, delete it and re-run. The home page is composed from
   scratch around the hero ("Composing the home page"); on the other
   installed pages the neutral copy and placeholder photos are where you
   start, never what ships.
-- **New sections:** build them reusable (props, no business facts in the
-  component) and send them to the starter by PR, so every demo leaves the
-  starter with more designs to pull from. A one-off arrangement can live
-  in the demo's own page.
+- **New sections live in the demo:**
+  - Build each one from the building blocks, with props and no business
+    facts in the component, in `src/components/sections/` or the page on
+    the demo branch.
+  - They are this demo's design, free to change, and don't go to the
+    starter by default.
+  - The starter gets the generic fixes: bugs, building-block and token
+    improvements, a new look's tokens and fonts, linter and script fixes.
+  - A section is promoted to the starter only when Casey asks, or when a
+    later demo really reuses it.
+- **Overused prebuilt sections: don't reach for them by default.** Casey
+  has seen them on demo after demo (Dec 2026):
+  - the ProcessSteps timeline ("What happens when you call")
+  - ServiceArea's chip list of towns beside the map
+  - CallBand's photo-card close (a white card on a darkened photo)
+  - pill tabs and rows of pill chips
+  - the starter service template's stacked sections (stats band, scope
+    split, included list, map, timeline, reviews, FAQ, related, call band)
+
+  Each one is the same design on every site. Use one only when the board
+  draws it; otherwise build the section the board shows.
+
+- **A photo never towers over the text beside it.** A tall portrait
+  photo next to a heading and two lines is a thin section. Make the photo
+  as tall as the text (stretch it with a floor), give the text real mass,
+  or stack them. The automated pass checks it (`TALLPHOTO` below).
 - **Avoid, unless it is clearly the best choice:**
   - rows of identical white cards (icon, title, one line)
   - centre-aligned everything
@@ -281,6 +321,31 @@ Work in this order and don't show him anything half-done:
      the welder demo, a 1240px container and a hand-padded hero left the
      hero text out of line with the nav and every section below.
 5. **Build to the design**, then run the check-and-fix loop.
+   - **The design decides; the code follows.** The board is the page. The
+     build reproduces it: its layout, its surfaces (frames, shadows,
+     bands, seams), its motifs, its order and its parts.
+   - **Building blocks are the only given.** Use Heading, Text, Button,
+     Visual, Section, Layout, Grid and the tokens, so type, spacing and
+     buttons stay consistent. Everything else on the page is built to the
+     board in this demo.
+   - **Prebuilt sections and starter templates don't decide anything.**
+     A starter section, a variant or the service-page template is used
+     only when it already renders the board's section as drawn.
+   - **Pages the board didn't draw** (service, contact, reviews, About)
+     are designed in the same language as the board. Use its sections,
+     surfaces and motifs, not the starter's defaults. Each section gets
+     one job: a form, a call, the steps. Never pack three jobs into one
+     section.
+   - **This happened three times on one demo** (a welder, Dec 2026). Each
+     time the build drifted from the board to the nearest existing
+     section, and Casey had to point at it:
+     - pill tabs
+     - a timeline used on every site
+     - a grey chip map
+     - plain related cards
+     - a reused stats band
+     - a form, a call card and steps crammed into one row
+     - the hero's weld-bead seam dropped
 
 ### The voice, in short
 
@@ -332,9 +397,8 @@ Smith Plumbing, GBZ Tree):
   - **FAQ:** a rounded panel beside a "Still have a question?" card with
     the phone.
   - **Closing CTA:** a photo panel.
-- Anything the starter can't do yet becomes a reusable section or variant,
-  by PR. A one-off arrangement lives in the demo's own page
-  (`src/pages/index.astro`).
+- Anything the starter's sections don't render as drawn is built from the
+  building blocks in the demo (see "New sections live in the demo").
 
 ## Scope first: a demo is not a site build
 
@@ -357,13 +421,14 @@ went into the starter, but it is not the target.
   ("make it like the X demo": then match it; see "Past demos" above).
   Otherwise each demo's design is made for that business: its type,
   colours, layout, section mix and order. Copying the last demo by
-  default is how the early demos came out looking alike (Casey, Nov 2026). The starter is a toolkit, not a template: tokens and
-  type, section components and their variants, forms, SEO, the map,
-  reviews and tap-to-call. Pull pieces where they fit the design, and
-  build new ones when it calls for something the toolkit lacks.
-  Earlier demos' `demo.json` files
-  (`git show origin/demo/<slug>:demo/demo.json`) are still useful as a
-  reference for data shapes and service fields.
+  default is how the early demos came out looking alike (Casey, Nov 2026). The starter is a toolkit, not a template:
+  - **Its building blocks** (headings, text, buttons, visuals, layout,
+    tokens) build everything.
+  - **Its prebuilt sections** are used only where one renders the design
+    as drawn.
+    Earlier demos' `demo.json` files
+    (`git show origin/demo/<slug>:demo/demo.json`) are still useful as a
+    reference for data shapes and service fields.
 - **Design rules from the remediation demo, for any design:**
   - **Every page in the nav carries the design, not only the home page.**
     Casey caught the reviews page falling back to the classic review
@@ -386,9 +451,14 @@ went into the starter, but it is not the target.
   - **A service-area map is the real street map** (ServiceArea `card`
     or the default), never a drawn diagram.
   - **Sliders only when there are many items,** not by default.
-- **Every fix and every new section goes into the starter**, never only
-  into the demo branch: branch the starter, PR, CI, merge, then
-  `git merge upstream/main` on the demo branch.
+- **Every generic fix goes into the starter**, never only into the demo
+  branch:
+  - What counts: a bug, a building-block or token improvement, a new look,
+    a script or linter fix.
+  - How: branch the starter, PR, CI, merge, then `git merge upstream/main`
+    on the demo branch.
+  - The demo's own sections stay on the demo branch (see "New sections
+    live in the demo").
 
 ## Composing the home page
 
@@ -467,17 +537,93 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
 - **An approved design is the source of truth.** When Casey approves a
   design (an Artifact design canvas, a mockup), build THAT: the same
   sections in the same order, the same nav, buttons, banner and utility
-  bar, the same copy. Use an existing component only where it already
-  produces the design; otherwise add a variant or build a new component
-  (in the starter, reusable). Never bend the design to fit the components
-  we have — every demo built from a design should leave the starter with
-  more to pull from. Before reporting, compare the build to the design
+  bar, the same copy. Use a prebuilt section only where it already
+  produces the design; otherwise build the section from the building
+  blocks (Heading, Text, Button, Visual, Section, Layout, tokens) in the
+  demo. Never bend the design to fit the sections we have. Before reporting, compare the build to the design
   section by section, side by side, and fix every difference. One
   exception: the footer. Design boards often show a short one; the site
   uses one consistent full footer (the home page design's) on every page.
   (Casey,
   Nov 2026, coatings demo: the first build swapped his approved design's
   nav, banner order, buttons and sections for existing ones.)
+- **Port the board, don't re-create it** (Casey, Dec 2026, after a welder
+  demo drifted from its approved board three times). This is the build
+  procedure for every page with a board, and it is not optional.
+
+  **Why builds drifted:** the build rebuilt each section from a read of
+  the board on top of the nearest existing starter section. That section
+  then made every small call (its icons, its cards, its spacing, its
+  order), and no check compared the result with the board.
+
+  **The two tiers:**
+  - **Building blocks are shared and always used:** Heading, Text,
+    Button, Visual, Section, Layout, Grid, the tokens, the forms, the map,
+    SEO.
+  - **Sections are copy-and-own:** a demo's sections come from its
+    board. A starter section that is close is copied into the demo as its
+    own file and restyled to the board. One is never used as-is because
+    it exists.
+
+  **The procedure:**
+  1. **Draw the board with the starter's tokens and container** (step 4
+     above), so its CSS maps onto tokens one for one.
+  2. **Port each section.**
+     - Open the board's markup (the `.dc.html`) and copy that section's
+       structure and CSS into a demo section file
+       (`src/components/sections/<Name>.astro`).
+     - Replace raw tags with the building blocks: headings with Heading,
+       paragraphs with Text, buttons with Button, photos with Visual.
+     - Replace hard-coded values with tokens.
+     - Change nothing else. Keep every motif as drawn: seams, stamps,
+       ring marks, frames, shadows, +/− marks, notes.
+  3. **Check the board against the build before Casey sees anything.**
+     - Keep the board in the repo as a static page: `demo/board/<page>.html`
+       (the approved canvas's markup, with its images pointing at
+       `demo/assets/`).
+     - Run `npm run board:compare -- demo/board/home.html http://localhost:4321/`.
+       It renders both at 1440, cuts them into their sections in order and
+       writes side-by-side sheets (board left, build right) to
+       `.board-compare/`. It fails when a section was added, dropped or
+       merged.
+     - The fresh reviewer gets both and marks every section "matches" or
+       lists the differences.
+     - A difference is a bug, never a judgement call.
+  4. **Pages the board didn't draw** (service, contact, reviews, About)
+     reuse the board's ported sections, never the starter's templates or
+     their stacked default sections.
+
+- **Design first, components second: never force a component** (Casey,
+  Dec 2026, a welder demo, after it happened a second time).
+  - **What went wrong:** the build reached for the nearest existing
+    section for each board section. Each one carried its own design:
+    - pill tabs in place of the board's vertical list
+    - a soft stat card and a striped quote card in place of a framed
+      photo, a big quote and a ruled facts row
+    - the map flipped to the other side
+    - a darkened full-bleed close in place of the board's photo panel
+    - on service pages, a short paragraph beside a tall photo
+  - **The result:** the page stopped looking like the board, and quality
+    dropped. The starter's primitives (Section, Layout, Heading, Text,
+    Button, Visual, the container, tokens and type scale) are always the
+    building blocks. Section components are a convenience, not the design.
+  - **Before building, write the board-to-build map** in `demo/brief.md`:
+    one row per board section, saying how it will be built.
+    - Name an existing section only when it renders that section as
+      drawn: the same layout, the same parts, the same order, the same
+      surfaces.
+    - Anything else is built to the board from the primitives as a new
+      section (props, no business facts, co-located CSS), and the page
+      uses it.
+    - "Close enough" is a different design, so it isn't a match.
+  - **After building, compare each section** against the board side by
+    side, at the same width, before anything is reported. Any difference
+    in layout, surface, order or parts is a bug to fix, not a judgement
+    call. The fresh reviewer gets the board's screenshot too.
+  - **Pages with no board** (service, contact, reviews, About) carry the
+    home page's built sections and surfaces, not the starter template's
+    defaults. When the template's layout fights the design (a tall photo
+    beside a short paragraph), compose the page in the demo instead.
 - **Show, then build.** For a visual call (hero treatment, a background,
   mascot vs. photo) send 2–3 quick mockups or screenshots first; build the
   one he picks.
@@ -486,7 +632,8 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
   480–928px. Desktop and 390 had both looked fine, and Casey found it.
   For each page (home, every service page, reviews, about, contact):
   1. **Run the automated pass** below at 320, 390, 480, 600, 768, 1024,
-     1200 and 1440. It must report nothing but `u-sr-only` labels.
+     1200 and 1440. It must report nothing but `u-sr-only` labels
+     (`TALLPHOTO` included: a photo far taller than its text).
   2. **Look at full-page screenshots** at 1440, 768, 480 and 390 for:
      crops, phone numbers wrapping, text over faces, uneven or missing
      gaps, cramped tiles, and labels colliding on the map.
@@ -526,6 +673,30 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
         getComputedStyle(e).overflow !== "visible"
       )
         out.push("CLIP " + e.textContent.trim().slice(0, 25));
+    // A photo towering over the text beside it (a thin section): an
+    // image 1.6x taller than the text block that shares its row.
+    for (const img of document.querySelectorAll("main img")) {
+      const r = img.getBoundingClientRect();
+      if (!img.offsetParent || r.height < 360) continue;
+      const sec = img.closest("section");
+      if (!sec) continue;
+      const text = [...sec.querySelectorAll("h1, h2, h3, p, li")].filter(
+        (t) => {
+          const b = t.getBoundingClientRect();
+          const beside = b.right < r.left || b.left > r.right;
+          return (
+            t.offsetParent && beside && b.bottom > r.top && b.top < r.bottom
+          );
+        },
+      );
+      if (!text.length) continue;
+      const top = Math.min(...text.map((t) => t.getBoundingClientRect().top));
+      const bottom = Math.max(
+        ...text.map((t) => t.getBoundingClientRect().bottom),
+      );
+      if (r.height > (bottom - top) * 1.6)
+        out.push("TALLPHOTO " + (img.alt || "").slice(0, 25));
+    }
     return [...new Set(out)];
   };
   ```
@@ -557,8 +728,9 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
     spots in the grout).
     General safety facts (lead is most dangerous to children) are fine;
     list them in the report so Casey knows they are not from their site.
-- **Fixes and new options go into the starter** (one PR branch per demo
-  session), merged into the demo branch as you go; never only the demo.
+- **Generic fixes and building-block options go into the starter** (one PR
+  branch per demo session), merged into the demo branch as you go. The
+  demo's own sections stay in the demo.
 
 ## Building from an approved design (learned on a coatings demo, Nov 2026)
 

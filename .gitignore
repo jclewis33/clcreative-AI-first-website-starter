@@ -69,3 +69,6 @@ visual-report/
 
 # npm run design:lint output (screenshots, raw findings)
 .design-lint/
+
+# board:compare output (side-by-side sheets)
+.board-compare/

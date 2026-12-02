@@ -682,7 +682,8 @@ if (import.meta.env.DEV && render) {
       height: var(--eyebrow-rule-height, 0.0625rem);
       background-color: var(--eyebrow-mark-color, currentColor);
       /* A look's mark (the forge weld bead) in place of the plain rule. */
-      mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
+      mask: var(--eyebrow-mark-image, none) left center / contain no-repeat;
+      mask-mode: luminance;
     }
 
     /* The Google rating card: white, Google's G, the number in the serif. */

@@ -320,7 +320,8 @@ if (import.meta.env.DEV && render) {
       vertical-align: middle;
       background-color: var(--eyebrow-mark-color, currentColor);
       /* A look's mark (the forge weld bead) in place of the plain rule. */
-      mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
+      mask: var(--eyebrow-mark-image, none) left center / contain no-repeat;
+      mask-mode: luminance;
     }
 
     .symptom-cards_header_aside {

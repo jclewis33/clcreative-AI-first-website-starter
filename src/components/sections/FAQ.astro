@@ -312,7 +312,8 @@ const showHelp = isSplit && Boolean(help?.heading && help?.text);
       height: var(--eyebrow-rule-height, var(--border-width-main));
       background-color: var(--eyebrow-mark-color, currentColor);
       /* A look's mark (the forge weld bead) in place of the plain rule. */
-      mask: var(--eyebrow-mark-image, none) left center / auto 100% repeat-x;
+      mask: var(--eyebrow-mark-image, none) left center / contain no-repeat;
+      mask-mode: luminance;
     }
 
     /* The help card: a whole inverted theme (navy on the paper). */
