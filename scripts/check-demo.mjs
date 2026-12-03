@@ -17,6 +17,8 @@
  *   - bad input fails naming the field: one caught by the preset schema,
  *     one by the content schema (via astro sync)
  *   - every run names each page still exactly the preset's scaffold
+ *   - the fixture's gallery replaces the sample one, its categories join
+ *     the project ones, and /gallery is in the nav
  *   - a demo with no FAQs and no process shows neither (never the
  *     starter's sample steps), and its serviceRadius reaches SITE
  *
@@ -314,6 +316,24 @@ try {
       path.join(dir, "src/content/services/kitchen-remodeling.json"),
     ),
   );
+  // The gallery: their photos in order, their categories joined to the
+  // project ones, /gallery in the nav.
+  {
+    const gallery = JSON.parse(read("src/content/gallery.json"));
+    assert.deepEqual(
+      gallery.map((/** @type {{ id: string }} */ g) => g.id),
+      [
+        "01-200-amp-panel-upgrade",
+        "02-workshop-subpanel",
+        "03-kitchen-recessed-lighting",
+        "04-porch-lights",
+      ],
+    );
+    assert.match(
+      read("src/config/projects.ts"),
+      /\{ title: "Residential", value: "residential" \},[\s\S]*\{ title: "Lighting", value: "lighting" \},\n\];/,
+    );
+  }
 
   // Builds, and the build is a demo.
   {
@@ -357,6 +377,8 @@ try {
   assert.match(home, /4\.9 stars from 86 reviews/);
   assert.match(home, /href="\/services\/panel-upgrades"/);
   assert.doesNotMatch(home, /href="\/blog"/);
+  assert.match(home, /href="\/gallery"/);
+  assert.match(html("gallery/index.html"), /Kitchen recessed lighting/);
   // The demo footer links the pages nothing else links to.
   assert.match(home, /href="\/leave-a-review"/);
   // Service areas: a hub and one page per region, never per town.

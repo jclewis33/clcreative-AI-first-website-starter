@@ -119,6 +119,13 @@ Every image field is a source: a path relative to demo.json
 - `projects?` — their real jobs (the projects-file shape plus a `slug`):
   `/projects` and `/projects/<slug>`, in the nav; they replace the sample
   projects and the sample gallery. `projectsPage?` holds that page's words
+- `gallery?` — their own job photos for `/gallery`, in the nav:
+  `{ categories: [{ title, value }], items: [{ src, alt, caption, category, location? }] }`,
+  in the order shown. The categories are the filters (their services make
+  good ones) and join `src/config/projects.ts`; each item's `category` is
+  one of their values. It replaces the sample gallery. Crop off text
+  banners baked into their photos, and leave out any photo whose job you
+  can't caption from the photo or their own words
 - `notes.confirmOrCut` — everything inferred rather than found, for Casey to
   check before sending
 

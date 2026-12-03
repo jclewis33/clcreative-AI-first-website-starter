@@ -746,6 +746,72 @@ async function main() {
     await write("src/content/gallery.json", "[]\n");
   }
 
+  // 3c'. Gallery — their own job photos, replacing the sample gallery (after
+  // the projects step, which empties it). Its categories join the project
+  // categories (src/config/projects.ts); /gallery shows only the ones in use.
+  if (demo.gallery) {
+    await emptyDir("src/content/gallery/images");
+    const added = new Date().toISOString().slice(0, 10);
+    const entries = [];
+    for (const [i, item] of demo.gallery.items.entries()) {
+      const words = item.caption
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 40)
+        .replace(/-$/, "");
+      // Same `added` date for all: the number keeps their order.
+      const id = `${String(i + 1).padStart(2, "0")}-${words}`;
+      const file = `${id}.webp`;
+      await write(
+        `src/content/gallery/images/${file}`,
+        await webp(await img(item.src), 1800),
+      );
+      entries.push({
+        id,
+        image: `./gallery/images/${file}`,
+        alt: item.alt,
+        caption: item.caption,
+        category: item.category,
+        ...(item.location ? { location: item.location } : {}),
+        added,
+      });
+    }
+    await write(
+      "src/content/gallery.json",
+      `${JSON.stringify(entries, null, 2)}\n`,
+    );
+    const configFile = "src/config/projects.ts";
+    const config = await fs.readFile(at(configFile), "utf8");
+    const listPattern = /export const PROJECT_CATEGORIES = \[[\s\S]*?\n\];/;
+    const current = [
+      ...(config.match(listPattern)?.[0] ?? "").matchAll(
+        /\{ title: "([^"]*)", value: "([^"]*)" \}/g,
+      ),
+    ].map(([, title, value]) => ({ title, value }));
+    if (!current.length)
+      fail(`${configFile}: PROJECT_CATEGORIES isn't in the expected shape.`);
+    const merged = [
+      ...current,
+      ...demo.gallery.categories.filter(
+        (/** @type {{ title: string, value: string }} */ c) =>
+          !current.some((k) => k.value === c.value),
+      ),
+    ];
+    await write(
+      configFile,
+      config.replace(
+        listPattern,
+        `export const PROJECT_CATEGORIES = [\n${merged
+          .map(
+            (c) =>
+              `  { title: ${JSON.stringify(c.title)}, value: ${JSON.stringify(c.value)} },`,
+          )
+          .join("\n")}\n];`,
+      ),
+    );
+  }
+
   // 3d. The site-wide process steps: settings.json's `process` (the file's
   // other keys stay). Without demo.process there are none, so the sections
   // that show them skip: never the starter's sample steps.
@@ -828,6 +894,7 @@ async function main() {
     const navPaths = [
       ...(audiencePath && !audienceGroup ? [audiencePath] : []),
       ...(demo.projects ? ["/projects"] : []),
+      ...(demo.gallery ? ["/gallery"] : []),
       "/about",
       ...(hasReviewsPage ? ["/reviews"] : []),
       // Contact is in the nav as well as the footer's Company list.
@@ -896,11 +963,11 @@ export const PRESET_PROJECTS_PAGE: ProjectsPageCopy | null = ${JSON.stringify(de
       slug,
       prospect: name,
       preset: demo.preset,
-      hiddenPaths: demo.projects
-        ? preset.HIDDEN_PATHS.filter(
-            (/** @type {string} */ p) => p !== "/projects",
-          )
-        : preset.HIDDEN_PATHS,
+      hiddenPaths: preset.HIDDEN_PATHS.filter(
+        (/** @type {string} */ p) =>
+          !(p === "/projects" && demo.projects) &&
+          !(p === "/gallery" && demo.gallery),
+      ),
       bannerText: fill(defaults.bannerText ?? DEFAULT_BANNER_TEXT, vars),
       bannerHref: fill(defaults.bannerHref ?? DEFAULT_BANNER_HREF, vars),
     };
