@@ -388,6 +388,8 @@ const mapLabel =
         fillColor: accent,
         fillOpacity: 0.05,
         interactive: false,
+        // A hook for a section that styles or animates the ring.
+        className: "service-map_radius",
       })
         .addTo(map)
         .bringToBack();
