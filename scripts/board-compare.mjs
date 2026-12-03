@@ -13,6 +13,12 @@
  * .board-compare/<n>.png and an overview sheet, and prints a table of the
  * pairs with each one's first heading and height.
  *
+ * Then it checks the text: every piece of text on the board, found by its
+ * words in the matching build section, with each difference in position,
+ * size, weight, font, colour or tracking (.board-compare/text.txt). The
+ * pictures catch a wrong layout; the text check catches the numbers a
+ * glance misses.
+ *
  * It is a gate, not a score: the demo skill's check-and-fix loop has the
  * fresh reviewer read the sheets and mark each section "matches" or list
  * its differences. Exit code 1 when the section counts differ (a section
@@ -65,6 +71,51 @@ async function capture(browser, url, selector) {
         const h = el.querySelector(
           "h1:not(.u-text-style-eyebrow), h2:not(.u-text-style-eyebrow), h3:not(.u-text-style-eyebrow)",
         );
+        // Every piece of text in the section, with where it sits (from the
+        // section's top left) and how it is set, for the text check below.
+        const text = [];
+        for (const node of el.querySelectorAll("*")) {
+          const own = [...node.childNodes]
+            .filter((n) => n.nodeType === 3)
+            .map((n) => n.textContent)
+            .join("")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (!own || node.closest("[aria-hidden=true], svg")) continue;
+          // The words' own box, not the element's: a button's padding, a
+          // paragraph's max-width or an icon beside the words would
+          // otherwise read as a difference.
+          const boxes = [...node.childNodes]
+            .filter((n) => n.nodeType === 3 && n.textContent.trim())
+            .map((n) => {
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              return range.getBoundingClientRect();
+            })
+            .filter((b) => b.width && b.height);
+          if (!boxes.length) continue;
+          const t = {
+            left: Math.min(...boxes.map((b) => b.left)),
+            top: Math.min(...boxes.map((b) => b.top)),
+            width:
+              Math.max(...boxes.map((b) => b.right)) -
+              Math.min(...boxes.map((b) => b.left)),
+            height: 1,
+          };
+          if (!t.width || !t.height) continue;
+          const cs = getComputedStyle(node);
+          text.push({
+            text: own.slice(0, 40),
+            x: Math.round(t.left - r.left),
+            y: Math.round(t.top - r.top),
+            w: Math.round(t.width),
+            size: parseFloat(cs.fontSize),
+            weight: cs.fontWeight,
+            family: cs.fontFamily.split(",")[0].replace(/["']/g, "").trim(),
+            color: cs.color,
+            tracking: cs.letterSpacing,
+          });
+        }
         return {
           top: Math.round(r.top + window.scrollY),
           height: Math.round(r.height),
@@ -72,6 +123,7 @@ async function capture(browser, url, selector) {
             .replace(/\s+/g, " ")
             .trim()
             .slice(0, 48),
+          text,
         };
       })
       .filter((b) => b.height > 40);
@@ -136,6 +188,77 @@ for (let i = 0; i < pairs; i++) {
     `  ${String(i + 1).padStart(2)} ${col(a)}  ${col(b)}  ${a?.height ?? "—"} / ${b?.height ?? "—"}`,
   );
 }
+
+/* The text check: every piece of text on the board, found by its words in
+   the matching build section, and every difference in where it sits and
+   how it is set. The sheets show what a section looks like; this lists the
+   numbers a glance misses (a 48px heading where the board has 56, body
+   copy a size up, an eyebrow in the wrong ink). */
+const rgb = (c) => {
+  const m = c.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
+  if (m) return m.slice(1, 4).map((v) => Math.round(Number(v) * 255));
+  return (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+};
+const sameColor = (a, b) => {
+  const [p, q] = [rgb(a), rgb(b)];
+  return (
+    p.length === 3 &&
+    q.length === 3 &&
+    p.every((v, i) => Math.abs(v - q[i]) <= 16)
+  );
+};
+const family = (f) => f.toLowerCase().replace(/-[0-9a-f]+$/, "");
+const tracking = (t) => (t === "normal" ? 0 : parseFloat(t));
+const key = (t) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "")
+    .slice(0, 16);
+const report = [];
+let differences = 0;
+for (let i = 0; i < Math.min(board.boxes.length, build.boxes.length); i++) {
+  const pool = new Map();
+  for (const row of build.boxes[i].text) {
+    const k = key(row.text);
+    if (!pool.has(k)) pool.set(k, []);
+    pool.get(k).push(row);
+  }
+  const lines = [];
+  for (const a of board.boxes[i].text) {
+    const b = pool.get(key(a.text))?.shift();
+    if (!b) {
+      lines.push(`not in the build: "${a.text}"`);
+      continue;
+    }
+    const d = [];
+    for (const k of ["x", "y", "w"])
+      if (Math.abs(a[k] - b[k]) > 6) d.push(`${k} ${a[k]}→${b[k]}`);
+    if (Math.abs(a.size - b.size) > 0.5) d.push(`size ${a.size}→${b.size}px`);
+    if (a.weight !== b.weight) d.push(`weight ${a.weight}→${b.weight}`);
+    if (family(a.family) !== family(b.family))
+      d.push(`font ${a.family}→${b.family}`);
+    if (!sameColor(a.color, b.color)) d.push(`colour ${a.color}→${b.color}`);
+    if (Math.abs(tracking(a.tracking) - tracking(b.tracking)) > 0.2)
+      d.push(`tracking ${a.tracking}→${b.tracking}`);
+    if (d.length) lines.push(`"${a.text}": ${d.join(" · ")}`);
+  }
+  for (const rows of pool.values())
+    for (const b of rows) lines.push(`only in the build: "${b.text}"`);
+  differences += lines.length;
+  report.push(
+    `#${i + 1} ${board.boxes[i].heading || "(no heading)"}: ${lines.length ? `${lines.length} differences` : "matches"}`,
+    ...lines.map((l) => `    ${l}`),
+  );
+}
+fs.writeFileSync(path.join(OUT, "text.txt"), report.join("\n") + "\n");
+console.log(
+  `\nText check: ${differences} differences in position (over 6px), size, weight, font, colour or tracking.`,
+);
+for (const line of report.filter((l) => l.startsWith("#")))
+  console.log(`  ${line}`);
+console.log(
+  `  Every one is listed in ${path.relative(process.cwd(), OUT)}/text.txt: fix it, or say why it stays (a real review in place of placeholder words, copy Casey changed).`,
+);
 
 const total = sheets.reduce((sum, s) => sum + s.height + 20, 0);
 let y = 0;

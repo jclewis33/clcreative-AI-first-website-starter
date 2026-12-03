@@ -485,7 +485,7 @@ if (import.meta.env.DEV && render) {
 
     /* The design's eyebrow: accent colour behind a short leading rule. */
     .story-split_eyebrow {
-      color: var(--heading-accent);
+      color: var(--eyebrow-color, var(--heading-accent));
     }
 
     .story-split_eyebrow::before {

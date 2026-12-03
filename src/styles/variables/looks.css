@@ -442,11 +442,27 @@
   --color-light-200: #ecebe7;
   --color-dark-900: #141311;
   --color-dark-800: #24221e;
+  /* Google's own star gold, as on its design board. */
+  --color-star: #fbbc04;
 
   --font-primary: var(--font-bitter), Georgia, "Times New Roman", serif;
   --font-secondary: var(--font-inter), "Helvetica Neue", Helvetica, sans-serif;
   --font-tertiary: var(--font-inter), "Helvetica Neue", Helvetica, sans-serif;
   --font-body: var(--font-secondary);
+
+  /* The board's scale: sections 4 to 7rem apart (spacing.css's own main
+     value, not the one-step-less the other local-service looks take),
+     56px section headings, 34px panel titles, 16px body and 17px intros. */
+  --section-space-main: clamp(4rem, 4.286vw + 3.143rem, 7rem);
+  --h2-min: 2.25;
+  --h2-max: 3.5;
+  --h2-line-height: 1.06;
+  --h3-min: 1.75;
+  --h3-max: 2.125;
+  --text-regular-min: 1;
+  --text-regular-max: 1;
+  --text-large-min: 1.0625;
+  --text-large-max: 1.0625;
 
   --display-lg-min: 2.5;
   --display-lg-max: 4;
@@ -489,16 +505,23 @@
   --button-font-weight: 600;
   --button-text-transform: none;
   --button-letter-spacing: normal;
+  /* As on the board: the outline button drawn 2 wide, the orange one
+     sitting on a hard darker-orange edge. */
+  --button-border-width: 0.125rem;
+  --button-primary-shadow: 0 0.1875rem 0 color-mix(in srgb, var(--color-brand-500), black 35%);
 
   --eyebrow-font-family: var(--font-secondary);
   --eyebrow-size: 0.8125rem;
   --eyebrow-weight: 600;
-  --eyebrow-tracking: 0.12em;
-  /* The weld bead before each eyebrow (utilities/typography.css). */
+  --eyebrow-tracking: 0.08em;
+  /* The weld bead before each eyebrow (utilities/typography.css), at the
+     board's size: 46 by 12 against 13 type, 10 apart. A darker orange on
+     paper, the brand itself on dark (below). */
   --eyebrow-mark: "";
-  --eyebrow-mark-color: var(--color-brand-500);
-  --eyebrow-rule-width: 2.9em;
-  --eyebrow-rule-height: 0.75em;
+  --eyebrow-mark-color: color-mix(in srgb, var(--color-brand-500), black 25%);
+  --eyebrow-rule-width: 3.54em;
+  --eyebrow-rule-height: 0.923em;
+  --eyebrow-mark-gap: 0.77em;
   /* Six rings, each drawn over the last (black fill hides, white stroke
      shows: a luminance mask), as on the design board. */
   --eyebrow-mark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 12'%3E%3Cg fill='black' stroke='white' stroke-width='1.5'%3E%3Ccircle cx='6' cy='6' r='5'/%3E%3Ccircle cx='13' cy='6' r='5'/%3E%3Ccircle cx='20' cy='6' r='5'/%3E%3Ccircle cx='27' cy='6' r='5'/%3E%3Ccircle cx='34' cy='6' r='5'/%3E%3Ccircle cx='40' cy='6' r='5'/%3E%3C/g%3E%3C/svg%3E");
@@ -510,6 +533,10 @@
 
 :root[data-look="forge"] :is([data-theme="dark"], .u-theme-dark) {
   --hero-star: var(--color-star);
+  --eyebrow-mark-color: var(--color-brand-500);
+  /* The outline button in full paper on dark, as on its design board. */
+  --button-secondary-border: var(--color-light-200);
+  --button-secondary-text: var(--color-light-200);
 }
 
 /* The accent words keep the heading's own colour: the italic is the
@@ -520,4 +547,7 @@
 :root[data-look="forge"] [data-theme-invert],
 :root[data-look="forge"] :is(.u-theme-light, .u-theme-dark, .u-theme-brand) {
   --heading-accent: var(--text);
+  /* Eyebrows in a muted ink, as on its design board (#5c5952 on paper, #a8a49b
+     on dark). */
+  --eyebrow-color: color-mix(in srgb, var(--text) 67%, var(--background));
 }

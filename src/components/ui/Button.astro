@@ -659,9 +659,10 @@ const tagAttrs = resolvedHref
       vertical-align: middle;
       color: var(--button-primary-text);
       background-color: var(--button-primary-background);
-      border: var(--border-width-main) solid;
+      border: var(--button-border-width, var(--border-width-main)) solid;
       border-color: var(--button-primary-border);
       border-radius: inherit;
+      box-shadow: var(--button-primary-shadow, none);
       justify-content: center;
       align-items: center;
       height: 100%;
@@ -689,6 +690,7 @@ const tagAttrs = resolvedHref
       color: var(--button-secondary-text);
       background-color: var(--button-secondary-background);
       border-color: var(--button-secondary-border);
+      box-shadow: none;
     }
 
     [data-button-variant="secondary"]:hover > .button_main_element,
