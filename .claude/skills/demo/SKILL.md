@@ -582,7 +582,24 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
   **The procedure:**
   1. **Draw the board with the starter's tokens and container** (step 4
      above), so its CSS maps onto tokens one for one.
-  2. **Port each section.**
+  2. **Port the board's scale into the look first**, before any section.
+     Read the board's numbers and set them as the look's tokens in
+     `src/styles/variables/looks.css`:
+     - section spacing (`--section-space-main`)
+     - the heading sizes and line height (`--h2-min`/`-max`,
+       `--h2-line-height`, `--h3-*`)
+     - body and intro sizes (`--text-regular-*`, `--text-large-*`)
+     - the eyebrow: `--eyebrow-color`, `--eyebrow-tracking`, and the mark's
+       `--eyebrow-rule-width`/`-height`/`--eyebrow-mark-gap`
+     - the buttons: `--button-border-width`, `--button-primary-shadow`, the
+       secondary's border colour
+
+     On the second welder pass every section was "ported" but still read
+     off. The cause was the scale: 48px headings where the board had 56,
+     body text 18–20px where it had 16–17, eyebrows in full ink where it
+     had muted grey, and tighter section spacing.
+
+  3. **Port each section.**
      - Open the board's markup (the `.dc.html`) and copy that section's
        structure and CSS into a demo section file
        (`src/components/sections/<Name>.astro`).
@@ -591,7 +608,14 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
      - Replace hard-coded values with tokens.
      - Change nothing else. Keep every motif as drawn: seams, stamps,
        ring marks, frames, shadows, +/− marks, notes.
-  3. **Check the board against the build before Casey sees anything.**
+     - Override the building blocks' own defaults where the board differs.
+       Each of these drifted on the welder demo:
+       - Tab fades and thins the rows that aren't picked.
+       - Heading balances its lines and caps them at 30ch (pass
+         `balance={false}` and `maxWidth`).
+       - Text has an inline 60ch max-width (pass `maxWidth`).
+       - `muted` is 75% opacity, not the board's grey (set the colour).
+  4. **Check the board against the build before Casey sees anything.**
      - Keep the board in the repo as a static page: `demo/board/<page>.html`
        (the approved canvas's markup, with its images pointing at
        `demo/assets/`).
@@ -600,10 +624,17 @@ The `Reviews` section's `layout="marquee"` scrolls them (swipeable, pauses on ho
        writes side-by-side sheets (board left, build right) to
        `.board-compare/`. It fails when a section was added, dropped or
        merged.
+     - It then checks the text: every piece of text on the board, found by
+       its words in the matching build section, with each difference in
+       position, size, weight, font, colour or tracking
+       (`.board-compare/text.txt`). Fix every line, or say why it stays: a
+       real review in place of the board's placeholder words, or copy Casey
+       changed after approving the board. The pictures catch a wrong
+       layout. The text check catches the numbers a glance misses.
      - The fresh reviewer gets both and marks every section "matches" or
        lists the differences.
      - A difference is a bug, never a judgement call.
-  4. **Pages the board didn't draw** (service, contact, reviews, About)
+  5. **Pages the board didn't draw** (service, contact, reviews, About)
      reuse the board's ported sections, never the starter's templates or
      their stacked default sections.
 

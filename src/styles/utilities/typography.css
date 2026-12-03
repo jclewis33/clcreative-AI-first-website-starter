@@ -94,7 +94,7 @@
   letter-spacing: var(--eyebrow-tracking);
   margin-top: var(--eyebrow-margin-top); /* → 0 (bottom-margin only) */
   margin-bottom: var(--eyebrow-margin-bottom);
-  color: var(--heading-accent);
+  color: var(--eyebrow-color, var(--heading-accent));
 }
 
 /* A look's mark before the eyebrow (the forge look's weld bead). Off
@@ -103,9 +103,9 @@
 .u-text-style-eyebrow::before {
   content: var(--eyebrow-mark, none);
   display: inline-block;
-  inline-size: 2.5em;
-  block-size: 1em;
-  margin-inline-end: 0.75em;
+  inline-size: var(--eyebrow-rule-width, 2.5em);
+  block-size: var(--eyebrow-rule-height, 1em);
+  margin-inline-end: var(--eyebrow-mark-gap, 0.75em);
   vertical-align: -0.15em;
   background-color: var(--eyebrow-mark-color, var(--color-brand-500));
   mask: var(--eyebrow-mark-image, none) left center / contain no-repeat;
