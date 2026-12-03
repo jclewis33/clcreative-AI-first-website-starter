@@ -252,6 +252,28 @@ const projectSchema = z
   })
   .passthrough();
 
+/**
+ * Their gallery (src/content/gallery.json): their own job photos, in the
+ * order shown, each in one of the demo's categories (the /gallery filters).
+ */
+const galleryItemSchema = z.object({
+  src: image,
+  alt: text,
+  /** Says what the job is, from the photo or their own caption. */
+  caption: z.string().trim().min(1).max(60),
+  /** One of `gallery.categories`' values. */
+  category: kebab,
+  location: text.optional(),
+});
+const gallerySchema = z.object({
+  /** The filters, in order: `{ title, value }`. Their services make good ones. */
+  categories: z
+    .array(z.object({ title: text, value: kebab }))
+    .min(1)
+    .max(8),
+  items: z.array(galleryItemSchema).min(4).max(60),
+});
+
 /** The looks (src/config/looks.ts) a demo can wear. */
 export const LOOK_NAMES = [
   "fresh",
@@ -480,6 +502,11 @@ const demoObject = z.object({
    * replace the starter's sample projects (and its sample gallery).
    */
   projects: z.array(projectSchema).min(1).max(24).optional(),
+  /**
+   * Their gallery: /gallery, in the nav, filterable by `categories`. It
+   * replaces the starter's sample gallery.
+   */
+  gallery: gallerySchema.optional(),
   /** The /projects page's words (estate look); the content schema checks them. */
   projectsPage: z
     .object({
@@ -516,6 +543,17 @@ const demoObject = z.object({
 });
 
 export const demoSchema = demoObject.superRefine((demo, ctx) => {
+  if (demo.gallery) {
+    const values = new Set(demo.gallery.categories.map((c) => c.value));
+    demo.gallery.items.forEach((item, i) => {
+      if (!values.has(item.category))
+        ctx.addIssue({
+          code: "custom",
+          path: ["gallery", "items", i, "category"],
+          message: `"${item.category}" isn't one of gallery.categories' values`,
+        });
+    });
+  }
   if (!demo.areas) return;
   const seen = new Map();
   demo.areas.forEach((area, i) =>
@@ -559,6 +597,7 @@ export const PAGES = [
 
 /**
  * Nav and footer links a demo drops (the sample content stays unlinked).
- * `/projects` stays when demo.json has `projects`.
+ * `/projects` stays when demo.json has `projects`, `/gallery` when it has
+ * `gallery`.
  */
 export const HIDDEN_PATHS = ["/blog", "/case-studies", "/projects", "/gallery"];

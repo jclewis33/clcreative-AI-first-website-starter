@@ -359,6 +359,44 @@
     "navLabel": "For contractors",
     "navButton": "For contractors"
   },
+  "gallery": {
+    "categories": [
+      {
+        "title": "Panels",
+        "value": "panels"
+      },
+      {
+        "title": "Lighting",
+        "value": "lighting"
+      }
+    ],
+    "items": [
+      {
+        "src": "../../../src/assets/placeholder-images/ai-first-starter-5.webp",
+        "alt": "A new breaker panel with labelled circuits in a garage",
+        "caption": "200-amp panel upgrade",
+        "category": "panels"
+      },
+      {
+        "src": "../../../src/assets/placeholder-images/ai-first-starter-6.webp",
+        "alt": "A subpanel mounted beside a workshop door",
+        "caption": "Workshop subpanel",
+        "category": "panels"
+      },
+      {
+        "src": "../../../src/assets/placeholder-images/ai-first-starter-7.webp",
+        "alt": "Recessed lights in a finished kitchen ceiling",
+        "caption": "Kitchen recessed lighting",
+        "category": "lighting"
+      },
+      {
+        "src": "../../../src/assets/placeholder-images/ai-first-starter-8.webp",
+        "alt": "Porch lights on either side of a front door at dusk",
+        "caption": "Porch lights",
+        "category": "lighting"
+      }
+    ]
+  },
   "notes": {
     "confirmOrCut": [
       "Fictional fixture: the reviews and the rating are invented for the example; never do this for a real business."

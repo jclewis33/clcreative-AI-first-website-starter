@@ -1063,6 +1063,15 @@ builds on.
 - **Projects:** `projects` (their own jobs, with before/after `photos`)
   builds `/projects` and a page per job, in the nav; a BeforeAfterGallery
   section puts the best pairs on the home page as sliders.
+- **Gallery:** when their site has a gallery page, `gallery` in demo.json
+  (`{ categories, items }`, shape in the preset README) fills `/gallery`
+  with their photos and puts it in the nav. Use their services as the
+  categories. Crop off text banners baked into their photos (they often
+  carry a second phone number), and leave out a photo whose job you can't
+  caption from the photo or their own words. Design the page from the
+  board like any other: the starter's `/gallery` page and GalleryBrowser
+  are a starting point, not the look. Captions read from a photo go in
+  `notes.confirmOrCut`.
 - **About page (`/about`):** installed with the other starter pages on the
   first run and added to the nav and footer (`aboutNavLabel` renames the
   nav link; `aboutDescription` writes its llms.txt line, and
