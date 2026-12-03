@@ -34,6 +34,11 @@ type ServiceAreaListStyle =
   | "chips"
   /** A checklist of places, two columns past four (no links) */
   | "checklist";
+type ServiceAreaMapVariant =
+  /** The street map framed on the radius ring, the towns faintly outlined */
+  | "default"
+  /** No ring: the map frames tightly on the towns and fills them with the brand colour */
+  | "filled";
 type ServiceAreaVariant =
   /** Text and chips beside the map or photos, on the section itself */
   | "default"
@@ -61,6 +66,7 @@ interface Props extends HTMLAttributes<"section"> {
    * - `paragraphs` — more writing after `text`
    * - `areas` — place names (default `SITE.serviceAreas`)
    * - `areaStyle` — `chips` (default) or `checklist` (two columns past four)
+   * - `mapVariant` — `filled`: no radius ring, the street map zoomed in on the towns, each filled with the brand colour
    * - `areaLinks` — chip links (default: each town's region page)
    * - `geo` — town boundaries for the street map
    * - `map`, `mapLabel` — the SVG and its accessible description
@@ -108,6 +114,9 @@ interface Props extends HTMLAttributes<"section"> {
 
   /** The place this page is about: highlighted on the map. */
   currentArea?: string;
+
+  /** The street map's look (default variant): `filled` drops the radius ring, zooms in on the towns and fills them with the brand colour. @default 'default' */
+  mapVariant?: ServiceAreaMapVariant;
 
   /** Town boundaries: shows a street map with each town outlined. */
   geo?: ServiceAreaGeo[];
@@ -158,6 +167,7 @@ const {
   areaLinks = TOWN_LINKS,
   currentArea,
   geo = [],
+  mapVariant = "default",
   radius = SERVICE_RADIUS,
   map: Map,
   mapLabel,
@@ -242,9 +252,10 @@ if (import.meta.env.DEV && render) {
             <div class="service-area_map is-street">
               <ServiceMap
                 areas={geo}
-                radius={radius}
+                radius={mapVariant === "filled" && geo.length ? null : radius}
                 label={mapLabel}
                 current={currentArea}
+                variant={mapVariant}
               />
             </div>
           )}

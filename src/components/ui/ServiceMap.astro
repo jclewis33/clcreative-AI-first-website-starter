@@ -199,9 +199,10 @@ const mapLabel =
       --_area-stroke: color-mix(in oklab, var(--color-brand-500), black 30%);
     }
 
+    /* A look sets how strong the towns' fill is (--map-fill-opacity). */
     .service-map_wrap.is-filled [data-area] {
       fill: var(--_area-fill);
-      fill-opacity: 0.2;
+      fill-opacity: var(--map-fill-opacity, 0.2);
       stroke: var(--_area-stroke);
       stroke-opacity: 0.9;
       stroke-width: 2;
@@ -209,7 +210,7 @@ const mapLabel =
     }
 
     .service-map_wrap.is-filled [data-area]:is(.is-active, .is-current) {
-      fill-opacity: 0.38;
+      fill-opacity: calc(var(--map-fill-opacity, 0.2) + 0.18);
       stroke-opacity: 1;
     }
 
