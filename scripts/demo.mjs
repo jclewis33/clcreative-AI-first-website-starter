@@ -794,7 +794,8 @@ async function main() {
     const merged = [
       ...current,
       ...demo.gallery.categories.filter(
-        (c) => !current.some((k) => k.value === c.value),
+        (/** @type {{ title: string, value: string }} */ c) =>
+          !current.some((k) => k.value === c.value),
       ),
     ];
     await write(
