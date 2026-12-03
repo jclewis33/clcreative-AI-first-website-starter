@@ -378,6 +378,13 @@ try {
   assert.match(home, /href="\/services\/panel-upgrades"/);
   assert.doesNotMatch(home, /href="\/blog"/);
   assert.match(home, /href="\/gallery"/);
+  // Once in the footer (Resources), named "Gallery" in the nav.
+  assert.match(home, />\s*Gallery\s*</);
+  assert.equal(
+    read("src/data/preset-pages.ts").match(/"\/gallery"/g)?.length,
+    1,
+    "/gallery belongs in the nav only, not again in the footer's Company list",
+  );
   assert.match(html("gallery/index.html"), /Kitchen recessed lighting/);
   // The demo footer links the pages nothing else links to.
   assert.match(home, /href="\/leave-a-review"/);
