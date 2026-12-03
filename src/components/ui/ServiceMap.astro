@@ -276,10 +276,10 @@ const mapLabel =
       scrollWheelZoom: false,
       // A one-finger drag on a phone should scroll the page, not the map.
       dragging: !L.Browser.mobile,
-      // Whole zoom levels: fractional ones scale the tiles and open hairline
-      // seams between them. Filled frames tightly, so it takes quarter
-      // steps (measured seam-free in Chromium at 8.25 with per-tile grey).
-      zoomSnap: filled ? 0.25 : 1,
+      // Quarter zoom steps, so the towns or the ring fill the frame (whole
+      // steps could leave them at half its size). The tile patch above
+      // closes the hairline seams a fractional zoom opens.
+      zoomSnap: 0.25,
       attributionControl: true,
     });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -366,7 +366,7 @@ const mapLabel =
       const box = L.latLng(radius.lat, radius.lng).toBounds(meters * 2);
       bounds = bounds ? bounds.extend(box) : box;
     }
-    const pad = filled ? 10 : 24;
+    const pad = filled ? 10 : 16;
     /* Something laid over the map's end side (a panel of towns) sets
        --map-inset-end, in rem as a bare number: the map frames itself on
        the part left showing. */
