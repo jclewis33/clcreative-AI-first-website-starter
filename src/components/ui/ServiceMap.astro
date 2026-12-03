@@ -42,6 +42,9 @@ interface Props {
    * @example
    * <ServiceMap areas={HOME.serviceArea.geo} />
    *
+   * A panel laid over the map's end side sets `--map-inset-end` on the
+   * map (rem, as a bare number: `--map-inset-end: 25.5`), and the map
+   * frames the towns on the part left showing.
    * @example filled
    * <ServiceMap areas={HOME.serviceArea.geo} variant="filled" />
    */
@@ -346,7 +349,17 @@ const mapLabel =
       bounds = bounds ? bounds.extend(box) : box;
     }
     const pad = filled ? 10 : 24;
-    if (bounds) map.fitBounds(bounds, { padding: [pad, pad] });
+    /* Something laid over the map's end side (a panel of towns) sets
+       --map-inset-end, in rem as a bare number: the map frames itself on
+       the part left showing. */
+    const insetEnd =
+      (parseFloat(css.getPropertyValue("--map-inset-end")) || 0) *
+      parseFloat(getComputedStyle(document.documentElement).fontSize);
+    if (bounds)
+      map.fitBounds(bounds, {
+        paddingTopLeft: [pad, pad],
+        paddingBottomRight: [pad + insetEnd, pad],
+      });
     if (radius) {
       L.circle([radius.lat, radius.lng], {
         radius: meters,
