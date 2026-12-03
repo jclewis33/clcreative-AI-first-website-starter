@@ -900,8 +900,9 @@ async function main() {
       // Contact is in the nav as well as the footer's Company list.
       "/contact",
     ];
+    // The footer's Resources list already links /projects and /gallery.
     const footerPaths = navPaths.filter(
-      (p) => p !== "/projects" && p !== "/contact",
+      (p) => p !== "/projects" && p !== "/gallery" && p !== "/contact",
     );
     const groupLinks =
       audiencePath && audienceGroup ? { [audienceGroup]: [audiencePath] } : {};
@@ -946,7 +947,9 @@ export const PRESET_NAV: NavMenuItem[] = ${JSON.stringify(
         navPaths.map((p) =>
           p === "/about" && demo.aboutNavLabel
             ? { path: p, label: demo.aboutNavLabel }
-            : { path: p },
+            : p === "/gallery"
+              ? { path: p, label: "Gallery" }
+              : { path: p },
         ),
       )};
 export const PRESET_FOOTER: FooterLink[] = ${JSON.stringify(footerPaths)};
