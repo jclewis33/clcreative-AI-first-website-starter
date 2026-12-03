@@ -155,7 +155,10 @@ const mapLabel =
     /* Greyed streets, so the brand-coloured outlines carry the colour.
        Per tile, not on the tile pane: a filter on the pane composites the
        tiles as one layer and opens hairline seams between them. */
+    /* Tiles overlap by a pixel (the script), so they blend normally:
+       Leaflet's own plus-lighter adds the overlap into a bright seam. */
     .service-map_canvas .leaflet-tile {
+      mix-blend-mode: normal;
       filter: var(
         --map-tile-filter,
         grayscale(1) contrast(0.92) brightness(1.04)
@@ -230,6 +233,20 @@ const mapLabel =
       geometry: { type: string; coordinates: any };
     }[];
     const L = (await import("leaflet")).default;
+    /* At a fractional zoom the scaled tiles leave hairline seams between
+       them. Drawing every tile one pixel larger closes them (the next tile
+       covers the overlap; the CSS sets normal blending for it). */
+    const grid = L.GridLayer.prototype as any;
+    if (!grid._seamFix) {
+      const initTile = grid._initTile;
+      grid._initTile = function (tile: HTMLElement) {
+        initTile.call(this, tile);
+        const size = this.getTileSize();
+        tile.style.width = `${size.x + 1}px`;
+        tile.style.height = `${size.y + 1}px`;
+      };
+      grid._seamFix = true;
+    }
 
     const filled = wrap.dataset.variant === "filled";
     const css = getComputedStyle(wrap);
