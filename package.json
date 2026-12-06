@@ -38,18 +38,18 @@
     "board:compare": "node scripts/board-compare.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.8",
+    "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
-    "@astrojs/sitemap": "^3.7.5",
-    "astro": "^7.3.2",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
     "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "swiper": "^12.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/leaflet": "^1.9.22",
+    "@types/leaflet": "^1.9.23",
     "node-html-parser": "^7.1.0",
     "pixelmatch": "^8.0.0",
     "playwright": "^1.65.1",
@@ -57,9 +57,9 @@
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^0.14.1",
     "puppeteer-core": "^24.43.1",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "wrangler": "^4.151.1",
+    "wrangler": "^4.169.0",
     "yaml": "^2.9.1"
   },
   "overrides": {
