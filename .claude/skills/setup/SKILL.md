@@ -103,6 +103,17 @@ make by copying the existing pattern.
 - Confirm this is a fork (see the guard above).
 - Read [docs/new-project-checklist.md](../../../docs/new-project-checklist.md) for
   the current per-fork specifics and any updated dependency pins.
+- **Work on a branch named `preview`**, not a `claude/…` branch. Cloudflare's
+  preview link is `<branch>-<worker>.workers.dev`, and Casey sends it to the
+  client (Supreme Painting, Dec 2026: the branch had to be renamed, which
+  closed the open PR).
+- **A client repo can't pass `check:demo`.** That check runs the prospect-demo
+  tool, which needs the starter's own pages. Remove the demo tool in one
+  commit (presets/, `scripts/demo.mjs`, `scripts/check-demo.mjs`, their npm
+  scripts and CI step, the `demo` skill, `docs/demo-mode.md`; Supreme
+  Painting's commit 9bc2550 is the full list). **Keep** the
+  `build-from-design` skill, `scripts/board-compare.mjs` and
+  `scripts/design-lint.mjs`: the client build needs them.
 
 ## Step 1 — Scope the project (the decision gate)
 
@@ -390,6 +401,16 @@ npm run format
 - **Files** → work through [references/no-cms.md](references/no-cms.md) (the
   content handoff), then come back here.
 
+## Step 5a — Build the pages from the approved design
+
+When the site has an approved design (an Artifact canvas, boards, a mockup),
+load the `build-from-design` skill before building any page and follow it:
+save the boards in `design/board/`, port the scale into the look, port each
+section, and run `npm run board:compare`, the design linter and the width,
+heading-line and contrast checks before Casey sees anything. Its change
+rules apply to every revision after that. Supreme Painting (Dec 2026) skipped
+this and took two days of corrections.
+
 ## Step 6 — Verify: run exactly what CI runs
 
 **Run the full gate, not a subset.**
@@ -498,6 +519,9 @@ Then run the **§7 post-launch verification** curl block from the checklist.
   explicitly** (Step 1.1), and the matching branch was completed or explicitly
   deferred.
 - Config files carry the new identity, and **every CI check passes** (Step 6).
+- **A site with a design was built with `build-from-design`** (Step 5a):
+  every page with a board passed `board:compare` and the width,
+  heading-line and contrast checks, and `design/patterns.md` exists.
 - **The Claude PR review question was asked** (Step 1.3): "No" deleted
   `claude-review.yml`; "Yes" kept it, set `.github/CODEOWNERS` to the
   site's maintainer, and handed off the app, the repo owner's own key and

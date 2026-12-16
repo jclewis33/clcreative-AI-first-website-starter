@@ -3,7 +3,7 @@
  * board:compare — the approved design board beside the built page, section
  * by section, so drift from the design is seen before anyone else sees it.
  *
- *   npm run board:compare -- demo/board/home.html http://localhost:4321/
+ *   npm run board:compare -- design/board/home.html http://localhost:4321/   (a demo: demo/board/)
  *   npm run board:compare -- demo/board/home.html http://localhost:4321/ --width 1440
  *
  * Both are rendered at the same width (default 1440) and cut into their
@@ -19,7 +19,7 @@
  * pictures catch a wrong layout; the text check catches the numbers a
  * glance misses.
  *
- * It is a gate, not a score: the demo skill's check-and-fix loop has the
+ * It is a gate, not a score: the build-from-design skill's check has the
  * fresh reviewer read the sheets and mark each section "matches" or list
  * its differences. Exit code 1 when the section counts differ (a section
  * was added, dropped or merged); 2 when it can't run.

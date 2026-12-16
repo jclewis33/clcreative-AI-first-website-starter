@@ -22,15 +22,16 @@ lives in **skills** — load them, don't guess.
 > Using sections as they come is how sites end up looking the same, and
 > plain.
 
-| Load this skill       | Before                                                                                                                                                                                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `component-api`       | Using any component's props (Section, Layout, Heading, Button, Card, Tab, Accordion, forms, …). A lookup for the building blocks and the existing sections, NOT where a page's design starts: a demo's sections come from its design board (demo skill, "Port the board") |
-| `content-files`       | Adding or editing any content under `src/content/` (blog posts, case studies, projects, gallery, testimonials, authors, CTAs), a content build error, or wiring a content type into the Files source                                                                      |
-| `styling-reference`   | Styling beyond applying existing utilities: tokens/variables, theming and `data-theme-invert`, the responsive flag system, the full utility list, text rhythm/margin-trim mechanisms, image/SVG rules                                                                     |
-| `sanity-and-preview`  | Only with the Sanity add-on installed (`npm run addon:sanity`; the skill ships with it — in the starter repo read `addons/sanity/files/.claude/skills/sanity-and-preview/SKILL.md`): queries, TypeGen, Studio, draft preview, rebuild webhook                             |
-| `seo-discoverability` | JSON-LD / structured data, per-page SEO, llms.txt — and ALWAYS when adding a new static page (manual `PAGES` registry step)                                                                                                                                               |
-| `setup`               | Setting up a fork as a new project                                                                                                                                                                                                                                        |
-| `demo`                | Building, updating or cleaning up a prospect demo (`npm run demo`, presets/, the private demos repo) — one-time setup in [docs/demo-mode.md](docs/demo-mode.md)                                                                                                           |
+| Load this skill       | Before                                                                                                                                                                                                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `component-api`       | Using any component's props (Section, Layout, Heading, Button, Card, Tab, Accordion, forms, …). A lookup for the building blocks and the existing sections, NOT where a page's design starts: a page's sections come from its design board (`build-from-design` skill) |
+| `build-from-design`   | Building any page from an approved design (canvas, boards, mockup) on a client site or a demo, reporting a build as ready, and before acting on ANY change request to a built page (move, restyle, add a card, arrow or animation)                                     |
+| `content-files`       | Adding or editing any content under `src/content/` (blog posts, case studies, projects, gallery, testimonials, authors, CTAs), a content build error, or wiring a content type into the Files source                                                                   |
+| `styling-reference`   | Styling beyond applying existing utilities: tokens/variables, theming and `data-theme-invert`, the responsive flag system, the full utility list, text rhythm/margin-trim mechanisms, image/SVG rules                                                                  |
+| `sanity-and-preview`  | Only with the Sanity add-on installed (`npm run addon:sanity`; the skill ships with it — in the starter repo read `addons/sanity/files/.claude/skills/sanity-and-preview/SKILL.md`): queries, TypeGen, Studio, draft preview, rebuild webhook                          |
+| `seo-discoverability` | JSON-LD / structured data, per-page SEO, llms.txt — and ALWAYS when adding a new static page (manual `PAGES` registry step)                                                                                                                                            |
+| `setup`               | Setting up a fork as a new project                                                                                                                                                                                                                                     |
+| `demo`                | Building, updating or cleaning up a prospect demo (`npm run demo`, presets/, the private demos repo) — one-time setup in [docs/demo-mode.md](docs/demo-mode.md)                                                                                                        |
 
 Other docs: [docs/new-project-checklist.md](docs/new-project-checklist.md)
 (per-fork dashboard setup), [docs/handing-off.md](docs/handing-off.md)
@@ -44,6 +45,26 @@ review a PR).
 > **Forking this repo for a new project?** Start with the checklist above —
 > most of a rebrand is config (`src/config/site.ts`, `site.shared.mjs`,
 > `src/data/site-structure.ts`, brand color, logo), not find-and-replace.
+
+---
+
+## Changing a built page (the rules that bite)
+
+Casey's change requests are exact; most corrections on the Supreme Painting
+build were side effects of a change he asked for. Full rules: the
+`build-from-design` skill.
+
+- **Do what was asked and nothing more.** If it seems to need a second
+  change, make the asked one and mention the other in one line.
+- **A move is only a move:** a section keeps its background, theme,
+  padding, animation and props when its position changes.
+- **Reuse the site's own pattern** (arrow, card, steps, before/after) from
+  `design/patterns.md` and the pages that have one. Never add a second
+  style of something the site already has.
+- **Animations** use the GSAP keyword attributes, sparingly, chosen per
+  section, and never on a hero's text or image.
+- **Copy states only facts from the client's intake or site:** no
+  offering, guarantee, booking method or membership they didn't state.
 
 ---
 
