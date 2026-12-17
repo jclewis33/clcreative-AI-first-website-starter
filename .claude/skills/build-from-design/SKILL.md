@@ -68,6 +68,7 @@ copy.
    cause was the scale: 48px headings where the board had 56, body text
    18 to 20px where it had 16 to 17, eyebrows in full ink where it had
    muted grey, and tighter section spacing.
+
 4. **Write the board-to-build map** in `design/brief.md` (`demo/brief.md`
    on a demo): one row per board section, saying how it will be built.
    - Name an existing section only when it renders that section as drawn:
