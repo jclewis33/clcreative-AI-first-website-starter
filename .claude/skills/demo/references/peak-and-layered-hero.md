@@ -33,8 +33,8 @@ then carry on hands-off. Skip the question when he already said.
 step 4), so Casey approves them with everything else in the one review:
 the peak section at its full size, and the layered hero at rest (zero
 scroll), with a one-line note on the board saying how it moves. They are
-then ported like every other section ("Port the board, don't re-create
-it"), and `board:compare` checks the hero at rest against the board.
+then ported like every other section (the `build-from-design` skill's
+procedure), and `board:compare` checks the hero at rest against the board.
 
 **Adding one to a demo already under way** (Casey asks for it mid-build):
 draw it onto the existing board first, get his OK on that section, then

@@ -4,7 +4,7 @@
  * outlined in the accent colour, and its name on it. The home-service
  * "where we work" picture: homeowners look for their own town on it.
  *
- * Streets are OpenStreetMap tiles, greyed so the outlines carry the colour
+ * Streets are OpenStreetMap tiles in colour, toned down so the outlines stand out
  * (attribution shown, as the tile licence requires). The outlines are real
  * boundaries from OpenStreetMap, fetched ONCE when the site is generated
  * (scripts/lib/service-area-geo.mjs) and passed in as `areas` — the page
@@ -152,7 +152,9 @@ const mapLabel =
       font-family: var(--font-secondary);
     }
 
-    /* Greyed streets, so the brand-coloured outlines carry the colour.
+    /* Streets in their own colour, toned down a touch so the brand-coloured
+       outlines still stand out (Casey, Dec 2026: no more greyscale maps).
+       A look can set --map-tile-filter, e.g. grayscale(1) for a mono map.
        Per tile, not on the tile pane: a filter on the pane composites the
        tiles as one layer and opens hairline seams between them. */
     /* Tiles overlap by a pixel (the script), so they blend normally:
@@ -161,7 +163,7 @@ const mapLabel =
       mix-blend-mode: normal;
       filter: var(
         --map-tile-filter,
-        grayscale(1) contrast(0.92) brightness(1.04)
+        saturate(0.85) contrast(0.96) brightness(1.02)
       );
     }
 

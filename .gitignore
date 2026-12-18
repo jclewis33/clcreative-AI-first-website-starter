@@ -44,6 +44,7 @@ preview/.env
 !.claude/skills/seo-discoverability
 !.claude/skills/content-files
 !.claude/skills/demo
+!.claude/skills/build-from-design
 # CL Creative's copywriting method (StoryBrand + the human-voice rules).
 !.claude/skills/cl-creative-storybrand-copywriter
 

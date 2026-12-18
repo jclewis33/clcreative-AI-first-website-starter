@@ -1391,6 +1391,10 @@ const searchSvg = `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" vi
         border-radius 0.3s ease,
         border-color 0.3s ease;
       pointer-events: auto;
+      /* A look whose bar is already light can drop the logo's plate
+         (--nav-logo-plate: transparent); on a rounded pill the plate's
+         corner otherwise pokes past the curve. */
+      --logo-plate-background: var(--nav-logo-plate, var(--background-2));
     }
 
     /* Tier 3 — inner layout container.
@@ -1414,9 +1418,11 @@ const searchSvg = `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" vi
    Uses :has() on nav_wrap targeting hamburger specifically, NOT the generic
    data-state system, to avoid conflicts with dropdown aria-expanded. */
     .nav_wrap:has(.nav_hamburger_wrap[aria-expanded="true"]) .nav_inner {
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-      border-bottom-color: transparent;
+      /* A look with --nav-menu-gap opens the menu as a separate tray below
+         the bar: it sets --nav-open-radius to keep the bar's own shape. */
+      border-bottom-left-radius: var(--nav-open-radius, 0);
+      border-bottom-right-radius: var(--nav-open-radius, 0);
+      border-bottom-color: var(--nav-open-border, transparent);
     }
 
     /* When a mega menu is open, flatten bottom corners so the mega panel
@@ -1674,21 +1680,30 @@ const searchSvg = `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" vi
 
     .nav_mobile_menu {
       background-color: var(--nav-background);
-      border-radius: 0 0 var(--nav-radius) var(--nav-radius);
+      /* Its own radius token: a pill nav's --nav-radius (radius-full) on a
+         tall panel turns it into an oval that clips the links. */
+      border-radius: var(--nav-menu-radius-top, 0) var(--nav-menu-radius-top, 0)
+        var(--nav-menu-radius, var(--nav-radius))
+        var(--nav-menu-radius, var(--nav-radius));
       border: var(--border-width-main) solid var(--border);
-      border-top: none;
+      border-top: var(--nav-menu-border-top, none);
       max-width: var(--nav-max-width-inner);
       max-height: calc(100svh - var(--nav-height-total));
-      width: 100%;
       margin: 0 auto;
       padding: var(--space-4) var(--nav-spacing-inner-horizontal) var(--space-6);
       overflow-y: auto;
 
-      /* Out of flow — never takes up space in the sticky nav_wrap */
+      /* Out of flow — never takes up space in the sticky nav_wrap.
+         Inset by the outer spacing so a floating pill's panel hangs
+         straight off the bar (no gap, same width); 0 in full-width mode. */
       position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
+      top: calc(
+        100% - var(--nav-spacing-outer-vertical, 0rem) +
+          var(--nav-menu-gap, 0rem)
+      );
+      left: var(--nav-spacing-outer-horizontal, 0rem);
+      right: var(--nav-spacing-outer-horizontal, 0rem);
+      width: auto;
 
       /* Clip-path animation — collapsed by default */
       clip-path: inset(0 0 100% 0);

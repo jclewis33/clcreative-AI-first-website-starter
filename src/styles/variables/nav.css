@@ -100,6 +100,29 @@
   --nav-radius: var(--radius-none);
 
   /* =====================================================
+     MOBILE MENU — attached panel or separate tray
+     Attached (the default, right for full-width): the panel
+     joins the bar and the bar's bottom corners square off.
+     Tray (right for a pill, especially a round one): the bar
+     keeps its exact shape and the menu opens as its own card
+     a small gap below it. Supreme Painting (Dec 2026): the
+     attached panel on a radius-full pill turned into an oval
+     that clipped links, then reshaped the pill. Uncomment the
+     tray block for a pill nav.
+     ===================================================== */
+
+  /* Tray (pill). --nav-menu-radius is the panel's corners; it
+     falls back to --nav-radius, so set it on any radius-full
+     pill (radius-full on a tall panel makes an oval):
+  --nav-menu-radius: var(--radius-large);
+  --nav-menu-gap: 0.5rem;
+  --nav-menu-radius-top: var(--nav-menu-radius);
+  --nav-menu-border-top: var(--border-width-main) solid var(--border);
+  --nav-open-radius: var(--nav-radius);
+  --nav-open-border: var(--border);
+  */
+
+  /* =====================================================
      HEIGHT
      --nav-height-total is used by page-top padding to
      account for the fixed nav + banner.
