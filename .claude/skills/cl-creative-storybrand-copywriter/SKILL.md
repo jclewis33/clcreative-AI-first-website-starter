@@ -328,7 +328,7 @@ For each page:
 End of document:
 
 - [ ] Open Items Needed from the Client checklist compiled from all [brackets]
-- [ ] Fresh reviewer subagent run (copy + research + human-voice rules, not your opinion); every finding fixed before Casey sees it
+- [ ] Fresh reviewer subagent run with `references/copy-review-prompt.md` (it reviews, you fix, a new reviewer each round, until its first word is `ship`); never review your own copy
 
 ## Quick Reference
 

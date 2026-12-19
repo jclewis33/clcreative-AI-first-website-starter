@@ -142,9 +142,13 @@ A difference from the board is a bug, never a judgement call.
 4. **Look at full-page screenshots** at 1440, 768, 480 and 390 for crops,
    phone numbers wrapping, text over faces, uneven or missing gaps, cramped
    tiles, labels colliding on a map, and photos that look soft.
-5. **A fresh reviewer** gets the sheets, the board screenshots and the
-   build screenshots, and marks every section "matches" or lists the
-   differences. Fix them and run the checks again.
+5. **A fresh reviewer** (a subagent that did not build the page) gets the
+   sheets, the board screenshots and the build screenshots, and marks
+   every section "matches" or lists the differences. It never edits. Fix
+   every difference, run the checks again, and start a **new** reviewer:
+   the last one has seen the old build. Then run the design review in
+   `.claude/skills/demo/references/review-prompt.md` the same way, on a
+   client site as on a demo.
 6. **Clickable things look clickable:** every linked card or photo has a
    hover cue (the site's pattern from `design/patterns.md`), behind
    `@media (hover: hover)`.
@@ -210,6 +214,11 @@ purpose. Don't add a default here because one site wanted it.
 - Reduced motion turns it all off.
 
 ## Show, then build
+
+Before any board goes to Casey for approval, a fresh subagent reviews it
+with [references/board-review-prompt.md](references/board-review-prompt.md)
+and you fix what it finds, until a reviewer says `ship`. You drew it, so
+you never review it.
 
 For a visual call (hero treatment, a background, a map style, mascot or
 photo), send two or three quick mockups or screenshots first and build the
