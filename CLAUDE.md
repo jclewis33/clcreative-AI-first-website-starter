@@ -48,6 +48,33 @@ review a PR).
 
 ---
 
+## One agent makes, a different agent checks
+
+Copy and design are each made by one agent and checked by another, never
+both (Casey, Dec 2026: self-review graded itself kindly, so AI-sounding
+copy and plain layouts reached him and he sent them back by hand).
+
+- **Copy:** the main session writes with `cl-creative-storybrand-copywriter`.
+  A fresh subagent reviews with
+  `.claude/skills/cl-creative-storybrand-copywriter/references/copy-review-prompt.md`.
+- **Design board:** the main session draws it. A fresh subagent reviews
+  it with `.claude/skills/build-from-design/references/board-review-prompt.md`
+  before Casey sees it.
+- **Build:** the main session builds. A fresh subagent compares it to the
+  board (`build-from-design`, "Before reporting") and reviews it with
+  `.claude/skills/demo/references/review-prompt.md`.
+- The checker gets paths and rules, never the maker's opinion or reasons,
+  and never edits. The maker fixes every finding, then a **new** checker
+  runs. Done means a checker's first word is `ship`.
+
+**Design references, before the first board:** Casey's own references
+(sites, screenshots, a past site he names) lead when he gives them, and the
+private Mobbin collection "Trade Site References" (`mcp__Mobbin__get_collection_contents`)
+is pulled too. With none from him, that collection is the starting point.
+Take section patterns from it (hero with trust, services, process,
+reviews, projects), never a whole site, and name the reference under each
+board section.
+
 ## Changing a built page (the rules that bite)
 
 Casey's change requests are exact; most corrections on the Supreme Painting

@@ -318,12 +318,18 @@ means skip that file.
      (an abatement license is not lead certification). Don't call
      subcontractors "one crew". Leave out materials or equipment their
      material doesn't name.
-3. **A fresh reviewer subagent checks the deck** against the research and
-   the voice rules (given the rules and the facts, not your opinion). Fix
-   every finding.
+3. **A fresh reviewer subagent checks the deck** with
+   `.claude/skills/cl-creative-storybrand-copywriter/references/copy-review-prompt.md`
+   (given the deck, the research and the voice rules, not your opinion).
+   You wrote it, so you never review it. Fix every finding, then a new
+   reviewer, until one says `ship`.
 4. **Design the whole home page** on an Artifact design canvas, every
-   section to the quality bar, not just the hero (below). Then put the
-   design and the deck in front of Casey together: one approval.
+   section to the quality bar, not just the hero (below). Start from the
+   references in CLAUDE.md ("Design references": Casey's first, the Mobbin
+   "Trade Site References" sections too). A fresh subagent reviews the
+   board with `.claude/skills/build-from-design/references/board-review-prompt.md`
+   until it says `ship`. Then put the design and the deck in front of
+   Casey together: one approval.
    - **Draw the board to the starter.** Use its container
      (`min(90rem, 100% − 2 × site margin)`), the look's fonts, the
      h1/h2/display sizes, section padding and gaps, and `--radius-main`.
@@ -380,6 +386,19 @@ The full rules and before/after examples are in the copywriter skill's
   becomes "We rebuild what had to come out, and hire and manage the
   subcontractors for you".
 - No forced counts ("Six services…"). Say who it's for and where.
+- No meta or helper notes on the page ("Quoted as written", "Pick the
+  one that fits", "every page lists the fix"), and no filler lines that
+  carry no fact ("Call for your house or your business"). People know
+  what a quote is.
+- Copy is about the business, not the owner. "Sam did this, Sam's
+  time in the trade" reads like a bio; say what the business does,
+  where, for whom, and let reviews name people. A years-in-trade fact
+  is the business's ("10+ yrs in residential and commercial
+  plumbing"), not the owner's.
+- A section earns its place with one job. A section that only exists
+  to fill the rhythm (a quote card in a careers section, a band of
+  invented scenarios) gets cut, not restyled. Careers shows the crew
+  working and says they are hiring.
 
 ### The design bar for every section, not just the hero
 
@@ -395,22 +414,29 @@ Smith Plumbing, GBZ Tree):
 - **Rhythm:** sections alternate cream paper and the dark brand colour.
   Small tracked eyebrows with a short rule. Generous space.
 - **Never a plain white card with an outline and a photo.** Instead:
-  - **Services:** horizontal cards, photo beside text, an icon chip,
-    tag chips for what each covers, "Learn more" and "Get a quote" links,
-    a soft shadow and rounded corners.
-  - **Situations:** quote-style tiles on the dark band, in the customer's
-    voice ("The tile came up and work stopped."), with a big accent
-    quote mark and a tag linking the service.
+  - **Services:** full-width rows or horizontal cards, a real job photo
+    beside the text, what each covers as a plain list with rules or
+    dots (never tag chips, never an icon in a box), one "Learn more"
+    link. Casey called chips and icon chips "AI-ish" (Moore Flow
+    Plumbing, Dec 2026).
+  - **No "situations" section** of invented customer lines ("What
+    people call us about"). Casey cut it twice on Moore Flow: "It
+    doesn't even make any sense." Real review quotes carry that job.
   - **Steps:** one panel, icon circles with number badges, a dashed line
     connecting them, the CTA and phone under them.
   - **Reviews:** Google-style cards (initial avatar, name, real "a year
-    ago" date, the G logo, gold stars) on the dark band. Add keyword chips
-    with real counts ("recommend" in 8 reviews) and the rating pill.
+    ago" date, the G logo, gold stars). The rating as one big number
+    ("5.0", the count, "All reviews →") is a good peak. No keyword chips
+    or rating pills, no "Read every review" (say "All reviews").
   - **Service area:** a drawn map of their towns or counties, the list
     beside it.
   - **FAQ:** a rounded panel beside a "Still have a question?" card with
     the phone.
   - **Closing CTA:** a photo panel.
+  - **Motion:** each section animates once as it comes into view, at its
+    own speed. Never tie an animation to the scroll position (scrubbed);
+    Casey asked for this on Moore Flow. A subtle looping detail on the
+    closing panel (water running through a drawn pipe) landed well.
 - Anything the starter's sections don't render as drawn is built from the
   building blocks in the demo (see "New sections live in the demo").
 
@@ -455,9 +481,8 @@ went into the starter, but it is not the target.
   - **One action per card.** A row of cards gets one "Learn more" each.
     The quote button belongs to the hero, the CTA strip, the steps and
     the closing panel.
-  - **No rows of tag pills on feature cards.** They look AI-made. Pills
-    are for filters and for a small link like the situation tiles'
-    service tag.
+  - **No tag pills or chips anywhere on the page.** They look AI-made.
+    Pills are only for real filter controls.
   - **One orange for every button and tag,** and one accent shade on
     dark backgrounds.
   - **No dark mustard or yellow fills.** A featured card goes cream with
