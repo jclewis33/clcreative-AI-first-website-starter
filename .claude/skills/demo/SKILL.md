@@ -280,6 +280,10 @@ hour or two is expected. Report what the last round checked.
 
 ## Hands-off: Casey gives the business, you deliver the site
 
+The design half of this (research, copy and its reviewer, references,
+art direction, the board and its reviewer) is the same procedure as the
+`design-site` skill, which client sites use. Keep the two in step.
+
 Casey's goal (Nov 2026, after a remediation demo needed a day of
 line-by-line fixes): he names a business, and the demo comes back
 finished, written and designed to the bar below, with one review point.

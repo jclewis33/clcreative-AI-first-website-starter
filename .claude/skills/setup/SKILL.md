@@ -403,6 +403,9 @@ npm run format
 
 ## Step 5a — Build the pages from the approved design
 
+No approved design yet? Load the `design-site` skill first and run it to
+Casey's approval, then come back here.
+
 When the site has an approved design (an Artifact canvas, boards, a mockup),
 load the `build-from-design` skill before building any page and follow it:
 save the boards in `design/board/`, port the scale into the look, port each
