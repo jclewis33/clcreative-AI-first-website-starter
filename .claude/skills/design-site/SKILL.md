@@ -60,7 +60,9 @@ fix every finding and a **new** reviewer looks again, until one says
    Site References" (`mcp__Mobbin__list_collections`, then
    `mcp__Mobbin__get_collection_contents`; look at the images) and from
    his Figma "Landing Page Section Inspo File" (open only the pages for
-   the sections being drawn). Take section patterns, never a whole site.
+   the sections being drawn), and, for more ways to arrange a section
+   when those don't fit, the wireframe pages of the starter's Figma file
+   (structure only, never the look). Take section patterns, never a whole site.
    If Mobbin or Figma isn't connected, say so and use the rest.
 5. **Art direction** in `design/brief.md`: who buys and the feel in three
    words, the direction source (a theme, his reference, or the business

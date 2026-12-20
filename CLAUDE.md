@@ -89,6 +89,15 @@ its own job; Casey's own lead whenever he gives them:
    Open only the page for the section being drawn (Figma
    `get_metadata` on that page, then `get_screenshot` of a few frames).
 
+5. **Layout options, wireframe level: the starter's Figma file**
+   (https://www.figma.com/design/YrFM4ft1SPWzDo3DEdfNZQ/CL-Creative-AI-First-Website-Starter),
+   its "Marketing components" pages (Hero Headers, Features, Gallery,
+   Testimonials, Timelines, Stats, Comparisons, Portfolio, CTA, FAQ,
+   Contact…) and "Page templates" (Home, About, Contact…). Grey
+   wireframes: use them to see more ways a section can be arranged
+   when 3 and 4 don't fit, never for the look. A board copied from them
+   reads as a template.
+
 Take section patterns, never a whole site. Under each board section,
 name the theme and the section reference it drew from.
 
