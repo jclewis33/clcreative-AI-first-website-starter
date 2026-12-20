@@ -18,7 +18,7 @@ Start a new subagent and say only: _"Read
 - screenshots of every board at 1440 and 390 wide, full page
 - the board files (`design/board/<page>.html`, or `demo/board/` on a demo)
 - the brief (`design/brief.md` or `demo/brief.md`) and the copy deck
-- the references the board drew from: Casey's own, the theme named in
+- the references the board drew from: Casey's own, Casey's own inspiration if he gave any, the theme named in
   the brief (its `.claude/skills/demo/references/themes/<name>.jpg`), and
   the Mobbin or Figma section references named under each board section
 - `.claude/skills/demo/references/design-tells.md` and the demo skill's
@@ -58,7 +58,11 @@ Look for, in this order:
    section that does one job. Name what's missing or crammed together.
 5. **Carried through.** The first section where the look stops and the
    page falls back to plain sections.
-6. **Buildable.** Anything drawn off the starter's container, type scale
+6. **Wrong layout for the content.** A section whose content fights its
+   layout (text crammed in, empty cells, a grid of two, a carousel of
+   one). Name a layout from the starter's Figma file (CLAUDE.md, "Design
+   references" 3) that fits it.
+7. **Buildable.** Anything drawn off the starter's container, type scale
    or spacing that the build can't make.
 
 Don't redesign anything yourself. **Close** with one line naming the
