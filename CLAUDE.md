@@ -25,7 +25,7 @@ lives in **skills** — load them, don't guess.
 | Load this skill       | Before                                                                                                                                                                                                                                                                 |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `component-api`       | Using any component's props (Section, Layout, Heading, Button, Card, Tab, Accordion, forms, …). A lookup for the building blocks and the existing sections, NOT where a page's design starts: a page's sections come from its design board (`build-from-design` skill) |
-| `design-site`         | Starting the design of any new site or page from this starter, client site or demo: research, the copy deck and its reviewer, art direction, the board from Casey's or the Mobbin references and its reviewer, up to his approval                                      |
+| `design-site`         | Starting the design of any new site or page from this starter, client site or demo: research, the copy deck and its reviewer, art direction, the board from the design references and its reviewer, up to his approval                                                 |
 | `build-from-design`   | Building any page from an approved design (canvas, boards, mockup) on a client site or a demo, reporting a build as ready, and before acting on ANY change request to a built page (move, restyle, add a card, arrow or animation)                                     |
 | `content-files`       | Adding or editing any content under `src/content/` (blog posts, case studies, projects, gallery, testimonials, authors, CTAs), a content build error, or wiring a content type into the Files source                                                                   |
 | `styling-reference`   | Styling beyond applying existing utilities: tokens/variables, theming and `data-theme-invert`, the responsive flag system, the full utility list, text rhythm/margin-trim mechanisms, image/SVG rules                                                                  |
@@ -68,13 +68,40 @@ copy and plain layouts reached him and he sent them back by hand).
   and never edits. The maker fixes every finding, then a **new** checker
   runs. Done means a checker's first word is `ship`.
 
-**Design references, before the first board:** Casey's own references
-(sites, screenshots, a past site he names) lead when he gives them, and the
-private Mobbin collection "Trade Site References" (`mcp__Mobbin__get_collection_contents`)
-is pulled too. With none from him, that collection is the starting point.
-Take section patterns from it (hero with trust, services, process,
-reviews, projects), never a whole site, and name the reference under each
-board section.
+**Design references, before the first board.** Five sources, each with
+its own job, in this order; Casey's own lead whenever he gives them:
+
+1. **Casey's references** (sites, screenshots, a past site he names):
+   first, for anything they cover. When he asks for a Mobbin collection
+   to be made for a project, that collection counts as his reference:
+   build it from his brief and use it here.
+2. **The look: the 50 themes** in `.claude/skills/demo/references/themes/`.
+   Shortlist two or three by the business's trade and feel, open their
+   pictures, pick one and say why in the brief. It sets fonts, palette
+   (the accent stays the client's brand colour), surfaces and feel, never
+   the layout.
+3. **Section layouts: Casey's Figma "Landing Page Section Inspo File"**
+   (https://www.figma.com/design/TFVLjXMy5nzPM5CN4KGLkn/Landing-Page-Section-Inspo-File),
+   about 700 sections in one page per type: Hero, Trust Bar / Logos /
+   Testimonial, CTA, Problem, Solution / How it Works, Features &
+   Benefits, Testimonial & Reviews, Content, FAQ, Pricing, Comparison,
+   Contact. Open only the page for the section being drawn (Figma
+   `get_metadata` on that page, then `get_screenshot` of a few frames).
+4. **Layout options, wireframe level: the starter's Figma file**
+   (https://www.figma.com/design/YrFM4ft1SPWzDo3DEdfNZQ/CL-Creative-AI-First-Website-Starter),
+   its "Marketing components" pages (Hero Headers, Features, Gallery,
+   Testimonials, Timelines, Stats, Comparisons, Portfolio, CTA, FAQ,
+   Contact…) and "Page templates" (Home, About, Contact…). Grey
+   wireframes: use them to see more ways a section can be arranged
+   when 3 doesn't fit, never for the look. A board copied from them
+   reads as a template.
+5. **Extra inspiration, last: the Mobbin collection "Trade Site
+   References"** (`mcp__Mobbin__get_collection_contents`), a small,
+   specific set. Look there only when 1 to 4 turn up nothing for a
+   section.
+
+Take section patterns, never a whole site. Under each board section,
+name the theme and the section reference it drew from.
 
 ## Changing a built page (the rules that bite)
 
