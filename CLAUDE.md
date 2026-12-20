@@ -69,32 +69,35 @@ copy and plain layouts reached him and he sent them back by hand).
   runs. Done means a checker's first word is `ship`.
 
 **Design references, before the first board.** Five sources, each with
-its own job, in this order; Casey's own lead whenever he gives them:
+its own job, in this order:
 
-1. **Casey's references** (sites, screenshots, a past site he names):
-   first, for anything they cover. When he asks for a Mobbin collection
-   to be made for a project, that collection counts as his reference:
-   build it from his brief and use it here.
-2. **The look: the 50 themes** in `.claude/skills/demo/references/themes/`.
+1. **Casey's own inspiration** (sites, screenshots, a past site he names,
+   or a Mobbin collection he asks to have made for the project) comes
+   first and wins on the look: when he gives it, it sets the fonts,
+   palette, surfaces and feel, over any theme.
+2. **The 50 themes** (`.claude/skills/demo/references/themes/`): where the
+   look starts when he gives none, or fills what his doesn't cover.
    Shortlist two or three by the business's trade and feel, open their
-   pictures, pick one and say why in the brief. It sets fonts, palette
-   (the accent stays the client's brand colour), surfaces and feel, never
-   the layout.
-3. **Section layouts: Casey's Figma "Landing Page Section Inspo File"**
-   (https://www.figma.com/design/TFVLjXMy5nzPM5CN4KGLkn/Landing-Page-Section-Inspo-File),
-   about 700 sections in one page per type: Hero, Trust Bar / Logos /
-   Testimonial, CTA, Problem, Solution / How it Works, Features &
-   Benefits, Testimonial & Reviews, Content, FAQ, Pricing, Comparison,
-   Contact. Open only the page for the section being drawn (Figma
-   `get_metadata` on that page, then `get_screenshot` of a few frames).
-4. **Layout options, wireframe level: the starter's Figma file**
-   (https://www.figma.com/design/YrFM4ft1SPWzDo3DEdfNZQ/CL-Creative-AI-First-Website-Starter),
+   pictures, pick one and say why in the brief. The accent stays the
+   client's brand colour. Never a layout.
+3. **Layouts: the starter's Figma file, the master layout reference**
+   (https://www.figma.com/design/YrFM4ft1SPWzDo3DEdfNZQ/CL-Creative-AI-First-Website-Starter):
    its "Marketing components" pages (Hero Headers, Features, Gallery,
    Testimonials, Timelines, Stats, Comparisons, Portfolio, CTA, FAQ,
-   Contact…) and "Page templates" (Home, About, Contact…). Grey
-   wireframes: use them to see more ways a section can be arranged
-   when 3 doesn't fit, never for the look. A board copied from them
-   reads as a template.
+   Contact…) and "Page templates" (Home, About, Contact…). Use it to pick
+   each section's layout, and to check it: when a section's content
+   doesn't work in the layout drawn (too long, too few items, no
+   photos), find the layout in this file that fits instead of forcing
+   it. Grey wireframes: structure only, never the look.
+4. **Finished layouts: Casey's Figma "Landing Page Section Inspo File"**
+   (https://www.figma.com/design/TFVLjXMy5nzPM5CN4KGLkn/Landing-Page-Section-Inspo-File):
+   what those layouts look like built out with real content, about 700
+   sections in one page per type (Hero, Trust Bar / Logos /
+   Testimonial, CTA, Problem, Solution / How it Works, Features &
+   Benefits, Testimonial & Reviews, Content, FAQ, Pricing, Comparison,
+   Contact). The bar for finish. Open only the page for the section being
+   drawn (Figma `get_metadata` on that page, then `get_screenshot` of a
+   few frames).
 5. **Extra inspiration, last: the Mobbin collection "Trade Site
    References"** (`mcp__Mobbin__get_collection_contents`), a small,
    specific set. Look there only when 1 to 4 turn up nothing for a
