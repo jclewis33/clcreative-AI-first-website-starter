@@ -18,8 +18,9 @@ Start a new subagent and say only: _"Read
 - screenshots of every board at 1440 and 390 wide, full page
 - the board files (`design/board/<page>.html`, or `demo/board/` on a demo)
 - the brief (`design/brief.md` or `demo/brief.md`) and the copy deck
-- the references the board drew from: Casey's own, and the Mobbin
-  "Trade Site References" sections named under each board section
+- the references the board drew from: Casey's own, the theme named in
+  the brief (its `.claude/skills/demo/references/themes/<name>.jpg`), and
+  the Mobbin or Figma section references named under each board section
 - `.claude/skills/demo/references/design-tells.md` and the demo skill's
   "The design bar for every section, not just the hero"
 
@@ -48,7 +49,10 @@ Look for, in this order:
    row, a section that is only a heading and a paragraph, a section that
    looks like the starter's prebuilt one. Name it.
 3. **Below the references.** Any section clearly weaker than the
-   reference named under it (spacing, type scale, photo use, surfaces).
+   reference named under it (spacing, type scale, photo use, surfaces),
+   and anywhere the board drifts from the theme it picked (fonts,
+   palette, surfaces, finish), or reads less finished than the theme's
+   picture.
 4. **The homeowner's path.** Services, process, proof (reviews, real
    project photos, licence), service area and the call each have a
    section that does one job. Name what's missing or crammed together.

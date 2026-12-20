@@ -68,13 +68,29 @@ copy and plain layouts reached him and he sent them back by hand).
   and never edits. The maker fixes every finding, then a **new** checker
   runs. Done means a checker's first word is `ship`.
 
-**Design references, before the first board:** Casey's own references
-(sites, screenshots, a past site he names) lead when he gives them, and the
-private Mobbin collection "Trade Site References" (`mcp__Mobbin__get_collection_contents`)
-is pulled too. With none from him, that collection is the starting point.
-Take section patterns from it (hero with trust, services, process,
-reviews, projects), never a whole site, and name the reference under each
-board section.
+**Design references, before the first board.** Four sources, each with
+its own job; Casey's own lead whenever he gives them:
+
+1. **Casey's references** (sites, screenshots, a past site he names):
+   first, for anything they cover.
+2. **The look: the 50 themes** in `.claude/skills/demo/references/themes/`.
+   Shortlist two or three by the business's trade and feel, open their
+   pictures, pick one and say why in the brief. It sets fonts, palette
+   (the accent stays the client's brand colour), surfaces and feel, never
+   the layout.
+3. **Section layouts: the Mobbin collection "Trade Site References"**
+   (`mcp__Mobbin__get_collection_contents`): hero with trust, services,
+   process, reviews, projects.
+4. **Section layouts, more of them: Casey's Figma "Landing Page Section
+   Inspo File"** (https://www.figma.com/design/TFVLjXMy5nzPM5CN4KGLkn/Landing-Page-Section-Inspo-File), about 700
+   sections in one page per type: Hero, Trust Bar / Logos / Testimonial,
+   CTA, Problem, Solution / How it Works, Features & Benefits,
+   Testimonial & Reviews, Content, FAQ, Pricing, Comparison, Contact.
+   Open only the page for the section being drawn (Figma
+   `get_metadata` on that page, then `get_screenshot` of a few frames).
+
+Take section patterns, never a whole site. Under each board section,
+name the theme and the section reference it drew from.
 
 ## Changing a built page (the rules that bite)
 

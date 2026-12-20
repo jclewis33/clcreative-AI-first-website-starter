@@ -54,14 +54,14 @@ fix every finding and a **new** reviewer looks again, until one says
 3. **Copy review:** a fresh subagent with
    `.claude/skills/cl-creative-storybrand-copywriter/references/copy-review-prompt.md`.
    Fix, re-review with a new subagent, until `ship`.
-4. **References:** Casey's own (sites, screenshots, a past site he names)
-   lead when he gives them, and the private Mobbin collection "Trade Site
-   References" is pulled too (`mcp__Mobbin__list_collections`, then
-   `mcp__Mobbin__get_collection_contents`; look at the images). With none
-   from him, that collection is the starting point. Take section patterns
-   (hero with trust, services, process, reviews, projects, service area,
-   close), never a whole site. If Mobbin isn't connected, say so and use
-   the themes.
+4. **References,** the four sources in CLAUDE.md's "Design references":
+   Casey's own first; a theme for the look (shortlist two or three, open
+   their pictures); section layouts from the Mobbin collection "Trade
+   Site References" (`mcp__Mobbin__list_collections`, then
+   `mcp__Mobbin__get_collection_contents`; look at the images) and from
+   his Figma "Landing Page Section Inspo File" (open only the pages for
+   the sections being drawn). Take section patterns, never a whole site.
+   If Mobbin or Figma isn't connected, say so and use the rest.
 5. **Art direction** in `design/brief.md`: who buys and the feel in three
    words, the direction source (a theme, his reference, or the business
    itself), display font, palette from their logo or truck, one signature
