@@ -54,7 +54,7 @@ fix every finding and a **new** reviewer looks again, until one says
 3. **Copy review:** a fresh subagent with
    `.claude/skills/cl-creative-storybrand-copywriter/references/copy-review-prompt.md`.
    Fix, re-review with a new subagent, until `ship`.
-4. **References,** the four sources in CLAUDE.md's "Design references":
+4. **References,** the five sources in CLAUDE.md's "Design references":
    Casey's own first; a theme for the look (shortlist two or three, open
    their pictures); section layouts from the Mobbin collection "Trade
    Site References" (`mcp__Mobbin__list_collections`, then

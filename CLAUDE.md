@@ -68,7 +68,7 @@ copy and plain layouts reached him and he sent them back by hand).
   and never edits. The maker fixes every finding, then a **new** checker
   runs. Done means a checker's first word is `ship`.
 
-**Design references, before the first board.** Four sources, each with
+**Design references, before the first board.** Five sources, each with
 its own job; Casey's own lead whenever he gives them:
 
 1. **Casey's references** (sites, screenshots, a past site he names):
@@ -88,7 +88,6 @@ its own job; Casey's own lead whenever he gives them:
    Testimonial & Reviews, Content, FAQ, Pricing, Comparison, Contact.
    Open only the page for the section being drawn (Figma
    `get_metadata` on that page, then `get_screenshot` of a few frames).
-
 5. **Layout options, wireframe level: the starter's Figma file**
    (https://www.figma.com/design/YrFM4ft1SPWzDo3DEdfNZQ/CL-Creative-AI-First-Website-Starter),
    its "Marketing components" pages (Hero Headers, Features, Gallery,
