@@ -1,6 +1,6 @@
 ---
 name: design-site
-description: Design a client site (or a demo) from nothing to an approved design, before any build. Use when Casey starts a new site or page from this starter, says "design the site", "design the home page", "let's do the design for [client]", "make the board", or asks for copy plus design for a site, on a client site as much as a demo. Runs research, the copy deck with a fresh copy reviewer, art direction, the board drawn from his references or the Mobbin "Trade Site References" collection, a fresh board reviewer, then one approval. Hands off to `build-from-design` for the build.
+description: Design a client site (or a demo) from nothing to an approved design, before any build. Use when Casey starts a new site or page from this starter, says "design the site", "design the home page", "let's do the design for [client]", "make the board", or asks for copy plus design for a site, on a client site as much as a demo. Runs research, the copy deck with a fresh copy reviewer, art direction, the board drawn from his references, the themes and his Figma section files, a fresh board reviewer, then one approval. Hands off to `build-from-design` for the build.
 ---
 
 # Design the site: research → copy → art direction → board → approval
@@ -54,16 +54,17 @@ fix every finding and a **new** reviewer looks again, until one says
 3. **Copy review:** a fresh subagent with
    `.claude/skills/cl-creative-storybrand-copywriter/references/copy-review-prompt.md`.
    Fix, re-review with a new subagent, until `ship`.
-4. **References,** the five sources in CLAUDE.md's "Design references":
-   Casey's own first; a theme for the look (shortlist two or three, open
-   their pictures); section layouts from the Mobbin collection "Trade
-   Site References" (`mcp__Mobbin__list_collections`, then
-   `mcp__Mobbin__get_collection_contents`; look at the images) and from
-   his Figma "Landing Page Section Inspo File" (open only the pages for
-   the sections being drawn), and, for more ways to arrange a section
-   when those don't fit, the wireframe pages of the starter's Figma file
-   (structure only, never the look). Take section patterns, never a whole site.
-   If Mobbin or Figma isn't connected, say so and use the rest.
+4. **References,** the five sources in CLAUDE.md's "Design references",
+   in its order: Casey's own first (a Mobbin collection he asked to have
+   made for the project counts as his); a theme for the look (shortlist
+   two or three, open their pictures); section layouts from his Figma
+   "Landing Page Section Inspo File" (open only the pages for the
+   sections being drawn); more ways to arrange a section from the
+   wireframe pages of the starter's Figma file (structure only, never
+   the look); and last, only when those turn up nothing, the Mobbin
+   collection "Trade Site References". Take section patterns, never a
+   whole site. If Figma or Mobbin isn't connected, say so and use the
+   rest.
 5. **Art direction** in `design/brief.md`: who buys and the feel in three
    words, the direction source (a theme, his reference, or the business
    itself), display font, palette from their logo or truck, one signature

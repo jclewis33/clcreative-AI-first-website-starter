@@ -69,33 +69,36 @@ copy and plain layouts reached him and he sent them back by hand).
   runs. Done means a checker's first word is `ship`.
 
 **Design references, before the first board.** Five sources, each with
-its own job; Casey's own lead whenever he gives them:
+its own job, in this order; Casey's own lead whenever he gives them:
 
 1. **Casey's references** (sites, screenshots, a past site he names):
-   first, for anything they cover.
+   first, for anything they cover. When he asks for a Mobbin collection
+   to be made for a project, that collection counts as his reference:
+   build it from his brief and use it here.
 2. **The look: the 50 themes** in `.claude/skills/demo/references/themes/`.
    Shortlist two or three by the business's trade and feel, open their
    pictures, pick one and say why in the brief. It sets fonts, palette
    (the accent stays the client's brand colour), surfaces and feel, never
    the layout.
-3. **Section layouts: the Mobbin collection "Trade Site References"**
-   (`mcp__Mobbin__get_collection_contents`): hero with trust, services,
-   process, reviews, projects.
-4. **Section layouts, more of them: Casey's Figma "Landing Page Section
-   Inspo File"** (https://www.figma.com/design/TFVLjXMy5nzPM5CN4KGLkn/Landing-Page-Section-Inspo-File), about 700
-   sections in one page per type: Hero, Trust Bar / Logos / Testimonial,
-   CTA, Problem, Solution / How it Works, Features & Benefits,
-   Testimonial & Reviews, Content, FAQ, Pricing, Comparison, Contact.
-   Open only the page for the section being drawn (Figma
+3. **Section layouts: Casey's Figma "Landing Page Section Inspo File"**
+   (https://www.figma.com/design/TFVLjXMy5nzPM5CN4KGLkn/Landing-Page-Section-Inspo-File),
+   about 700 sections in one page per type: Hero, Trust Bar / Logos /
+   Testimonial, CTA, Problem, Solution / How it Works, Features &
+   Benefits, Testimonial & Reviews, Content, FAQ, Pricing, Comparison,
+   Contact. Open only the page for the section being drawn (Figma
    `get_metadata` on that page, then `get_screenshot` of a few frames).
-5. **Layout options, wireframe level: the starter's Figma file**
+4. **Layout options, wireframe level: the starter's Figma file**
    (https://www.figma.com/design/YrFM4ft1SPWzDo3DEdfNZQ/CL-Creative-AI-First-Website-Starter),
    its "Marketing components" pages (Hero Headers, Features, Gallery,
    Testimonials, Timelines, Stats, Comparisons, Portfolio, CTA, FAQ,
    Contact…) and "Page templates" (Home, About, Contact…). Grey
    wireframes: use them to see more ways a section can be arranged
-   when 3 and 4 don't fit, never for the look. A board copied from them
+   when 3 doesn't fit, never for the look. A board copied from them
    reads as a template.
+5. **Extra inspiration, last: the Mobbin collection "Trade Site
+   References"** (`mcp__Mobbin__get_collection_contents`), a small,
+   specific set. Look there only when 1 to 4 turn up nothing for a
+   section.
 
 Take section patterns, never a whole site. Under each board section,
 name the theme and the section reference it drew from.
