@@ -182,6 +182,5 @@ screenshots the key pages in `visual-pages.json` plus pages whose HTML
 changed (hashes normalised) at each configured width in headless Chromium
 with reduced motion, and diffs them with pixelmatch. Writes `report.md`
 and before/after/diff PNGs of changed pages. Reports only; never fails.
-Needs `npx playwright install chromium` once. CI: the `visual` job in
-`site-review.yml`, which posts the report as a PR comment. Guide:
+Needs `npx playwright install chromium` once. Local only, not in CI. Guide:
 [docs/pr-review.md](../docs/pr-review.md).

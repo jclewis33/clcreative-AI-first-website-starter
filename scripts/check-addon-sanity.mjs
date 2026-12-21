@@ -36,7 +36,7 @@
  * A project without addons/sanity/ (a fork that deleted it) has nothing to
  * check: exit 0. So does a project that already has the add-on installed
  * (its manifest's marker exists): its own CI checks it in Sanity mode.
- * Needs the network (npm). CI: the `addon-sanity` job.
+ * Needs the network (npm). Run by hand; not part of CI.
  */
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
