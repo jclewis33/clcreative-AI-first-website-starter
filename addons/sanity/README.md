@@ -83,7 +83,8 @@ The overlay in `files/` is not built or type-checked in place
 runs the checks and builds there; `--keep` leaves the copy for working
 in. Edit there, run
 `npm run typegen` there after a schema or query change, and copy the
-changed files back under `files/`. CI runs the same script on every PR.
+changed files back under `files/`. CI doesn't run this script: run it before
+opening a PR that touches the add-on.
 
 ## Operating it
 

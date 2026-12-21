@@ -443,9 +443,7 @@ survives the Sanity add-on, which replaces only `ci.yml`). A fork whose new
 content breaks a link fixes the link; it doesn't add to
 `scripts/check-links.allow.json`.
 
-CI also runs an `audit` job (`npm audit --omit=dev --audit-level=critical`)
-and the `addon-sanity` job, which passes with nothing to check once
-`addons/` is deleted.
+CI also runs an `audit` job (`npm audit --omit=dev --audit-level=critical`).
 
 Sanity forks: the add-on replaced `ci.yml` with its own workflow (it drops
 `check:addon-installer`, `check:setup`, `check:content-build` and

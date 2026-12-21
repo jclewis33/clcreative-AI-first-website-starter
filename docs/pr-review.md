@@ -96,7 +96,6 @@ merge commit.
    - Require a pull request before merging, with 1 approval
    - Require review from Code Owners
    - Require status checks to pass: `checks`, `audit`, `links-and-weight`
-     (add `addon-sanity` on the starter itself)
    - Block force pushes
 
    Private repos need GitHub Pro, Team or Enterprise for rulesets (a public

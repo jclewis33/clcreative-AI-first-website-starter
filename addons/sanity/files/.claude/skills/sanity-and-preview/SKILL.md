@@ -771,5 +771,5 @@ type-checked in place. `npm run check:addon -- --keep` installs it into a
 scratch copy and leaves it there: work in that copy (it type-checks,
 `npm run typegen` and the Studio run there) and copy changed files back
 under `addons/sanity/files/`. A new `ContentSource` method in core must be
-implemented in `src/sanity/lib/source.ts` too; CI's `addon-sanity` job
+implemented in `src/sanity/lib/source.ts` too; `npm run check:addon`
 fails until it is.

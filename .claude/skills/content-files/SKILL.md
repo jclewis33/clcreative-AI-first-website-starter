@@ -415,7 +415,7 @@ Define the collection (with `filesIn()` and
 `src/lib/content/index.ts`, map the JSON Schema in
 `.vscode/settings.json`, and add a case to
 `scripts/check-content-validation.mjs`. The Sanity add-on's source must implement them too
-(`src/lib/content/types.ts` is the contract): CI's `addon-sanity` job
+(`src/lib/content/types.ts` is the contract): `npm run check:addon`
 fails until it does (`sanity-and-preview` → "Data fetching pattern",
 in the add-on).
 

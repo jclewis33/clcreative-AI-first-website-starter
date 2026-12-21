@@ -2,11 +2,9 @@
 # Actions.
 #
 #   checks        the site as it ships: content from src/content (Files).
-#   addon-sanity  installs the Sanity add-on (addons/sanity/) into a
-#                 scratch copy and proves it type-checks, builds, and
-#                 renders the sample content like the Files site
-#                 (scripts/check-addon-sanity.mjs). A fork that deleted
-#                 addons/ passes it with nothing to check.
+#
+# The end-to-end test of the Sanity add-on is run by hand after changing
+# addons/sanity/ (`npm run check:addon`), not on every PR.
 #
 # Installing the Sanity add-on replaces this file with its own workflow.
 name: CI
@@ -42,18 +40,6 @@ jobs:
       - run: npm run build
       - run: npm run check:content-build
       - run: npm run check:schema -- --dist dist/client
-
-  addon-sanity:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: npm
-      # The install resolves the manifest's ^ ranges fresh (unpinned).
-      - run: node scripts/check-addon-sanity.mjs
 
   # Fails on any critical advisory in production dependencies.
   #

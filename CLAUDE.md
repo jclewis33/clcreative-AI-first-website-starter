@@ -397,7 +397,7 @@ const content = await slotContent(Astro.slots);
   the GROQ projection in `queries.ts`, the hand-built fixture shapes in
   `lib/fixtures/index.ts`, and `sanity.types.ts` (the result type AND the
   query-string key). `npm run check:addon` (minutes, needs the network)
-  catches a miss; run it before the PR, because CI's add-on job will.
+  catches a miss; run it before the PR, because CI doesn't.
 - **Every phone number on the site is a tap-to-call `tel:` link** — nav,
   utility bar, CTAs, footer, FAQ answers, copy. Numbers typed into plain
   text go through `linkPhones()` (`@/lib/phone-links`); a new component
