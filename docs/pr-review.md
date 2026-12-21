@@ -8,8 +8,8 @@ a short look, not a line-by-line read.
 **Claude review is optional, and off for most sites.** On a site you build
 and manage alone, you make every change, so the fork deletes
 `claude-review.yml` at setup (the `setup` skill asks). Turn it on when other
-people change the code: a client's team, another contractor. The link,
-page-weight and visual checks run on every site either way.
+people change the code: a client's team, another contractor. The link and
+page-weight checks run on every site either way.
 
 ## Whose key
 
@@ -31,14 +31,13 @@ and that account pays for every review.
 
 ## What happens on every pull request
 
-| Check                                        | What it tells you                                                                                                                   | Where                                                           |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| **CI** (`ci.yml`)                            | Formatting, types, content, the build, JSON-LD                                                                                      | Red/green on the PR                                             |
-| **Links and weight** (`site-review.yml`)     | Broken internal links or `#anchors`, bad redirects, pages over the weight budget                                                    | Red/green on the PR, details in the job summary                 |
-| **Visual changes** (`site-review.yml`)       | Which pages look different from the base branch, at desktop and mobile widths                                                       | A comment on the PR, images in the run's `visual-diff` artifact |
-| **Claude review** (`claude-review.yml`)      | Breaks of CLAUDE.md's rules, missed reuse, which pages a shared change reaches, accessibility and SEO misses, plus a **risk level** | Inline comments and one summary comment                         |
-| **Preview link** (Cloudflare Workers Builds) | The site with the change, live                                                                                                      | Posted on the PR                                                |
-| **Code owners** (`.github/CODEOWNERS`)       | Changes to shared components, styles, config or the rules need the owner's approval                                                 | "Review required" on the PR                                     |
+| Check                                        | What it tells you                                                                                                                   | Where                                           |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **CI** (`ci.yml`)                            | Formatting, types, content, the build, JSON-LD                                                                                      | Red/green on the PR                             |
+| **Links and weight** (`site-review.yml`)     | Broken internal links or `#anchors`, bad redirects, pages over the weight budget                                                    | Red/green on the PR, details in the job summary |
+| **Claude review** (`claude-review.yml`)      | Breaks of CLAUDE.md's rules, missed reuse, which pages a shared change reaches, accessibility and SEO misses, plus a **risk level** | Inline comments and one summary comment         |
+| **Preview link** (Cloudflare Workers Builds) | The site with the change, live                                                                                                      | Posted on the PR                                |
+| **Code owners** (`.github/CODEOWNERS`)       | Changes to shared components, styles, config or the rules need the owner's approval                                                 | "Review required" on the PR                     |
 
 ## Reviewing one
 
@@ -50,9 +49,9 @@ and that account pays for every review.
    - **Medium** — open those pages on the preview, desktop and mobile.
    - **High** — the PR changes something shared. Read the inline comments,
      check every page it lists, and read the diff of the shared files.
-3. Read the visual changes comment. Every "Changed" row should be a page
-   the PR meant to change. A change on a page nobody touched is the thing
-   to catch.
+3. If the PR touches shared styles or components, run the visual comparison
+   locally (below). A change on a page nobody touched is the thing to
+   catch.
 4. Approve, or comment and request changes. Merging deploys.
 
 Most small PRs take two to five minutes this way. If something slips
@@ -116,7 +115,8 @@ npm run check:links    # broken links, anchors and redirects
 npm run check:budget   # page weight
 ```
 
-The visual comparison needs two builds and Chromium:
+The visual comparison runs locally only (in CI it used too many Actions
+minutes). It needs two builds and Chromium:
 
 ```bash
 npx playwright install chromium        # once

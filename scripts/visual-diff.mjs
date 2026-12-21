@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
  * visual-diff — screenshots the same pages in two builds of the site and
- * reports which ones look different. CI runs it on every pull request with
- * the base branch's build and the PR's build, so the reviewer sees what
- * changed without clicking through the preview.
+ * reports which ones look different. Run it locally with the build from
+ * before a change and the build from after it. It is not part of CI.
  *
  *   node scripts/visual-diff.mjs --base <dist> --head <dist> [--out visual-report]
  *
@@ -341,7 +340,7 @@ const report = [
   "### Visual changes",
   "",
   changedCount
-    ? `${changedCount === 1 ? "1 screenshot differs" : `${changedCount} screenshots differ`} from the base branch. Open the **visual-diff** artifact on this run for the before, after and diff images (changed pixels in red).`
+    ? `${changedCount === 1 ? "1 screenshot differs" : `${changedCount} screenshots differ`} from the base branch. The before, after and diff images are next to this report (changed pixels in red).`
     : "No visual changes on the pages checked.",
   "",
   header,

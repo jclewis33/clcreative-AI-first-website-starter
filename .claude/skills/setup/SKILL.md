@@ -173,9 +173,9 @@ Ask:
 - **No (the default — a site you build and manage yourself).** Delete
   `.github/workflows/claude-review.yml`. You make every change, so there
   is nothing to review, and an idle review job only adds a skipped check
-  to every PR. Leave `.github/CODEOWNERS` naming you. The link, page-weight
-  and visual checks (`site-review.yml`) stay: they cost nothing and catch
-  your own mistakes.
+  to every PR. Leave `.github/CODEOWNERS` naming you. The link and
+  page-weight checks (`site-review.yml`) stay: they take about a minute and
+  catch your own mistakes.
 - **Yes (a team edits the site, usually a client-owned repo).** Keep the
   workflow. Step 6.1 sets the code owner; Step 8 hands off the GitHub App,
   the key and branch protection.
