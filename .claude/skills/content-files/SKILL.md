@@ -41,7 +41,7 @@ the field reference; keep the two in step.
   the dashboard (`docs/new-project-checklist.md` §4a). To let a client
   review content before it ships, push a branch instead: it gets its own
   Preview URL (§4b). CI (`.github/workflows/ci.yml`)
-  runs the same checks on pull requests and pushes to `main`.
+  builds and checks the site on pull requests, not on pushes to `main`.
 
 ## Where everything lives
 
