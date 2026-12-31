@@ -7,12 +7,20 @@
 # addons/sanity/ (`npm run check:addon`), not on every PR.
 #
 # Installing the Sanity add-on replaces this file with its own workflow.
+#
+# One job, on pull requests that aren't drafts, and nothing on pushes to
+# main: private repos share a monthly allowance of Actions minutes, and
+# Cloudflare builds main anyway (bad content fails that build). Start it by
+# hand from the Actions tab when needed.
+#
+# Steps with an `if: github.repository` test the starter's own tooling, so
+# a site made from it skips them; run them by hand after changing it.
 name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main, development]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -20,7 +28,9 @@ concurrency:
 
 jobs:
   checks:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,37 +42,36 @@ jobs:
       - run: npm run check:config
       - run: npm run check:boundary
       - run: npm run check:addon-installer
+        if: github.repository == 'jclewis33/clcreative-AI-first-website-starter'
       - run: npm run check:setup
+        if: github.repository == 'jclewis33/clcreative-AI-first-website-starter'
       - run: npm run check:demo
+        if: github.repository == 'jclewis33/clcreative-AI-first-website-starter'
       - run: npm run check:content
+        if: github.repository == 'jclewis33/clcreative-AI-first-website-starter'
       - run: npm run check
       - run: npm run check:hover
+        if: github.repository == 'jclewis33/clcreative-AI-first-website-starter'
       - run: npm run build
       - run: npm run check:content-build
       - run: npm run check:schema -- --dist dist/client
+      # Broken internal links and anchors, bad redirects, page weight.
+      - run: npm run check:links
+      - run: npm run check:budget
 
-  # Fails on any critical advisory in production dependencies.
-  #
-  # The gate sits at `critical` rather than `high` because the standing high
-  # advisories in this tree are not fixable from here: `npm audit` lists
-  # devalue, http-cache-semantics, js-yaml, sharp (and miniflare, wrangler and
-  # @cloudflare/vite-plugin through it), source-map-js, svgo and undici. They
-  # arrive through Astro's, the Cloudflare adapter's and wrangler's own
-  # dependencies, so the fix is an upstream release. The Sanity CLI
-  # chain is no longer one of them (it ships with the Sanity add-on). Tighten
-  # this back to `--audit-level=high` once upstream ships patched releases;
-  # check with `npm audit --omit=dev --audit-level=high`.
-  #
-  # This gate is about the deployed runtime, so it always runs with
-  # `--omit=dev`. Review any NEW high advisory on its merits rather than
-  # assuming this threshold covers it.
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: npm
-      - run: npm ci
+      # Fails on any critical advisory in production dependencies.
+      #
+      # The gate sits at `critical` rather than `high` because the standing high
+      # advisories in this tree are not fixable from here: `npm audit` lists
+      # devalue, http-cache-semantics, js-yaml, sharp (and miniflare, wrangler and
+      # @cloudflare/vite-plugin through it), source-map-js, svgo and undici. They
+      # arrive through Astro's, the Cloudflare adapter's and wrangler's own
+      # dependencies, so the fix is an upstream release. The Sanity CLI
+      # chain is no longer one of them (it ships with the Sanity add-on). Tighten
+      # this back to `--audit-level=high` once upstream ships patched releases;
+      # check with `npm audit --omit=dev --audit-level=high`.
+      #
+      # This gate is about the deployed runtime, so it always runs with
+      # `--omit=dev`. Review any NEW high advisory on its merits rather than
+      # assuming this threshold covers it.
       - run: npm audit --omit=dev --audit-level=critical

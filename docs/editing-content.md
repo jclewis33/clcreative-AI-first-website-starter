@@ -438,8 +438,7 @@ from `main` on every push; a build takes a minute or two. If a content
 file has a mistake, that build fails and the live site keeps the previous
 version. Check the build in the Cloudflare dashboard (Workers & Pages →
 the site's Worker → Deployments). GitHub also runs the same checks on
-pull requests and on pushes to `main` (the CI workflow in
-`.github/workflows/ci.yml`).
+pull requests (the CI workflow in `.github/workflows/ci.yml`).
 
 Whether a finished build goes live by itself depends on one dashboard
 setting: the Workers Builds deploy command must be `npx wrangler deploy`

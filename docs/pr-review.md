@@ -11,6 +11,9 @@ and manage alone, you make every change, so the fork deletes
 people change the code: a client's team, another contractor. The link and
 page-weight checks run on every site either way.
 
+The checks are one job that runs on pull requests only, never on drafts or
+on pushes to `main`, to keep Actions minutes low.
+
 ## Whose key
 
 The Claude review runs on the account whose key is in the repo's secret,
@@ -31,13 +34,13 @@ and that account pays for every review.
 
 ## What happens on every pull request
 
-| Check                                        | What it tells you                                                                                                                   | Where                                           |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| **CI** (`ci.yml`)                            | Formatting, types, content, the build, JSON-LD                                                                                      | Red/green on the PR                             |
-| **Links and weight** (`site-review.yml`)     | Broken internal links or `#anchors`, bad redirects, pages over the weight budget                                                    | Red/green on the PR, details in the job summary |
-| **Claude review** (`claude-review.yml`)      | Breaks of CLAUDE.md's rules, missed reuse, which pages a shared change reaches, accessibility and SEO misses, plus a **risk level** | Inline comments and one summary comment         |
-| **Preview link** (Cloudflare Workers Builds) | The site with the change, live                                                                                                      | Posted on the PR                                |
-| **Code owners** (`.github/CODEOWNERS`)       | Changes to shared components, styles, config or the rules need the owner's approval                                                 | "Review required" on the PR                     |
+| Check                                        | What it tells you                                                                                                                   | Where                                   |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| **CI** (`ci.yml`)                            | Formatting, types, content, the build, JSON-LD                                                                                      | Red/green on the PR                     |
+| **Links and weight** (also `ci.yml`)         | Broken internal links or `#anchors`, bad redirects, pages over the weight budget                                                    | Red/green on the PR                     |
+| **Claude review** (`claude-review.yml`)      | Breaks of CLAUDE.md's rules, missed reuse, which pages a shared change reaches, accessibility and SEO misses, plus a **risk level** | Inline comments and one summary comment |
+| **Preview link** (Cloudflare Workers Builds) | The site with the change, live                                                                                                      | Posted on the PR                        |
+| **Code owners** (`.github/CODEOWNERS`)       | Changes to shared components, styles, config or the rules need the owner's approval                                                 | "Review required" on the PR             |
 
 ## Reviewing one
 
@@ -85,7 +88,9 @@ merge commit.
    - `CLAUDE_CODE_OAUTH_TOKEN` — from `claude setup-token` on a Claude
      subscription.
 
-   Without either, the Claude review job skips itself and the rest still
+   Then turn it on: add the repository **variable** `CLAUDE_REVIEW` with the
+   value `on` (same page, Variables tab). Without the variable, the job never
+   starts. Without a secret, the Claude review job skips itself and the rest still
    runs. Secrets are per repo, so each client repo needs its own (or put
    it in an organization secret if the repos live in a GitHub org).
 
@@ -95,7 +100,7 @@ merge commit.
    target `main`):
    - Require a pull request before merging, with 1 approval
    - Require review from Code Owners
-   - Require status checks to pass: `checks`, `audit`, `links-and-weight`
+   - Require status checks to pass: `checks`
    - Block force pushes
 
    Private repos need GitHub Pro, Team or Enterprise for rulesets (a public

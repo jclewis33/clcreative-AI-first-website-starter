@@ -162,7 +162,7 @@ page also lives at. SSR routes (any `src/pages` file with
 `export const prerender = false`) count as served. External links are not
 fetched. Known issues you've accepted for now go in
 `check-links.allow.json` with a reason and are reported as warnings; an
-entry that stops matching is flagged as stale. CI: `site-review.yml`.
+entry that stops matching is flagged as stale. CI: `ci.yml`.
 
 ---
 
@@ -171,7 +171,7 @@ entry that stops matching is flagged as stale. CI: `site-review.yml`.
 Measures every built page's gzipped HTML, CSS (linked plus inline) and JS
 (scripts, module preloads and the modules they statically import), and the
 largest image file, against `budget.json`. Over budget fails; within 10%
-warns. CI: `site-review.yml`.
+warns. CI: `ci.yml`.
 
 ---
 

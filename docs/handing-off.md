@@ -66,9 +66,8 @@ npm run check:content-build
 
 All four must finish without an error. `check:content-build` reads the
 built site, so it runs after `build`. The CI workflow
-(`.github/workflows/ci.yml`) runs these and the other checks on every
-pull request and every push to `main` (and `development`); make sure the
-latest run is green.
+(`.github/workflows/ci.yml`) runs the build and the other site checks on
+every pull request; make sure the latest run is green.
 
 ### Make sure no secrets are in the repository
 

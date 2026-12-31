@@ -11,9 +11,11 @@
 # ANTHROPIC_API_KEY; never put a personal CLAUDE_CODE_OAUTH_TOKEN in a repo
 # other people can push to (docs/pr-review.md, "Whose key").
 #
-# Needs ONE repository secret: ANTHROPIC_API_KEY, or CLAUDE_CODE_OAUTH_TOKEN
-# (from `claude setup-token` on a Claude subscription). Without either, the
-# job skips itself instead of failing. Also install the Claude GitHub App on
+# Off until the repository variable CLAUDE_REVIEW is set to `on` (Settings →
+# Secrets and variables → Actions → Variables). Also needs ONE
+# secret: ANTHROPIC_API_KEY, or CLAUDE_CODE_OAUTH_TOKEN (from
+# `claude setup-token` on a Claude subscription). Without either, the job
+# skips itself instead of failing. Also install the Claude GitHub App on
 # the repo (https://github.com/apps/claude) — setup steps in docs/pr-review.md.
 #
 # Fork PRs and Dependabot PRs get no secrets, so they are skipped too.
@@ -29,7 +31,7 @@ concurrency:
 
 jobs:
   review:
-    if: ${{ !github.event.pull_request.draft && github.actor != 'dependabot[bot]' }}
+    if: ${{ vars.CLAUDE_REVIEW == 'on' && !github.event.pull_request.draft && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

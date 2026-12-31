@@ -174,8 +174,8 @@ Ask:
   `.github/workflows/claude-review.yml`. You make every change, so there
   is nothing to review, and an idle review job only adds a skipped check
   to every PR. Leave `.github/CODEOWNERS` naming you. The link and
-  page-weight checks (`site-review.yml`) stay: they take about a minute and
-  catch your own mistakes.
+  page-weight checks (in `ci.yml`) stay: they take seconds and catch
+  your own mistakes.
 - **Yes (a team edits the site, usually a client-owned repo).** Keep the
   workflow. Step 6.1 sets the code owner; Step 8 hands off the GitHub App,
   the key and branch protection.
@@ -418,7 +418,7 @@ this and took two days of corrections.
 
 **Run the full gate, not a subset.**
 [.github/workflows/ci.yml](../../../.github/workflows/ci.yml) is what every
-push must pass; verifying with less leaves the fork's first build red on
+pull request must pass; verifying with less leaves the fork's first build red on
 something setup caused. On a Files fork its `checks` job runs:
 
 ```bash
@@ -433,17 +433,17 @@ npm run check:hover
 npm run build
 npm run check:content-build
 npm run check:schema -- --dist dist/client
-npm run check:links    # site-review.yml: broken links, anchors, redirects
-npm run check:budget   # site-review.yml: page weight vs scripts/budget.json
+npm run check:links    # broken links, anchors, redirects
+npm run check:budget   # page weight vs scripts/budget.json
 ```
 
-`check:links` and `check:budget` come from the separate
-[site-review.yml](../../../.github/workflows/site-review.yml) workflow (it
-survives the Sanity add-on, which replaces only `ci.yml`). A fork whose new
+CI skips `check:addon-installer`, `check:setup`, `check:content` and
+`check:hover` on a fork (they test the starter's tooling, and private repos
+pay for Actions minutes), so this local run is the only one they get. A fork whose new
 content breaks a link fixes the link; it doesn't add to
 `scripts/check-links.allow.json`.
 
-CI also runs an `audit` job (`npm audit --omit=dev --audit-level=critical`).
+The same job ends with an audit (`npm audit --omit=dev --audit-level=critical`).
 
 Sanity forks: the add-on replaced `ci.yml` with its own workflow (it drops
 `check:addon-installer`, `check:setup`, `check:content-build` and
@@ -501,9 +501,9 @@ every item the user deferred in earlier steps** so nothing is silently dropped:
   `ANTHROPIC_API_KEY` from the client's Anthropic Console, with a spend
   limit — never your personal `CLAUDE_CODE_OAUTH_TOKEN`; see Step 1.3);
   and, on a GitHub plan with rulesets, protect `main` (PR + 1 approval,
-  Code Owner review, required checks `checks`, `audit`,
-  `links-and-weight`). Until the secret exists the review job skips
-  itself.
+  Code Owner review, required check `checks`). The review job stays off
+  until the repository variable `CLAUDE_REVIEW` is `on` and the secret
+  exists.
 - **GoHighLevel forms** (§6) — the `GHL_API_TOKEN` / `GHL_LOCATION_ID` secrets,
   the form tags, the `/tools` gate and `SITE.smsOptIn`.
 - **Content & images still holding placeholders** — any un-swapped photography
@@ -525,7 +525,8 @@ Then run the **§7 post-launch verification** curl block from the checklist.
   heading-line and contrast checks, and `design/patterns.md` exists.
 - **The Claude PR review question was asked** (Step 1.3): "No" deleted
   `claude-review.yml`; "Yes" kept it, set `.github/CODEOWNERS` to the
-  site's maintainer, and handed off the app, the repo owner's own key and
+  site's maintainer, and handed off the app, the repo owner's own key, the
+  `CLAUDE_REVIEW` = `on` variable and
   branch protection. `scripts/visual-pages.json` lists the fork's own key
   pages either way (Step 6.1).
 - **Fonts and font sizes were explicitly discussed** — the user either confirmed
